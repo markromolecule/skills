@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "feat/001-public-skills-foundation"
 base_commit: "1f565bf"
-status: planned
+status: done
 commit: ""
 created: "2026-12-27"
 tags: [task, phase, setup]
@@ -27,7 +27,7 @@ tags: [task, phase, setup]
 - **In Scope:**
   - `.gitignore` — track clean ignore rules (exclude `.agents`, `.claude`, `AGENTS.md`, `CLAUDE.md`, `evals/results/`, `node_modules/`, `.DS_Store`; remove self-ignore line).
   - `package.json`, `pnpm-lock.yaml` — define `pnpm` package metadata (`"private": true`, `"type": "module"`, `"version": "0.1.0"`), scripts (`format`, `format:check`, `typecheck`, `test`, `eval`), and minimal devDependencies (`typescript`, `@types/node`, `prettier`).
-  - `tsconfig.json` — strict compiler settings (`strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax`, `noEmit`, NodeNext/ESM for Node 22+).
+  - `tsconfig.json`, `types/catalog.d.ts` — strict compiler settings (`strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax`, `noEmit`, NodeNext/ESM for Node 22+) and shared test/eval contract types.
   - `.prettierrc`, `.prettierignore` — consistent formatting excluding `.context-factory/`, `evals/results/`, `pnpm-lock.yaml`.
   - `CHANGELOG.md` — Keep a Changelog scaffold with `[Unreleased]`.
   - `skills/shut-up-shakespeare/` — move existing stub from `skills/engineering/shut-up-shakespeare/` and delete empty `skills/engineering/` and `skills/productivity/` folders.
@@ -37,9 +37,9 @@ tags: [task, phase, setup]
 
 ## Tasks
 
-- [ ] `01.1` — Update `.gitignore` (remove self-ignore; ignore `.agents/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`, `evals/results/`, `node_modules/`, `.DS_Store`).
-- [ ] `01.2` — Move `skills/engineering/shut-up-shakespeare/` to `skills/shut-up-shakespeare/` via `git mv` and remove empty `skills/engineering/` and `skills/productivity/` directories.
-- [ ] `01.3` — Create `package.json`, `tsconfig.json`, `.prettierrc`, `.prettierignore`, `CHANGELOG.md`, and generate `pnpm-lock.yaml` via `pnpm install`.
+- [x] `01.1` — Update `.gitignore` (remove self-ignore; ignore `.agents/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`, `evals/results/`, `node_modules/`, `.DS_Store`).
+- [x] `01.2` — Move `skills/engineering/shut-up-shakespeare/` to `skills/shut-up-shakespeare/` via `git mv` and remove empty `skills/engineering/` and `skills/productivity/` directories.
+- [x] `01.3` — Create `package.json`, `tsconfig.json`, `types/catalog.d.ts`, `.prettierrc`, `.prettierignore`, `CHANGELOG.md`, and generate `pnpm-lock.yaml` via `pnpm install`.
 
 ## Verification
 

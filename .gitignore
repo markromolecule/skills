@@ -1,0 +1,14 @@
+# Dependencies & generated artifacts
+node_modules/
+evals/results/
+
+# OS & editor clutter
+.DS_Store
+*.swp
+*.swo
+
+# Personal Context Harness (local development only; never ship to skill consumers)
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md

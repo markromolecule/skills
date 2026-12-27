@@ -23,11 +23,11 @@ contextMap: ../CONTEXT-MAP.md
 
 ## 2. Actors, Ownership & Boundaries
 
-| Actor / System | Permissions / Authority | Boundary Touched |
-| --- | --- | --- |
-| Skill consumer (developer / AI agent) | Installs and runs public skills via `npx`; generates/edits project copy reference `.md` | `skills/`, `README.md`, consumer repos |
-| Repo maintainer (`markromolecule`) | Authors skills, updates evals, merges PRs, cuts releases | `skills/`, `evals/`, `.github/workflows/`, `docs/` |
-| CI/CD (GitHub Actions) | Validates schemas/links/catalog, runs tests/evals and `npx` install check, publishes tagged releases | `.github/workflows/`, `tests/` (new), `evals/` |
+| Actor / System                        | Permissions / Authority                                                                              | Boundary Touched                                   |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Skill consumer (developer / AI agent) | Installs and runs public skills via `npx`; generates/edits project copy reference `.md`              | `skills/`, `README.md`, consumer repos             |
+| Repo maintainer (`markromolecule`)    | Authors skills, updates evals, merges PRs, cuts releases                                             | `skills/`, `evals/`, `.github/workflows/`, `docs/` |
+| CI/CD (GitHub Actions)                | Validates schemas/links/catalog, runs tests/evals and `npx` install check, publishes tagged releases | `.github/workflows/`, `tests/` (new), `evals/`     |
 
 ## 3. Scope & Non-Goals
 
@@ -52,24 +52,24 @@ contextMap: ../CONTEXT-MAP.md
 
 ## 4. Key Scenarios & Recovery
 
-| Scenario | Trigger | Expected Outcome | Failure / Recovery |
-| --- | --- | --- | --- |
-| Public install via `npx` | User runs `npx` install command against `markromolecule/skills` | Discovers and installs `shut-up-shakespeare` cleanly without harness files leaking | CI dry-run install check fails PR before merge |
-| UI/UX copywriting layer | Agent runs UI/UX design or copy task with `shut-up-shakespeare` active | Produces plain, fact-based UI copy (no em-dashes, no inflated vocabulary) aligned to project copy `.md` | Audit/rewrite step catches banned patterns; evals regress-test |
-| PR / Release CI gate | Maintainer opens PR or tags release | Format, schema/link validation, tests, and eval checks run and gate merge/release | Failing job blocks merge/release with actionable diagnostics |
+| Scenario                 | Trigger                                                                | Expected Outcome                                                                                        | Failure / Recovery                                             |
+| ------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Public install via `npx` | User runs `npx` install command against `markromolecule/skills`        | Discovers and installs `shut-up-shakespeare` cleanly without harness files leaking                      | CI dry-run install check fails PR before merge                 |
+| UI/UX copywriting layer  | Agent runs UI/UX design or copy task with `shut-up-shakespeare` active | Produces plain, fact-based UI copy (no em-dashes, no inflated vocabulary) aligned to project copy `.md` | Audit/rewrite step catches banned patterns; evals regress-test |
+| PR / Release CI gate     | Maintainer opens PR or tags release                                    | Format, schema/link validation, tests, and eval checks run and gate merge/release                       | Failing job blocks merge/release with actionable diagnostics   |
 
 ## 5. Evidence Inventory (Links Only)
 
-| Source (`path:line` or URL) | State | Fact & Consequence |
-| --- | --- | --- |
-| `skills/engineering/shut-up-shakespeare/SKILL.md:1-8` | `verified` | Stub only (`name: shut-up-shakespeare`, `description: A`); needs full spec and references |
-| `skills/engineering/shut-up-shakespeare/agents/openai.yaml:1-4` | `verified` | Stub metadata (`name` only, blank `description`/`default_prompt`) |
-| `README.md:1` | `verified` | Placeholder `-`; needs public catalog and `npx` install guide |
-| `.gitignore:1-7` | `verified` | Ignores `.gitignore`, `.agents`, `.claude`, `AGENTS.md`, `CLAUDE.md`; `.gitignore` itself is untracked |
-| `.gitmodules:1-3` | `verified` | Tracks `.context-factory` submodule (`typescript-context-harness`); `HEAD` is on `master` |
-| `.github/workflows/` & `evals/results/` | `verified` | Both directories exist but are completely empty |
-| `.context-factory/skills/engineering/ui-ux/SKILL.md:1-64` | `verified` | Author's existing `ui-ux` skill uses repo-root `DESIGN.md` + grill pattern (useful layering model) |
-| `package.json`, `tests/*`, `evals/*`, `CHANGELOG.md` | `assumption` | Proposed new files for `pnpm` + `node:test` suites, declarative evals, and releases (zero repo `scripts/` harness) |
+| Source (`path:line` or URL)                                     | State        | Fact & Consequence                                                                                                 |
+| --------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `skills/engineering/shut-up-shakespeare/SKILL.md:1-8`           | `verified`   | Stub only (`name: shut-up-shakespeare`, `description: A`); needs full spec and references                          |
+| `skills/engineering/shut-up-shakespeare/agents/openai.yaml:1-4` | `verified`   | Stub metadata (`name` only, blank `description`/`default_prompt`)                                                  |
+| `README.md:1`                                                   | `verified`   | Placeholder `-`; needs public catalog and `npx` install guide                                                      |
+| `.gitignore:1-7`                                                | `verified`   | Ignores `.gitignore`, `.agents`, `.claude`, `AGENTS.md`, `CLAUDE.md`; `.gitignore` itself is untracked             |
+| `.gitmodules:1-3`                                               | `verified`   | Tracks `.context-factory` submodule (`typescript-context-harness`); `HEAD` is on `master`                          |
+| `.github/workflows/` & `evals/results/`                         | `verified`   | Both directories exist but are completely empty                                                                    |
+| `.context-factory/skills/engineering/ui-ux/SKILL.md:1-64`       | `verified`   | Author's existing `ui-ux` skill uses repo-root `DESIGN.md` + grill pattern (useful layering model)                 |
+| `package.json`, `tests/*`, `evals/*`, `CHANGELOG.md`            | `assumption` | Proposed new files for `pnpm` + `node:test` suites, declarative evals, and releases (zero repo `scripts/` harness) |
 
 ## 6. Linked Decisions & Supporting Docs
 
