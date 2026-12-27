@@ -118,7 +118,7 @@ jobs:
 
           git archive HEAD | tar -x -C "$SRC_DIR"
 
-          LIST_OUTPUT="$(npx --yes skills@latest add "$SRC_DIR" --list --no-telemetry)"
+          LIST_OUTPUT="$(NO_COLOR=1 npx --yes skills@latest add "$SRC_DIR" --list --no-telemetry | node -e 'const fs = require("node:fs"); const { stripVTControlCharacters } = require("node:util"); process.stdout.write(stripVTControlCharacters(fs.readFileSync(0, "utf8")));')"
           echo "$LIST_OUTPUT"
 
           EXPECTED_COUNT="$(find skills -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
