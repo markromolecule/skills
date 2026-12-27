@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "feat/001-public-skills-foundation"
 base_commit: "1f565bf"
-status: planned
+status: done
 commit: ""
 created: "2026-12-27"
 tags: [task, phase, skill]
@@ -38,9 +38,9 @@ tags: [task, phase, skill]
 
 ## Tasks
 
-- [ ] `02.1` — Author `skills/shut-up-shakespeare/references/copy-rules-and-bans.md`, `references/ui-ux-layering.md`, and `templates/CONTENT.md`.
-- [ ] `02.2` — Implement zero-dependency `skills/shut-up-shakespeare/scripts/lint-copy.mjs` with deterministic rules (em-dashes, spaced en-dashes, inflated/AI-cliché vocabulary, hype exclamation chains, "not X, just Y" phrasing, sentence/slot length warnings) and clean CLI/JSON output.
-- [ ] `02.3` — Author `skills/shut-up-shakespeare/SKILL.md`, populate `agents/openai.yaml`, and write the public catalog `README.md`.
+- [x] `02.1` — Author `skills/shut-up-shakespeare/references/copy-rules-and-bans.md`, `references/ui-ux-layering.md`, and `templates/CONTENT.md`.
+- [x] `02.2` — Implement zero-dependency `skills/shut-up-shakespeare/scripts/lint-copy.mjs` with deterministic rules (em-dashes, spaced en-dashes, inflated/AI-cliché vocabulary, hype exclamation chains, "not X, just Y" phrasing, sentence/slot length warnings) and clean CLI/JSON output.
+- [x] `02.3` — Author `skills/shut-up-shakespeare/SKILL.md`, populate `agents/openai.yaml`, and write the public catalog `README.md`.
 
 ## Verification
 
