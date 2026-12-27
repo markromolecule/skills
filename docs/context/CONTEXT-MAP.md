@@ -10,9 +10,8 @@ updated: 2026-12-27
 
 ## Active Feature Contexts
 
-| Feature                    | Status  | Context Brief                                                                                        | Task Plan                                                             | Task Branch                         | Owner Agent |
-| -------------------------- | ------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------- | ----------- |
-| `public-skills-foundation` | `ready` | [`public-skills-foundation-2026-12-27/CONTEXT.md`](./public-skills-foundation-2026-12-27/CONTEXT.md) | [`TASK.md`](../tasks/001-public-skills-foundation-2026-12-27/TASK.md) | `feat/001-public-skills-foundation` | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 

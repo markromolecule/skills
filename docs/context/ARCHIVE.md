@@ -1,0 +1,15 @@
+---
+title: Archived Feature Contexts
+type: context-archive
+updated: 2026-12-27
+---
+
+# Archived Feature Contexts
+
+Completed and archived feature contexts moved out of [`CONTEXT-MAP.md`](./CONTEXT-MAP.md) so the active map stays ≤ 60 lines (ADR-0013).
+
+## Shipped & Archived Contexts
+
+| Feature                    | Status    | Context Brief                                                                                        | Task Plan                                                             | Task Branch                         | Owner Agent |
+| -------------------------- | --------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------- | ----------- |
+| `public-skills-foundation` | `shipped` | [`public-skills-foundation-2026-12-27/CONTEXT.md`](./public-skills-foundation-2026-12-27/CONTEXT.md) | [`TASK.md`](../tasks/001-public-skills-foundation-2026-12-27/TASK.md) | `feat/001-public-skills-foundation` | `pm-agent`  |

@@ -1,7 +1,7 @@
 ---
 feature: public-skills-foundation
 date: 2026-12-27
-status: ready
+status: shipped
 grill_status: completed
 owner: pm-agent
 reviewers: [architect-agent, ui-ux-agent, devops-agent]
