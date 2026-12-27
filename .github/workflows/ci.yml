@@ -122,7 +122,7 @@ jobs:
           echo "$LIST_OUTPUT"
 
           EXPECTED_COUNT="$(find skills -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
-          echo "$LIST_OUTPUT" | grep -q "Found ${EXPECTED_COUNT} skill"
+          echo "$LIST_OUTPUT" | grep -Eq "Found ${EXPECTED_COUNT} skills?([[:space:]]|$)"
 
           for dir in skills/*/; do
             SKILL_NAME="$(basename "$dir")"
