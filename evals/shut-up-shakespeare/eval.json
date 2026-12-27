@@ -1,0 +1,90 @@
+{
+  "id": "shut-up-shakespeare",
+  "title": "Shut Up Shakespeare Deterministic Copy & Contract Evaluation",
+  "description": "Verifies that shut-up-shakespeare's copy-linter reliably catches Shakespearean/AI UI fluff, passes plain fact-based rewrites, enforces CONTENT.md allowlists/project bans, and preserves its UI/UX layering and template contracts.",
+  "targetSkill": "skills/shut-up-shakespeare/SKILL.md",
+  "linterScript": "skills/shut-up-shakespeare/scripts/lint-copy.mjs",
+  "copyScenarios": [
+    {
+      "id": "saas-hero-and-cta",
+      "name": "Hero section and CTA remove em-dashes, hype phrasing, and inflated words",
+      "badFixture": "fixtures/bad-hero.txt",
+      "goodFixture": "fixtures/good-hero.txt",
+      "expectedBadRules": [
+        "no-em-dash",
+        "no-inflated-vocabulary",
+        "no-ai-cadence"
+      ]
+    },
+    {
+      "id": "empty-state-copy",
+      "name": "Empty state replaces hype and repeated exclamations with a plain fact and action",
+      "badFixture": "fixtures/bad-empty-state.txt",
+      "goodFixture": "fixtures/good-empty-state.txt",
+      "expectedBadRules": ["no-inflated-vocabulary", "no-hype-exclamation"]
+    },
+    {
+      "id": "error-banner-copy",
+      "name": "Error banner removes cute filler and states cause plus recovery step",
+      "badFixture": "fixtures/bad-error-banner.txt",
+      "goodFixture": "fixtures/good-error-banner.txt",
+      "expectedBadRules": ["no-ai-cadence", "no-em-dash"]
+    },
+    {
+      "id": "confirm-dialog-copy",
+      "name": "Destructive confirm dialog avoids formal synonyms and vague buttons",
+      "badFixture": "fixtures/bad-confirm-dialog.txt",
+      "goodFixture": "fixtures/good-confirm-dialog.txt",
+      "expectedBadRules": ["no-inflated-vocabulary"]
+    },
+    {
+      "id": "settings-form-and-helper",
+      "name": "Settings form helper removes bloated vocabulary and spaced en-dash breaks",
+      "badFixture": "fixtures/bad-settings-form.txt",
+      "goodFixture": "fixtures/good-settings-form.txt",
+      "expectedBadRules": ["no-em-dash", "no-inflated-vocabulary"]
+    },
+    {
+      "id": "content-md-allowlist-and-project-bans",
+      "name": "CONTENT.md allows literal product nouns while blocking project-specific banned terms",
+      "contentMdFixture": "fixtures/sample-content.md",
+      "badFixture": "fixtures/bad-project-ban.txt",
+      "goodFixture": "fixtures/good-allowlisted-noun.txt",
+      "expectedBadRules": ["project-ban-list"]
+    }
+  ],
+  "contractChecks": [
+    {
+      "file": "skills/shut-up-shakespeare/SKILL.md",
+      "requiredSubstrings": [
+        "CONTENT.md",
+        "DESIGN.md",
+        "Before | After | Why",
+        "scripts/lint-copy.mjs",
+        "references/copy-rules-and-bans.md",
+        "references/ui-ux-layering.md",
+        "templates/CONTENT.md"
+      ]
+    },
+    {
+      "file": "skills/shut-up-shakespeare/references/ui-ux-layering.md",
+      "requiredSubstrings": [
+        "DESIGN.md",
+        "CONTENT.md",
+        "Ownership Split",
+        "Conflict Resolution Rules"
+      ]
+    },
+    {
+      "file": "skills/shut-up-shakespeare/templates/CONTENT.md",
+      "requiredSubstrings": [
+        "## 1. Product Facts",
+        "## 2. Domain Glossary",
+        "## 3. Plain-English Rules & Slot Budgets",
+        "### Project-Specific Bans",
+        "### Allowed Domain Terms",
+        "## 5. Approved UI Copy Examples"
+      ]
+    }
+  ]
+}

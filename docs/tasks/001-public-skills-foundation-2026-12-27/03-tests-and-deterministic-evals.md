@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "03"
 task_branch: "feat/001-public-skills-foundation"
 base_commit: "1f565bf"
-status: planned
+status: done
 commit: ""
 created: "2026-12-27"
 tags: [task, phase, testing, evals]
@@ -37,9 +37,9 @@ tags: [task, phase, testing, evals]
 
 ## Tasks
 
-- [ ] `03.1` — Write `tests/catalog-contract.test.ts` and `tests/lint-copy.test.ts` with strict TypeScript types (zero `any`, runtime-checked boundary parsing).
-- [ ] `03.2` — Create `evals/shut-up-shakespeare/eval.json`, `evals/shut-up-shakespeare/fixtures/`, and `evals/shut-up-shakespeare/eval.test.ts`.
-- [ ] `03.3` — Wire `pnpm test` and `pnpm eval` in `package.json` and verify all suites pass cleanly.
+- [x] `03.1` — Write `tests/catalog-contract.test.ts` and `tests/lint-copy.test.ts` with strict TypeScript types (zero `any`, runtime-checked boundary parsing).
+- [x] `03.2` — Create `evals/shut-up-shakespeare/eval.json`, `evals/shut-up-shakespeare/fixtures/`, and `evals/shut-up-shakespeare/eval.test.ts`.
+- [x] `03.3` — Wire `pnpm test` and `pnpm eval` in `package.json` and verify all suites pass cleanly.
 
 ## Verification
 
