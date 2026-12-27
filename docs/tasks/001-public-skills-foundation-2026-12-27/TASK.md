@@ -2,7 +2,7 @@
 title: "Public Skills Repo, shut-up-shakespeare Skill, and Deterministic CI/CD + Evals"
 type: task
 task_id: "001"
-status: in-progress
+status: done
 created: "2026-12-27"
 context_brief: "../../context/public-skills-foundation-2026-12-27/CONTEXT.md"
 target_branch: "master"
@@ -32,12 +32,12 @@ tags: [task, skills, ci-cd, evals]
 
 ## 3. Phases
 
-| Phase | File                                                                                   | Goal                                                                                                       | Depends On | Verification                                                                                          | Commit | Status    |
-| ----- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- | ------ | --------- |
-| `01`  | [`01-repo-toolchain-and-hygiene.md`](./01-repo-toolchain-and-hygiene.md)               | Flatten `skills/`, configure `pnpm`/TS/Prettier, track `.gitignore`, scaffold `CHANGELOG.md`               | `—`        | `pnpm format:check && pnpm typecheck`                                                                 | `done` | `done`    |
-| `02`  | [`02-shut-up-shakespeare-skill.md`](./02-shut-up-shakespeare-skill.md)                 | Author self-contained `shut-up-shakespeare` skill, `CONTENT.md` template, `.mjs` copy-linter & `README.md` | `01`       | `node skills/shut-up-shakespeare/scripts/lint-copy.mjs --help && pnpm format:check && pnpm typecheck` | `done` | `done`    |
-| `03`  | [`03-tests-and-deterministic-evals.md`](./03-tests-and-deterministic-evals.md)         | Add `node:test` catalog/linter suites and deterministic `evals/shut-up-shakespeare/` fixtures & runner     | `02`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval`                                       | `done` | `done`    |
-| `04`  | [`04-github-actions-ci-cd-and-releases.md`](./04-github-actions-ci-cd-and-releases.md) | Wire GitHub Actions `ci.yml`, `release.yml`, live `npx skills` discovery check & workflow tests            | `03`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval`                                       | `—`    | `planned` |
+| Phase | File                                                                                   | Goal                                                                                                       | Depends On | Verification                                                                                          | Commit | Status |
+| ----- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- | ------ | ------ |
+| `01`  | [`01-repo-toolchain-and-hygiene.md`](./01-repo-toolchain-and-hygiene.md)               | Flatten `skills/`, configure `pnpm`/TS/Prettier, track `.gitignore`, scaffold `CHANGELOG.md`               | `—`        | `pnpm format:check && pnpm typecheck`                                                                 | `done` | `done` |
+| `02`  | [`02-shut-up-shakespeare-skill.md`](./02-shut-up-shakespeare-skill.md)                 | Author self-contained `shut-up-shakespeare` skill, `CONTENT.md` template, `.mjs` copy-linter & `README.md` | `01`       | `node skills/shut-up-shakespeare/scripts/lint-copy.mjs --help && pnpm format:check && pnpm typecheck` | `done` | `done` |
+| `03`  | [`03-tests-and-deterministic-evals.md`](./03-tests-and-deterministic-evals.md)         | Add `node:test` catalog/linter suites and deterministic `evals/shut-up-shakespeare/` fixtures & runner     | `02`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval`                                       | `done` | `done` |
+| `04`  | [`04-github-actions-ci-cd-and-releases.md`](./04-github-actions-ci-cd-and-releases.md) | Wire GitHub Actions `ci.yml`, `release.yml`, live `npx skills` discovery check & workflow tests            | `03`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval`                                       | `done` | `done` |
 
 ## 4. Risks & Blockers
 
@@ -47,5 +47,5 @@ tags: [task, skills, ci-cd, evals]
 
 - [x] Task branch created and verified (`feat/001-public-skills-foundation`)
 - [x] User approved phase breakdown before `execute` starts
-- [ ] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, `pnpm test`, `pnpm eval`)
+- [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, `pnpm test`, `pnpm eval`)
 - [ ] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `master`

@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "04"
 task_branch: "feat/001-public-skills-foundation"
 base_commit: "1f565bf"
-status: planned
+status: done
 commit: ""
 created: "2026-12-27"
 tags: [task, phase, ci-cd, release]
@@ -35,9 +35,9 @@ tags: [task, phase, ci-cd, release]
 
 ## Tasks
 
-- [ ] `04.1` — Create `.github/actions/setup/action.yml`, `.github/workflows/ci.yml`, and `.github/workflows/release.yml`.
-- [ ] `04.2` — Smoke-test the exact `npx --yes skills@latest add` discovery command locally against a clean repo copy to verify CLI flags and output format match CI assertions.
-- [ ] `04.3` — Add `tests/workflows.test.ts` and run full verification suite.
+- [x] `04.1` — Create `.github/actions/setup/action.yml`, `.github/workflows/ci.yml`, and `.github/workflows/release.yml`.
+- [x] `04.2` — Smoke-test the exact `npx --yes skills@latest add` discovery command locally against a clean repo copy to verify CLI flags and output format match CI assertions.
+- [x] `04.3` — Add `tests/workflows.test.ts` and run full verification suite.
 
 ## Verification
 
