@@ -267,6 +267,48 @@ describe("shut-up-shakespeare lint-copy.mjs", () => {
     assert.equal(result.findings[0]?.match, "elevate");
   });
 
+  it("ignores list-indented fenced code blocks and relative markdown link destinations while linting visible link text", async () => {
+    const mod = await loadLintModule();
+    const markdown = [
+      "1. Run the command:",
+      "   ```bash",
+      '   echo "Elevate your seamless synergy — oops!!"',
+      "   ```",
+      "2. Read [setup guide](./docs/seamless-harness.md) before starting.",
+      "3. Click [Elevate workspace](./docs/setup.md) next.",
+    ].join("\n");
+
+    const result = parseCopyLintResult(
+      mod.lintCopy(markdown, { isMarkdown: true }),
+    );
+    assert.equal(result.passed, false);
+    assert.equal(result.errorCount, 1);
+    assert.equal(result.findings[0]?.line, 6);
+    assert.equal(result.findings[0]?.match, "Elevate");
+  });
+
+  it("handles empty/whitespace input and regex metacharacters in project bans safely", async () => {
+    const mod = await loadLintModule();
+
+    const empty = parseCopyLintResult(mod.lintCopy("   \n\t\n  "));
+    assert.equal(empty.passed, true);
+    assert.equal(empty.errorCount, 0);
+    assert.equal(empty.warningCount, 0);
+    assert.deepEqual(empty.findings, []);
+
+    const regexMetaBan = parseCopyLintResult(
+      mod.lintCopy("Get 10x+ speed with our (beta) release.", {
+        projectBans: ["10x+", "(beta)"],
+      }),
+    );
+    assert.equal(regexMetaBan.passed, false);
+    assert.equal(regexMetaBan.errorCount, 2);
+    assert.deepEqual(
+      regexMetaBan.findings.map((finding) => finding.match),
+      ["10x+", "(beta)"],
+    );
+  });
+
   it("honors Allowed Domain Terms and Project-Specific Bans parsed from CONTENT.md", async () => {
     const mod = await loadLintModule();
     const contentMd = [
@@ -348,6 +390,36 @@ describe("shut-up-shakespeare lint-copy.mjs", () => {
       { encoding: "utf8" },
     );
     assert.equal(unknownFlagRun.status, 2);
+
+    const bothInputsRun = spawnSync(
+      process.execPath,
+      [LINT_SCRIPT_PATH, "--text", "Save", "--file", "README.md"],
+      { encoding: "utf8" },
+    );
+    assert.equal(bothInputsRun.status, 2);
+    assert.match(bothInputsRun.stderr, /Provide exactly one/);
+
+    const missingFileRun = spawnSync(
+      process.execPath,
+      [LINT_SCRIPT_PATH, "--file", "does-not-exist-9999.md"],
+      { encoding: "utf8" },
+    );
+    assert.equal(missingFileRun.status, 2);
+    assert.match(missingFileRun.stderr, /Error reading --file/);
+
+    const missingContentMdRun = spawnSync(
+      process.execPath,
+      [
+        LINT_SCRIPT_PATH,
+        "--text",
+        "Save changes",
+        "--content-md",
+        "missing-content-9999.md",
+      ],
+      { encoding: "utf8" },
+    );
+    assert.equal(missingContentMdRun.status, 2);
+    assert.match(missingContentMdRun.stderr, /Error reading --content-md/);
 
     const tempDir = await mkdtemp(path.join(os.tmpdir(), "lint-copy-test-"));
     try {

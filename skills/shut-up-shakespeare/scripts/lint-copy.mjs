@@ -183,10 +183,15 @@ export function stripIgnoredSpans(input, options = {}) {
       maskSpan(match),
     );
     output = output.replace(
-      /^([`~]{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$/gm,
+      /^([ \t]*)([`~]{3,})[^\n]*\n[\s\S]*?^\1\2[ \t]*$/gm,
       (match) => maskSpan(match),
     );
     output = output.replace(/`[^`\n]+`/g, (match) => maskSpan(match));
+    output = output.replace(
+      /(\[[^\]]*\]\()([^)\n]+)(\))/g,
+      (_full, prefix, target, suffix) =>
+        `${prefix}${maskSpan(target)}${suffix}`,
+    );
   }
 
   output = output.replace(/https?:\/\/[^\s)>"']+/gi, (match) =>
