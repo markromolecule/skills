@@ -290,7 +290,7 @@ describe("public skill catalog contract", () => {
     }
   });
 
-  it("maintains CHANGELOG.md [Unreleased] and clean tracked .gitignore harness hygiene", async () => {
+  it("maintains CHANGELOG.md [Unreleased] and keeps ignore/harness files untracked publicly", async () => {
     const changelog = await readFile(
       path.join(REPO_ROOT, "CHANGELOG.md"),
       "utf8",
@@ -301,31 +301,35 @@ describe("public skill catalog contract", () => {
       "CHANGELOG.md must include an [Unreleased] heading",
     );
 
-    const gitignore = await readFile(
-      path.join(REPO_ROOT, ".gitignore"),
-      "utf8",
-    );
-    const ignoreLines = gitignore
+    const trackedFiles = execFileSync("git", ["ls-files"], {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+    })
       .split(/\r?\n/)
       .map((line) => line.trim())
-      .filter((line) => line.length > 0 && !line.startsWith("#"));
+      .filter((line) => line.length > 0);
 
-    assert.equal(
-      ignoreLines.includes(".gitignore"),
-      false,
-      ".gitignore must not ignore itself",
-    );
-    for (const required of [
-      ".agents/",
-      ".claude/",
+    const forbiddenTracked = [
+      ".gitignore",
+      ".prettierignore",
       "AGENTS.md",
       "CLAUDE.md",
-      "evals/results/",
-      "node_modules/",
-    ]) {
-      assert.ok(
-        ignoreLines.includes(required),
-        `.gitignore must exclude "${required}"`,
+    ];
+    for (const file of forbiddenTracked) {
+      assert.equal(
+        trackedFiles.includes(file),
+        false,
+        `Public repository must not track "${file}"`,
+      );
+    }
+
+    for (const tracked of trackedFiles) {
+      assert.equal(
+        tracked.startsWith(".agents/") ||
+          tracked.startsWith(".claude/") ||
+          tracked.startsWith("evals/results/"),
+        false,
+        `Public repository must not track private/generated path "${tracked}"`,
       );
     }
   });

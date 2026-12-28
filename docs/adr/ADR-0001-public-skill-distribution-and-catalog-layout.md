@@ -34,7 +34,7 @@ featureContext: ../context/public-skills-foundation-2026-12-27/CONTEXT.md
 ## 4. Consequences & Migration Impact
 
 - **Positive:** One-command public install, zero npm secrets/publish pipeline, consumer-ready `.mjs` copy-linter without `npm install`, clean separation between visual design (`DESIGN.md`) and UI copy (`CONTENT.md`).
-- **Tradeoffs / Follow-ups:** Migrate existing stub from `skills/engineering/shut-up-shakespeare/` to `skills/shut-up-shakespeare/` and delete empty `skills/engineering/` and `skills/productivity/` folders; track a clean `.gitignore` so personal harness files stay untracked.
+- **Tradeoffs / Follow-ups:** Migrate existing stub from `skills/engineering/shut-up-shakespeare/` to `skills/shut-up-shakespeare/` and delete empty `skills/engineering/` and `skills/productivity/` folders; keep `.gitignore`, `.prettierignore`, and personal harness files untracked publicly via local `.git/info/exclude` and scoped Prettier globs.
 
 ## 5. Verification Criteria
 

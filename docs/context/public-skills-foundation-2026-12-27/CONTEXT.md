@@ -33,7 +33,7 @@ contextMap: ../CONTEXT-MAP.md
 
 - **In Scope:**
   - Public GitHub-backed skill catalog installable via `npx skills@latest add markromolecule/skills` (and `--skill shut-up-shakespeare`) with a flattened `skills/<name>/SKILL.md` layout (categories via frontmatter `tags` and `README.md`).
-  - Public repo hygiene: track a clean `.gitignore` (keeping personal harness files `.agents`, `.claude`, `AGENTS.md`, `CLAUDE.md`, `evals/results/`, `node_modules/` ignored) and target `master` as the default branch in CI.
+  - Public repo hygiene: keep `.gitignore`, `.prettierignore`, and personal harness files (`.agents`, `.claude`, `AGENTS.md`, `CLAUDE.md`, `evals/results/`) untracked on the public repo (using local `.git/info/exclude` + scoped Prettier globs) and target `master` as the default branch in CI.
   - `skills/shut-up-shakespeare/` skill (migrated from `skills/engineering/shut-up-shakespeare/`, removing empty category folders):
     - Strict plain-English floor (`SKILL.md` + modular `references/`): plain everyday words, zero em-dashes (or spaced en-dash substitutes), zero inflated/AI-cliché vocabulary, fact-grounded statements, UI slot word budgets, active voice.
     - Complete `agents/openai.yaml` metadata (`name`, `description`, `default_prompt`).

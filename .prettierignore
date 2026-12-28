@@ -1,8 +1,0 @@
-.context-factory/
-.agents/
-.claude/
-AGENTS.md
-CLAUDE.md
-evals/results/
-node_modules/
-pnpm-lock.yaml
