@@ -149,7 +149,8 @@ jobs:
               -y
 
             test -f ".claude/skills/shut-up-shakespeare/SKILL.md"
-            test -f ".claude/skills/shut-up-shakespeare/templates/CONTENT.md"
+            test -f ".claude/skills/shut-up-shakespeare/references/rules.md"
+            test -f ".claude/skills/shut-up-shakespeare/references/content-template.md"
             test -f ".claude/skills/shut-up-shakespeare/scripts/lint-copy.mjs"
 
             node .claude/skills/shut-up-shakespeare/scripts/lint-copy.mjs --text "Save changes"

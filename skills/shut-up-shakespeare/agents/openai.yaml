@@ -1,4 +1,0 @@
-interface:
-  name: shut-up-shakespeare
-  description: Plain, fact-based anti-slop writing layer for UI copy, Markdown docs, and code comments that bans em-dashes, inflated AI vocabulary, and filler prose.
-  default_prompt: Audit and rewrite UI copy, Markdown docs, or code comments using shut-up-shakespeare rules and scripts/lint-copy.mjs.
