@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "refactor/004-categorized-skills-layout"
 base_commit: "cee939d"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-28"
 tags: [task, phase]
@@ -37,9 +37,9 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `01.1` — Move `skills/shut-up-shakespeare/` to `skills/productivity/shut-up-shakespeare/` via `git mv`.
-- [ ] `01.2` — Refactor `tests/catalog-contract.test.ts` to validate strict 2-level `skills/<category>/<skill-name>/SKILL.md`, kebab-case names, non-empty category dirs, globally unique skill names, `README.md` catalog links, and `--strict` self-linting.
-- [ ] `01.3` — Update `tests/lint-copy.test.ts`, `evals/shut-up-shakespeare/eval.json`, and `README.md` paths.
+- [x] `01.1` — Move `skills/shut-up-shakespeare/` to `skills/productivity/shut-up-shakespeare/` via `git mv`.
+- [x] `01.2` — Refactor `tests/catalog-contract.test.ts` to validate strict 2-level `skills/<category>/<skill-name>/SKILL.md`, kebab-case names, non-empty category dirs, globally unique skill names, `README.md` catalog links, and `--strict` self-linting.
+- [x] `01.3` — Update `tests/lint-copy.test.ts`, `evals/shut-up-shakespeare/eval.json`, and `README.md` paths.
 
 ## Verification
 

@@ -15,6 +15,7 @@ const REPO_ROOT = path.resolve(
 const LINT_SCRIPT_PATH = path.join(
   REPO_ROOT,
   "skills",
+  "productivity",
   "shut-up-shakespeare",
   "scripts",
   "lint-copy.mjs",

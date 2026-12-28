@@ -32,10 +32,10 @@ tags: [task]
 
 ## 3. Phases
 
-| Phase | File                                                                                                     | Goal                                                                                 | Depends On | Verification                                                    | Commit | Status    |
-| ----- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------- | --------------------------------------------------------------- | ------ | --------- |
-| `01`  | [`01-move-skill-and-update-catalog-contracts.md`](./01-move-skill-and-update-catalog-contracts.md)       | Move skill to `skills/productivity/shut-up-shakespeare/` and sync tests/evals/README | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`    | `planned` |
-| `02`  | [`02-update-ci-discovery-and-verify-npx-install.md`](./02-update-ci-discovery-and-verify-npx-install.md) | Update CI `npx-install-check` for `skills/*/*/SKILL.md` and verify live install      | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`    | `planned` |
+| Phase | File                                                                                                     | Goal                                                                                 | Depends On | Verification                                                    | Commit      | Status    |
+| ----- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------- | --------------------------------------------------------------- | ----------- | --------- |
+| `01`  | [`01-move-skill-and-update-catalog-contracts.md`](./01-move-skill-and-update-catalog-contracts.md)       | Move skill to `skills/productivity/shut-up-shakespeare/` and sync tests/evals/README | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | _committed_ | `done`    |
+| `02`  | [`02-update-ci-discovery-and-verify-npx-install.md`](./02-update-ci-discovery-and-verify-npx-install.md) | Update CI `npx-install-check` for `skills/*/*/SKILL.md` and verify live install      | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`         | `planned` |
 
 ## 4. Risks & Blockers
 

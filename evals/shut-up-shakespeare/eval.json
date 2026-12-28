@@ -2,8 +2,8 @@
   "id": "shut-up-shakespeare",
   "title": "Shut Up Shakespeare Deterministic Copy & Contract Evaluation",
   "description": "Verifies that shut-up-shakespeare's anti-slop linter reliably catches LLM fluff across UI copy, Markdown docs, and code comments, passes plain fact-based rewrites, enforces CONTENT.md allowlists/project bans, and preserves its lean layout contracts.",
-  "targetSkill": "skills/shut-up-shakespeare/SKILL.md",
-  "linterScript": "skills/shut-up-shakespeare/scripts/lint-copy.mjs",
+  "targetSkill": "skills/productivity/shut-up-shakespeare/SKILL.md",
+  "linterScript": "skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs",
   "copyScenarios": [
     {
       "id": "saas-hero-and-cta",
@@ -88,7 +88,7 @@
   ],
   "contractChecks": [
     {
-      "file": "skills/shut-up-shakespeare/SKILL.md",
+      "file": "skills/productivity/shut-up-shakespeare/SKILL.md",
       "requiredSubstrings": [
         "CONTENT.md",
         "DESIGN.md",
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "file": "skills/shut-up-shakespeare/references/rules.md",
+      "file": "skills/productivity/shut-up-shakespeare/references/rules.md",
       "requiredSubstrings": [
         "### UI Copy Budgets",
         "### UI/UX Skill Layering",
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "file": "skills/shut-up-shakespeare/references/content-template.md",
+      "file": "skills/productivity/shut-up-shakespeare/references/content-template.md",
       "requiredSubstrings": [
         "## 1. Product Facts",
         "## 2. Domain Glossary",
