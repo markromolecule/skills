@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "feat/005-production-skill-quality"
 base_commit: "ada1f7f"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-28"
 tags: [task, phase]
@@ -33,9 +33,9 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `02.1` — Add anti-bloat line-count and frontmatter length guards (`name <= 64`, `description` 40–1024 chars, `SKILL.md <= 80` lines, `references/*.md <= 120` lines) to `tests/catalog-contract.test.ts`.
-- [ ] `02.2` — Refactor the `--strict` self-lint test in `tests/catalog-contract.test.ts` to discover `lint-copy.mjs` and lint every `.md`/`.mjs` file across all catalog skills generically.
-- [ ] `02.3` — Generalize `.github/workflows/ci.yml` `npx-install-check` so adding future skills automatically installs and verifies every skill with zero CI edits; verify with local `git archive` run.
+- [x] `02.1` — Add anti-bloat line-count and frontmatter length guards (`name <= 64`, `description` 40–1024 chars, `SKILL.md <= 80` lines, `references/*.md <= 120` lines) to `tests/catalog-contract.test.ts`.
+- [x] `02.2` — Refactor the `--strict` self-lint test in `tests/catalog-contract.test.ts` to discover `lint-copy.mjs` and lint every `.md`/`.mjs` file across all catalog skills generically.
+- [x] `02.3` — Generalize `.github/workflows/ci.yml` `npx-install-check` so adding future skills automatically installs and verifies every skill with zero CI edits; verify with local `git archive` run.
 
 ## Verification
 
