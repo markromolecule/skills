@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "feat/002-generalize-shut-up-shakespeare"
 base_commit: "8060497"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-28"
 tags: [task, phase]
@@ -33,10 +33,10 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `01.1` — Add high-signal doc/prose AI-slop patterns (e.g., `"it is worth noting"`, `"it's important to note"`, `"in this section, we will"`, `"let's dive into"`, `"let's explore"`, `"in conclusion"`, `"serves as a"`, `"comprehensive guide"`, `"plays a crucial role"`) to `AI_CADENCE_PATTERNS` without breaking existing clean files.
-- [ ] `01.2` — Add `extractCodeComments(input, style)` zero-dep lexer supporting C-style (`//`, `/* */` for `.ts/.tsx/.mts/.cts/.js/.jsx/.mjs/.cjs/.go/.rs/.css/.scss/.java/.c/.cpp/.h/.swift/.kt`) and hash (`#` for `.py/.sh/.bash/.zsh/.rb/.yml/.yaml/.toml`) comments while preserving exact line/column indices via space masking, skipping quoted/template strings, inline code, URLs, JSDoc tags, and compiler/linter directives.
-- [ ] `01.3` — Add `--max-words <n>` CLI option (positive integer validation, exit `2` on invalid values) and auto-detect comment mode by file extension in `runCli` (plus `codeCommentStyle` option in `lintCopy`).
-- [ ] `01.4` — Add unit and CLI tests in `tests/lint-copy.test.ts` covering comment extraction, false-positive immunity (strings, URLs, pragmas, JSDoc tags), doc-slop patterns, and `--max-words`.
+- [x] `01.1` — Add high-signal doc/prose AI-slop patterns (e.g., `"it is worth noting"`, `"it's important to note"`, `"in this section, we will"`, `"let's dive into"`, `"let's explore"`, `"in conclusion"`, `"serves as a"`, `"comprehensive guide"`, `"plays a crucial role"`) to `AI_CADENCE_PATTERNS` without breaking existing clean files.
+- [x] `01.2` — Add `extractCodeComments(input, style)` zero-dep lexer supporting C-style (`//`, `/* */` for `.ts/.tsx/.mts/.cts/.js/.jsx/.mjs/.cjs/.go/.rs/.css/.scss/.java/.c/.cpp/.h/.swift/.kt`) and hash (`#` for `.py/.sh/.bash/.zsh/.rb/.yml/.yaml/.toml`) comments while preserving exact line/column indices via space masking, skipping quoted/template strings, inline code, URLs, JSDoc tags, and compiler/linter directives.
+- [x] `01.3` — Add `--max-words <n>` CLI option (positive integer validation, exit `2` on invalid values) and auto-detect comment mode by file extension in `runCli` (plus `codeCommentStyle` option in `lintCopy`).
+- [x] `01.4` — Add unit and CLI tests in `tests/lint-copy.test.ts` covering comment extraction, false-positive immunity (strings, URLs, pragmas, JSDoc tags), doc-slop patterns, and `--max-words`.
 
 ## Verification
 

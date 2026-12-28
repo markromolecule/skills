@@ -32,11 +32,11 @@ tags: [task]
 
 ## 3. Phases
 
-| Phase | File                                                                                               | Goal                                                                      | Depends On | Verification                                                    | Commit | Status    |
-| ----- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------- | ------ | --------- |
-| `01`  | [`01-linter-doc-slop-and-comment-extraction.md`](./01-linter-doc-slop-and-comment-extraction.md)   | Add doc-slop rules, `--max-words`, and zero-dep code comment extraction   | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`    | `planned` |
-| `02`  | [`02-generalized-skill-docs-and-metadata.md`](./02-generalized-skill-docs-and-metadata.md)         | Refactor `SKILL.md`, rules reference, `openai.yaml`, and `README.md`      | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`    | `planned` |
-| `03`  | [`03-multi-surface-evals-and-contract-checks.md`](./03-multi-surface-evals-and-contract-checks.md) | Add Markdown doc & code-comment eval fixtures and linter self-lint checks | `02`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`    | `planned` |
+| Phase | File                                                                                               | Goal                                                                      | Depends On | Verification                                                    | Commit      | Status    |
+| ----- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------- | ----------- | --------- |
+| `01`  | [`01-linter-doc-slop-and-comment-extraction.md`](./01-linter-doc-slop-and-comment-extraction.md)   | Add doc-slop rules, `--max-words`, and zero-dep code comment extraction   | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | _committed_ | `done`    |
+| `02`  | [`02-generalized-skill-docs-and-metadata.md`](./02-generalized-skill-docs-and-metadata.md)         | Refactor `SKILL.md`, rules reference, `openai.yaml`, and `README.md`      | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`         | `planned` |
+| `03`  | [`03-multi-surface-evals-and-contract-checks.md`](./03-multi-surface-evals-and-contract-checks.md) | Add Markdown doc & code-comment eval fixtures and linter self-lint checks | `02`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`         | `planned` |
 
 ## 4. Risks & Blockers
 

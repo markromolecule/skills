@@ -125,6 +125,42 @@ const AI_CADENCE_PATTERNS = [
     pattern: /\b(?:oops|whoops|whoopsie)\s*!/gi,
     message: "Avoid cute error fillers; explain what failed and how to fix it.",
   },
+  {
+    pattern:
+      /\bit(?:'s|’s|\s+is)\s+(?:worth|important)\s+(?:to\s+note|noting)\b/gi,
+    message: "Cut throat-clearing filler; state the point directly.",
+  },
+  {
+    pattern: /\bit\s+should\s+be\s+noted\b/gi,
+    message: "Cut passive throat-clearing; state the point directly.",
+  },
+  {
+    pattern:
+      /\bin\s+this\s+(?:section|guide|document|article),?\s+we\s+(?:will|explore|cover|discuss)\b/gi,
+    message: "Cut meta intro filler; go straight to the content.",
+  },
+  {
+    pattern: /\blet(?:'s|’s)\s+(?:dive|delve|explore)\b/gi,
+    message: "Cut conversational filler; start with the concrete step or fact.",
+  },
+  {
+    pattern: /\b(?:in\s+conclusion|to\s+summarize)\b/gi,
+    message:
+      "Cut formulaic wrap-up filler; end with the final fact or next step.",
+  },
+  {
+    pattern: /\b(?:serves|acts)\s+as\s+a\b/gi,
+    message:
+      'Replace wordy "serves/acts as a" filler with "is a" or a direct verb.',
+  },
+  {
+    pattern: /\bcomprehensive\s+(?:guide|overview|solution|suite)\b/gi,
+    message: 'Cut vague "comprehensive" hype; name what it actually covers.',
+  },
+  {
+    pattern: /\bplays?\s+a\s+(?:crucial|pivotal|vital|key)\s+role\b/gi,
+    message: "Cut vague importance filler; state what it actually does.",
+  },
 ];
 
 const DASH_PATTERNS = [
@@ -144,20 +180,101 @@ const DASH_PATTERNS = [
   },
 ];
 
+const C_STYLE_COMMENT_EXTENSIONS = new Set([
+  ".ts",
+  ".tsx",
+  ".mts",
+  ".cts",
+  ".js",
+  ".jsx",
+  ".mjs",
+  ".cjs",
+  ".go",
+  ".rs",
+  ".css",
+  ".scss",
+  ".java",
+  ".c",
+  ".cpp",
+  ".cc",
+  ".h",
+  ".hpp",
+  ".swift",
+  ".kt",
+]);
+
+const HASH_COMMENT_EXTENSIONS = new Set([
+  ".py",
+  ".sh",
+  ".bash",
+  ".zsh",
+  ".rb",
+  ".yml",
+  ".yaml",
+  ".toml",
+]);
+
+const REGEX_PRECEDING_KEYWORDS = new Set([
+  "return",
+  "case",
+  "throw",
+  "typeof",
+  "void",
+  "delete",
+  "in",
+  "of",
+  "new",
+  "yield",
+  "await",
+  "else",
+]);
+
+const REGEX_PRECEDING_CHARS = new Set([
+  "(",
+  "[",
+  "{",
+  ",",
+  ";",
+  ":",
+  "=",
+  "!",
+  "?",
+  "&",
+  "|",
+  "^",
+  "~",
+  "+",
+  "-",
+  "*",
+  "%",
+  "<",
+  ">",
+]);
+
+const DIRECTIVE_LINE_REGEX =
+  /^[ \t]*(?:@(?:ts-expect-error|ts-ignore|ts-nocheck|ts-check)\b|eslint-(?:disable|enable)(?:-next-line|-line)?\b|eslint\s+|globals?\s+|prettier-ignore\b|biome-ignore\b|oxlint-disable\b|(?:istanbul|c8|v8)\s+ignore\b|noqa\b|type:\s*ignore\b|pylint:|mypy:|pyright:|fmt:\s*(?:off|on)\b|pragma:\s*no\s*cover\b|nolint\b|go:[a-z]+|clippy::|SPDX-License-Identifier:|Copyright\b).*$/gim;
+
+const JSDOC_INLINE_LINK_REGEX =
+  /\{@(?:link|linkcode|linkplain|tutorial)\s+[^}\n]+\}/gi;
+
+const JSDOC_TAG_REGEX =
+  /@(?:param|returns?|throws|template|type|typedef|property|prop|see|deprecated|example|override|readonly|private|protected|public|internal|default|since|author)\b(?:[ \t]+\{[^}\n]+\})?/gi;
+
 const DEFAULT_MAX_SENTENCE_WORDS = 25;
 
 const HELP_TEXT = [
-  "lint-copy.mjs - Zero-dependency plain-English UI copy linter (shut-up-shakespeare)",
+  "lint-copy.mjs - Zero-dependency plain-English anti-slop linter (shut-up-shakespeare)",
   "",
   "Usage:",
   '  node lint-copy.mjs --text "Save changes"',
-  "  node lint-copy.mjs --file path/to/copy.md [--content-md CONTENT.md] [--strict] [--json]",
+  "  node lint-copy.mjs --file path/to/file [--content-md CONTENT.md] [--max-words 25] [--strict] [--json]",
   "",
   "Options:",
   "  --text <string>      Lint an inline string",
-  "  --file <path>        Lint a UTF-8 text or markdown file",
+  "  --file <path>        Lint a UTF-8 text, Markdown, or source code file (extracts comments)",
   "  --content-md <path>  Load Allowed Domain Terms and Project-Specific Bans from CONTENT.md",
-  "  --strict             Treat warnings (long sentences, hype exclamations) as errors",
+  "  --max-words <n>      Override sentence word warning threshold (default: 25)",
+  "  --strict             Treat warnings (long sentences) as errors",
   "  --json               Emit machine-readable JSON output",
   "  -h, --help           Show this help message",
 ].join("\n");
@@ -170,13 +287,359 @@ function maskSpan(raw) {
   return raw.replace(/[^\n]/g, " ");
 }
 
+function isIdentChar(ch) {
+  return (
+    (ch >= "a" && ch <= "z") ||
+    (ch >= "A" && ch <= "Z") ||
+    (ch >= "0" && ch <= "9") ||
+    ch === "_" ||
+    ch === "$"
+  );
+}
+
+/**
+ * Maps common source code extensions to their comment syntax family.
+ */
+export function detectCodeCommentStyle(filePath) {
+  const ext = path.extname(filePath).toLowerCase();
+  if (C_STYLE_COMMENT_EXTENSIONS.has(ext)) {
+    return "c-style";
+  }
+  if (HASH_COMMENT_EXTENSIONS.has(ext)) {
+    return "hash";
+  }
+  return null;
+}
+
+function maskCommentNoise(commentText) {
+  let output = commentText;
+  output = output.replace(DIRECTIVE_LINE_REGEX, (match) => maskSpan(match));
+  output = output.replace(JSDOC_INLINE_LINK_REGEX, (match) => maskSpan(match));
+  output = output.replace(JSDOC_TAG_REGEX, (match) => maskSpan(match));
+  output = output.replace(/`[^`\n]+`/g, (match) => maskSpan(match));
+  output = output.replace(/https?:\/\/[^\s)>"']+/gi, (match) =>
+    maskSpan(match),
+  );
+  return output;
+}
+
+function extractCStyleComments(text) {
+  const out = [];
+  const templateBraceStack = [];
+  let i = 0;
+  let regexAllowed = true;
+  let inTemplateText = false;
+
+  const pushMask = (ch) => {
+    out.push(ch === "\n" ? "\n" : " ");
+  };
+
+  while (i < text.length) {
+    if (inTemplateText) {
+      const ch = text[i];
+      if (ch === "\\" && i + 1 < text.length) {
+        pushMask(ch);
+        pushMask(text[i + 1]);
+        i += 2;
+        continue;
+      }
+      if (ch === "`") {
+        pushMask(ch);
+        i += 1;
+        inTemplateText = false;
+        regexAllowed = false;
+        continue;
+      }
+      if (ch === "$" && text[i + 1] === "{") {
+        pushMask(ch);
+        pushMask(text[i + 1]);
+        i += 2;
+        templateBraceStack.push(0);
+        inTemplateText = false;
+        regexAllowed = true;
+        continue;
+      }
+      pushMask(ch);
+      i += 1;
+      continue;
+    }
+
+    const ch = text[i];
+    const next = text[i + 1];
+
+    if (ch === "/" && next === "/") {
+      out.push(" ", " ");
+      i += 2;
+      if (text[i] === "/") {
+        out.push(" ");
+        i += 1;
+      }
+      while (i < text.length && text[i] !== "\n") {
+        out.push(text[i]);
+        i += 1;
+      }
+      continue;
+    }
+
+    if (ch === "/" && next === "*") {
+      out.push(" ", " ");
+      i += 2;
+      if (text[i] === "*" && text[i + 1] !== "/") {
+        out.push(" ");
+        i += 1;
+      }
+      let atLineStart = false;
+      while (i < text.length) {
+        if (text[i] === "*" && text[i + 1] === "/") {
+          out.push(" ", " ");
+          i += 2;
+          break;
+        }
+        if (text[i] === "\n") {
+          out.push("\n");
+          i += 1;
+          atLineStart = true;
+          continue;
+        }
+        if (atLineStart) {
+          if (text[i] === " " || text[i] === "\t") {
+            out.push(" ");
+            i += 1;
+            continue;
+          }
+          if (text[i] === "*") {
+            out.push(" ");
+            i += 1;
+            atLineStart = false;
+            continue;
+          }
+          atLineStart = false;
+        }
+        out.push(text[i]);
+        i += 1;
+      }
+      continue;
+    }
+
+    if (ch === "'" || ch === '"') {
+      const quote = ch;
+      pushMask(ch);
+      i += 1;
+      while (i < text.length) {
+        const cur = text[i];
+        if (cur === "\\" && i + 1 < text.length) {
+          pushMask(cur);
+          pushMask(text[i + 1]);
+          i += 2;
+          continue;
+        }
+        pushMask(cur);
+        i += 1;
+        if (cur === quote || cur === "\n") {
+          break;
+        }
+      }
+      regexAllowed = false;
+      continue;
+    }
+
+    if (ch === "`") {
+      pushMask(ch);
+      i += 1;
+      inTemplateText = true;
+      continue;
+    }
+
+    // Skip single-line JS/TS regex literals so embedded slashes never look like comments.
+    if (ch === "/" && regexAllowed) {
+      let j = i + 1;
+      let inCharClass = false;
+      let closed = false;
+      while (j < text.length && text[j] !== "\n") {
+        if (text[j] === "\\" && j + 1 < text.length && text[j + 1] !== "\n") {
+          j += 2;
+          continue;
+        }
+        if (text[j] === "[") {
+          inCharClass = true;
+        } else if (text[j] === "]") {
+          inCharClass = false;
+        } else if (text[j] === "/" && !inCharClass) {
+          closed = true;
+          j += 1;
+          break;
+        }
+        j += 1;
+      }
+      if (closed) {
+        while (i < j) {
+          pushMask(text[i]);
+          i += 1;
+        }
+        regexAllowed = false;
+        continue;
+      }
+    }
+
+    if (ch === "{" && templateBraceStack.length > 0) {
+      templateBraceStack[templateBraceStack.length - 1] += 1;
+      pushMask(ch);
+      i += 1;
+      regexAllowed = true;
+      continue;
+    }
+
+    if (ch === "}" && templateBraceStack.length > 0) {
+      const depth = templateBraceStack[templateBraceStack.length - 1];
+      pushMask(ch);
+      i += 1;
+      if (depth === 0) {
+        templateBraceStack.pop();
+        inTemplateText = true;
+      } else {
+        templateBraceStack[templateBraceStack.length - 1] = depth - 1;
+        regexAllowed = true;
+      }
+      continue;
+    }
+
+    if (isIdentChar(ch)) {
+      const start = i;
+      while (i < text.length && isIdentChar(text[i])) {
+        pushMask(text[i]);
+        i += 1;
+      }
+      const word = text.slice(start, i);
+      regexAllowed = REGEX_PRECEDING_KEYWORDS.has(word);
+      continue;
+    }
+
+    if (ch !== " " && ch !== "\t" && ch !== "\n" && ch !== "\r") {
+      regexAllowed = REGEX_PRECEDING_CHARS.has(ch);
+    }
+    pushMask(ch);
+    i += 1;
+  }
+
+  return out.join("");
+}
+
+function extractHashComments(text) {
+  const out = [];
+  let i = 0;
+
+  const pushMask = (ch) => {
+    out.push(ch === "\n" ? "\n" : " ");
+  };
+
+  if (text.startsWith("#!")) {
+    while (i < text.length && text[i] !== "\n") {
+      out.push(" ");
+      i += 1;
+    }
+  }
+
+  while (i < text.length) {
+    const ch = text[i];
+
+    if (
+      (ch === '"' || ch === "'") &&
+      text[i + 1] === ch &&
+      text[i + 2] === ch
+    ) {
+      const quote = ch;
+      pushMask(text[i]);
+      pushMask(text[i + 1]);
+      pushMask(text[i + 2]);
+      i += 3;
+      while (i < text.length) {
+        if (text[i] === "\\" && i + 1 < text.length) {
+          pushMask(text[i]);
+          pushMask(text[i + 1]);
+          i += 2;
+          continue;
+        }
+        if (
+          text[i] === quote &&
+          text[i + 1] === quote &&
+          text[i + 2] === quote
+        ) {
+          pushMask(text[i]);
+          pushMask(text[i + 1]);
+          pushMask(text[i + 2]);
+          i += 3;
+          break;
+        }
+        pushMask(text[i]);
+        i += 1;
+      }
+      continue;
+    }
+
+    if (ch === "'" || ch === '"') {
+      const quote = ch;
+      pushMask(ch);
+      i += 1;
+      while (i < text.length) {
+        const cur = text[i];
+        if (cur === "\\" && i + 1 < text.length) {
+          pushMask(cur);
+          pushMask(text[i + 1]);
+          i += 2;
+          continue;
+        }
+        pushMask(cur);
+        i += 1;
+        if (cur === quote || cur === "\n") {
+          break;
+        }
+      }
+      continue;
+    }
+
+    if (ch === "#") {
+      out.push(" ");
+      i += 1;
+      while (i < text.length && text[i] !== "\n") {
+        out.push(text[i]);
+        i += 1;
+      }
+      continue;
+    }
+
+    pushMask(ch);
+    i += 1;
+  }
+
+  return out.join("");
+}
+
+/**
+ * Extracts code comments while masking non-comment code with spaces to keep line/column offsets exact.
+ */
+export function extractCodeComments(input, style) {
+  const normalized = input.replace(/\r\n/g, "\n");
+  if (style === "c-style") {
+    return maskCommentNoise(extractCStyleComments(normalized));
+  }
+  if (style === "hash") {
+    return maskCommentNoise(extractHashComments(normalized));
+  }
+  return normalized;
+}
+
 /**
  * Replaces YAML frontmatter, fenced code blocks, inline code spans, and URLs
- * with spaces of equal length so line and column numbers stay exact.
+ * with equal-length spaces so line and column numbers stay exact.
  */
 export function stripIgnoredSpans(input, options = {}) {
   const isMarkdown = options.isMarkdown ?? false;
+  const codeCommentStyle = options.codeCommentStyle ?? null;
   let output = input.replace(/\r\n/g, "\n");
+
+  if (codeCommentStyle !== null) {
+    return extractCodeComments(output, codeCommentStyle);
+  }
 
   if (isMarkdown) {
     output = output.replace(/^---\n[\s\S]*?\n---(?=\n|$)/, (match) =>
@@ -274,10 +737,11 @@ function buildWordRegex(terms) {
 }
 
 /**
- * Lints plain text or markdown UI copy against shut-up-shakespeare rules.
+ * Lints plain text, Markdown, or source code comments against shut-up-shakespeare rules.
  */
 export function lintCopy(input, options = {}) {
   const isMarkdown = options.isMarkdown ?? false;
+  const codeCommentStyle = options.codeCommentStyle ?? null;
   const strict = options.strict ?? false;
   const maxSentenceWords =
     options.maxSentenceWords ?? DEFAULT_MAX_SENTENCE_WORDS;
@@ -288,7 +752,7 @@ export function lintCopy(input, options = {}) {
     .map((term) => term.trim().toLowerCase())
     .filter((term) => term.length > 0 && !allowedSet.has(term));
 
-  const cleaned = stripIgnoredSpans(input, { isMarkdown });
+  const cleaned = stripIgnoredSpans(input, { isMarkdown, codeCommentStyle });
   const findings = [];
 
   const pushFinding = (finding) => {
@@ -377,7 +841,7 @@ export function lintCopy(input, options = {}) {
       line,
       column,
       match: exclMatch[0],
-      message: "Avoid repeated exclamation marks in UI copy.",
+      message: "Avoid repeated exclamation marks.",
     });
   }
 
@@ -405,7 +869,7 @@ export function lintCopy(input, options = {}) {
           line: i + 1,
           column: Math.max(1, lineText.indexOf(sentence) + 1),
           match: sentence.slice(0, 60),
-          message: `Sentence has ${words.length} words (target <= ${maxSentenceWords} words for plain UI copy).`,
+          message: `Sentence has ${words.length} words (target <= ${maxSentenceWords} words).`,
         });
       }
     }
@@ -459,6 +923,7 @@ async function runCli(argv) {
         text: { type: "string" },
         file: { type: "string" },
         "content-md": { type: "string" },
+        "max-words": { type: "string" },
         strict: { type: "boolean", default: false },
         json: { type: "boolean", default: false },
         help: { type: "boolean", short: "h", default: false },
@@ -484,6 +949,15 @@ async function runCli(argv) {
     return 2;
   }
 
+  let maxSentenceWords = DEFAULT_MAX_SENTENCE_WORDS;
+  if (values["max-words"] !== undefined) {
+    if (!/^[1-9]\d*$/.test(values["max-words"])) {
+      console.error("Error: --max-words must be a positive integer.");
+      return 2;
+    }
+    maxSentenceWords = Number.parseInt(values["max-words"], 10);
+  }
+
   let allowedTerms = [];
   let projectBans = [];
   if (values["content-md"] !== undefined) {
@@ -502,6 +976,7 @@ async function runCli(argv) {
 
   let inputText;
   let isMarkdown = false;
+  let codeCommentStyle = null;
   let sourceLabel = "inline";
 
   if (hasFile) {
@@ -515,6 +990,7 @@ async function runCli(argv) {
     }
     const ext = path.extname(resolvedFile).toLowerCase();
     isMarkdown = ext === ".md" || ext === ".mdx";
+    codeCommentStyle = isMarkdown ? null : detectCodeCommentStyle(resolvedFile);
     sourceLabel = values.file;
   } else {
     inputText = values.text;
@@ -522,6 +998,8 @@ async function runCli(argv) {
 
   const result = lintCopy(inputText, {
     isMarkdown,
+    codeCommentStyle,
+    maxSentenceWords,
     strict: values.strict,
     allowedTerms,
     projectBans,

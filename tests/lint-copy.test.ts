@@ -25,6 +25,7 @@ interface LintCopyModule {
     input: string,
     options?: {
       readonly isMarkdown?: boolean;
+      readonly codeCommentStyle?: "c-style" | "hash" | null;
       readonly strict?: boolean;
       readonly maxSentenceWords?: number;
       readonly allowedTerms?: readonly string[];
@@ -34,8 +35,16 @@ interface LintCopyModule {
   readonly parseContentMdRules: (markdown: string) => unknown;
   readonly stripIgnoredSpans: (
     input: string,
-    options?: { readonly isMarkdown?: boolean },
+    options?: {
+      readonly isMarkdown?: boolean;
+      readonly codeCommentStyle?: "c-style" | "hash" | null;
+    },
   ) => unknown;
+  readonly extractCodeComments: (
+    input: string,
+    style: "c-style" | "hash",
+  ) => unknown;
+  readonly detectCodeCommentStyle: (filePath: string) => unknown;
 }
 
 interface ContentMdRules {
@@ -52,7 +61,9 @@ function isLintCopyModule(value: unknown): value is LintCopyModule {
     isRecord(value) &&
     typeof value.lintCopy === "function" &&
     typeof value.parseContentMdRules === "function" &&
-    typeof value.stripIgnoredSpans === "function"
+    typeof value.stripIgnoredSpans === "function" &&
+    typeof value.extractCodeComments === "function" &&
+    typeof value.detectCodeCommentStyle === "function"
   );
 }
 
@@ -221,6 +232,108 @@ describe("shut-up-shakespeare lint-copy.mjs", () => {
     assert.ok(rules.has("no-ai-cadence"));
     assert.ok(rules.has("no-hype-exclamation"));
     assert.ok(dirty.errorCount >= 5);
+  });
+
+  it("flags doc and prose AI throat-clearing patterns cleanly", async () => {
+    const mod = await loadLintModule();
+    const docSlop = [
+      "In this section, we will cover setup.",
+      "It is worth noting that the cache acts as a buffer.",
+      "Let's dive into this comprehensive guide that plays a crucial role.",
+      "In conclusion, it should be noted that defaults work.",
+    ].join("\n");
+
+    const dirty = parseCopyLintResult(
+      mod.lintCopy(docSlop, { isMarkdown: true }),
+    );
+    assert.equal(dirty.passed, false);
+    assert.equal(dirty.errorCount, 8);
+    assert.ok(
+      dirty.findings.every((finding) => finding.rule === "no-ai-cadence"),
+    );
+
+    const cleanDoc = [
+      "## Setup",
+      "",
+      "The cache stores responses for 60 seconds.",
+      "Run `pnpm install` before starting the server.",
+    ].join("\n");
+    const clean = parseCopyLintResult(
+      mod.lintCopy(cleanDoc, { isMarkdown: true }),
+    );
+    assert.equal(clean.passed, true);
+    assert.equal(clean.errorCount, 0);
+  });
+
+  it("extracts C-style comments with exact line numbers while ignoring strings, regex literals, URLs, JSDoc tags, and pragmas", async () => {
+    const mod = await loadLintModule();
+    assert.equal(mod.detectCodeCommentStyle("src/app.ts"), "c-style");
+    assert.equal(mod.detectCodeCommentStyle("styles/main.css"), "c-style");
+    assert.equal(mod.detectCodeCommentStyle("scripts/run.py"), "hash");
+    assert.equal(mod.detectCodeCommentStyle("README.md"), null);
+
+    const tsSource = [
+      "// @ts-expect-error Elevate seamless synergy in pragma is ignored",
+      'const banner = "Elevate your workflow — // not a comment";',
+      "const template = `URL https://example.com/elevate ${/* seamless */ 1}`;",
+      "const slashPattern = /https?:\\/\\/elevate\\/\\*not-comment\\*\\//g;",
+      "/**",
+      " * @param {string} id See {@link https://example.com/elevate} and `elevate`.",
+      " * Leverage this robust cache — it is worth noting.",
+      " */",
+      "// eslint-disable-next-line no-console -- elevate ignored",
+      "export const ok = true;",
+    ].join("\n");
+
+    const result = parseCopyLintResult(
+      mod.lintCopy(tsSource, { codeCommentStyle: "c-style" }),
+    );
+    assert.equal(result.passed, false);
+    assert.deepEqual(
+      result.findings.map((finding) => ({
+        line: finding.line,
+        rule: finding.rule,
+        match: finding.match.toLowerCase(),
+      })),
+      [
+        { line: 3, rule: "no-inflated-vocabulary", match: "seamless" },
+        { line: 7, rule: "no-inflated-vocabulary", match: "leverage" },
+        { line: 7, rule: "no-inflated-vocabulary", match: "robust" },
+        { line: 7, rule: "no-em-dash", match: "—" },
+        { line: 7, rule: "no-ai-cadence", match: "it is worth noting" },
+      ],
+    );
+  });
+
+  it("extracts hash comments in Python/shell/YAML while skipping shebangs, strings, and pragmas", async () => {
+    const mod = await loadLintModule();
+    const pySource = [
+      "#!/usr/bin/env python3",
+      'msg = "Elevate # seamless inside string"',
+      'doc = """',
+      "# Elevate inside triple-quoted string",
+      '"""',
+      "# noqa: E501 elevate pragma ignored",
+      "# type: ignore[misc] seamless pragma ignored",
+      "# Leverage retry backoff — acts as a guard.",
+    ].join("\n");
+
+    const result = parseCopyLintResult(
+      mod.lintCopy(pySource, { codeCommentStyle: "hash" }),
+    );
+    assert.equal(result.passed, false);
+    assert.deepEqual(
+      result.findings.map((finding) => ({
+        line: finding.line,
+        rule: finding.rule,
+        match: finding.match.toLowerCase(),
+      })),
+      [
+        { line: 8, rule: "no-inflated-vocabulary", match: "leverage" },
+        { line: 8, rule: "no-em-dash", match: "—" },
+        { line: 8, rule: "no-ai-cadence", match: "acts as a" },
+      ],
+    );
   });
 
   it("treats long sentences as warnings by default and errors under strict mode", async () => {
@@ -447,6 +560,76 @@ describe("shut-up-shakespeare lint-copy.mjs", () => {
       assert.equal(fileRun.status, 0);
       const fileJson = parseCopyLintResult(JSON.parse(fileRun.stdout));
       assert.equal(fileJson.passed, true);
+
+      const tsPath = path.join(tempDir, "cache.ts");
+      await writeFile(
+        tsPath,
+        [
+          'const label = "Elevate seamless string";',
+          "// Retry once after 200ms when the lock file is busy.",
+          "export const retries = 1;",
+        ].join("\n"),
+        "utf8",
+      );
+      const cleanCodeRun = spawnSync(
+        process.execPath,
+        [LINT_SCRIPT_PATH, "--file", tsPath, "--strict", "--json"],
+        { encoding: "utf8" },
+      );
+      assert.equal(cleanCodeRun.status, 0);
+      const cleanCodeJson = parseCopyLintResult(
+        JSON.parse(cleanCodeRun.stdout),
+      );
+      assert.equal(cleanCodeJson.passed, true);
+
+      const wordyText =
+        "This sentence has ten simple words for threshold check.";
+      const maxWordsFail = spawnSync(
+        process.execPath,
+        [
+          LINT_SCRIPT_PATH,
+          "--text",
+          wordyText,
+          "--max-words",
+          "5",
+          "--strict",
+          "--json",
+        ],
+        { encoding: "utf8" },
+      );
+      assert.equal(maxWordsFail.status, 1);
+      const maxWordsFailJson = parseCopyLintResult(
+        JSON.parse(maxWordsFail.stdout),
+      );
+      assert.equal(maxWordsFailJson.findings[0]?.rule, "long-sentence");
+
+      const maxWordsPass = spawnSync(
+        process.execPath,
+        [
+          LINT_SCRIPT_PATH,
+          "--text",
+          wordyText,
+          "--max-words",
+          "12",
+          "--strict",
+          "--json",
+        ],
+        { encoding: "utf8" },
+      );
+      assert.equal(maxWordsPass.status, 0);
+
+      for (const badMax of ["0", "-3", "abc", "12.5"]) {
+        const badMaxRun = spawnSync(
+          process.execPath,
+          [LINT_SCRIPT_PATH, "--text", "Save.", `--max-words=${badMax}`],
+          { encoding: "utf8" },
+        );
+        assert.equal(badMaxRun.status, 2);
+        assert.match(
+          badMaxRun.stderr,
+          /--max-words must be a positive integer/,
+        );
+      }
     } finally {
       await rm(tempDir, { recursive: true, force: true });
     }
