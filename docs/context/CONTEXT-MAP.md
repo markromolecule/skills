@@ -10,9 +10,8 @@ updated: 2026-12-28
 
 ## Active Feature Contexts
 
-| Feature                          | Status  | Context Brief                                                                                                    | Task Plan                                                                   | Task Branch                               | Owner Agent |
-| -------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------- | ----------- |
-| `generalize-shut-up-shakespeare` | `ready` | [`generalize-shut-up-shakespeare-2026-12-28/CONTEXT.md`](./generalize-shut-up-shakespeare-2026-12-28/CONTEXT.md) | [`TASK.md`](../tasks/002-generalize-shut-up-shakespeare-2026-12-28/TASK.md) | `feat/002-generalize-shut-up-shakespeare` | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 

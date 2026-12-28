@@ -1,7 +1,7 @@
 ---
 feature: generalize-shut-up-shakespeare
 date: 2026-12-28
-status: ready
+status: shipped
 grill_status: completed
 owner: pm-agent
 reviewers: [architect-agent]

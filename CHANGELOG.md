@@ -10,5 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Public `npx skills@latest add markromolecule/skills` flattened catalog layout (`skills/<name>/SKILL.md`).
-- `shut-up-shakespeare` skill for plain, fact-based UI copywriting, repo-root `CONTENT.md` scaffolding, UI/UX skill layering, and zero-dependency copy linting.
+- `shut-up-shakespeare` skill for plain, fact-based anti-slop writing with repo-root `CONTENT.md` scaffolding (UI copy), UI/UX skill layering, and zero-dependency linting.
+- Zero-dependency C-style and hash code-comment extraction, doc/prose AI-slop bans, and `--max-words <n>` option in `skills/shut-up-shakespeare/scripts/lint-copy.mjs`.
+- Markdown documentation and code-comment evaluation fixtures in `evals/shut-up-shakespeare/` plus linter self-lint checks.
 - Workflow-native deterministic CI/CD, `node:test` suites, `evals/shut-up-shakespeare/`, and tag-driven GitHub Releases.
+
+### Changed
+
+- Generalized `shut-up-shakespeare` (`SKILL.md` and `references/copy-rules-and-bans.md`) into a concise universal anti-slop core covering UI copy, Markdown documentation, and code comments with conditional `CONTENT.md` scaffolding (UI copy only).
