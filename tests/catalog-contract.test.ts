@@ -187,6 +187,23 @@ async function pathExists(target: string): Promise<boolean> {
   }
 }
 
+async function listSkillFiles(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files: string[] = [];
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...(await listSkillFiles(fullPath)));
+    } else if (
+      entry.isFile() &&
+      (entry.name.endsWith(".md") || entry.name.endsWith(".mjs"))
+    ) {
+      files.push(fullPath);
+    }
+  }
+  return files.sort();
+}
+
 describe("public skill catalog contract", () => {
   it("enforces flat skills/<name>/SKILL.md layout with valid frontmatter and openai.yaml", async () => {
     const entries = await readdir(SKILLS_DIR, { withFileTypes: true });
@@ -334,22 +351,23 @@ describe("public skill catalog contract", () => {
     }
   });
 
-  it("passes shut-up-shakespeare's own copy linter on README.md, SKILL.md, layering docs, and linter comments", () => {
-    const linterPath = path.join(
-      SKILLS_DIR,
-      "shut-up-shakespeare",
-      "scripts",
-      "lint-copy.mjs",
+  it("passes shut-up-shakespeare's own copy linter strictly on README.md and every file in skills/shut-up-shakespeare/", async () => {
+    const skillDir = path.join(SKILLS_DIR, "shut-up-shakespeare");
+    const linterPath = path.join(skillDir, "scripts", "lint-copy.mjs");
+    const targets = [
+      path.join(REPO_ROOT, "README.md"),
+      ...(await listSkillFiles(skillDir)),
+    ];
+    assert.ok(
+      targets.length >= 5,
+      "Expected README.md plus all shut-up-shakespeare files",
     );
-    for (const target of [
-      "README.md",
-      "skills/shut-up-shakespeare/SKILL.md",
-      "skills/shut-up-shakespeare/references/ui-ux-layering.md",
-      "skills/shut-up-shakespeare/scripts/lint-copy.mjs",
-    ]) {
+
+    for (const target of targets) {
+      const rel = path.relative(REPO_ROOT, target);
       const output = execFileSync(
         process.execPath,
-        [linterPath, "--file", target, "--json"],
+        [linterPath, "--file", rel, "--strict", "--json"],
         { cwd: REPO_ROOT, encoding: "utf8" },
       );
       const parsed: unknown = JSON.parse(output);
@@ -357,9 +375,10 @@ describe("public skill catalog contract", () => {
       assert.equal(
         parsed.passed,
         true,
-        `${target} must pass shut-up-shakespeare copy linter`,
+        `${rel} must pass shut-up-shakespeare --strict linter`,
       );
-      assert.equal(parsed.errorCount, 0);
+      assert.equal(parsed.errorCount, 0, `${rel} had errors: ${output}`);
+      assert.equal(parsed.warningCount, 0, `${rel} had warnings: ${output}`);
     }
   });
 });

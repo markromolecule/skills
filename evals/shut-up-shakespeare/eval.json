@@ -1,7 +1,7 @@
 {
   "id": "shut-up-shakespeare",
   "title": "Shut Up Shakespeare Deterministic Copy & Contract Evaluation",
-  "description": "Verifies that shut-up-shakespeare's anti-slop linter reliably catches LLM fluff across UI copy, Markdown docs, and code comments, passes plain fact-based rewrites, enforces CONTENT.md allowlists/project bans, and preserves its layering and template contracts.",
+  "description": "Verifies that shut-up-shakespeare's anti-slop linter reliably catches LLM fluff across UI copy, Markdown docs, and code comments, passes plain fact-based rewrites, enforces CONTENT.md allowlists/project bans, and preserves its lean layout contracts.",
   "targetSkill": "skills/shut-up-shakespeare/SKILL.md",
   "linterScript": "skills/shut-up-shakespeare/scripts/lint-copy.mjs",
   "copyScenarios": [
@@ -96,37 +96,29 @@
         "Markdown docs",
         "Code comments",
         "scripts/lint-copy.mjs",
-        "references/copy-rules-and-bans.md",
-        "references/ui-ux-layering.md",
-        "templates/CONTENT.md"
+        "references/rules.md",
+        "references/content-template.md"
       ]
     },
     {
-      "file": "skills/shut-up-shakespeare/references/copy-rules-and-bans.md",
+      "file": "skills/shut-up-shakespeare/references/rules.md",
       "requiredSubstrings": [
-        "### UI Microcopy Slot Budgets",
-        "### Markdown Documentation",
-        "### Code Comments and Docstrings"
-      ]
-    },
-    {
-      "file": "skills/shut-up-shakespeare/references/ui-ux-layering.md",
-      "requiredSubstrings": [
+        "### UI Copy Budgets",
+        "### UI/UX Skill Layering",
+        "### Markdown Docs",
+        "### Code Comments",
         "DESIGN.md",
-        "CONTENT.md",
-        "Ownership Split",
-        "Conflict Resolution Rules"
+        "CONTENT.md"
       ]
     },
     {
-      "file": "skills/shut-up-shakespeare/templates/CONTENT.md",
+      "file": "skills/shut-up-shakespeare/references/content-template.md",
       "requiredSubstrings": [
         "## 1. Product Facts",
         "## 2. Domain Glossary",
-        "## 3. Plain-English Rules & Slot Budgets",
         "### Project-Specific Bans",
         "### Allowed Domain Terms",
-        "## 5. Approved UI Copy Examples"
+        "## 4. Approved UI Examples"
       ]
     }
   ]

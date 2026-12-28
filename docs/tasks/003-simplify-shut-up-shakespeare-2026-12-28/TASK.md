@@ -2,7 +2,7 @@
 title: "Declutter and Unslop skills/shut-up-shakespeare"
 type: task
 task_id: "003"
-status: in-progress # draft | approved | in-progress | done
+status: done # draft | approved | in-progress | done
 created: "2026-12-28"
 context_brief: "../../context/simplify-shut-up-shakespeare-2026-12-28/CONTEXT.md"
 target_branch: "master"
@@ -32,10 +32,10 @@ tags: [task]
 
 ## 3. Phases
 
-| Phase | File                                                                                       | Goal                                                                                | Depends On | Verification                                                    | Commit      | Status    |
-| ----- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------- | ----------- | --------- |
-| `01`  | [`01-refactor-linter-script.md`](./01-refactor-linter-script.md)                           | Refactor `scripts/lint-copy.mjs` (~1,036 → ~450 lines) with identical exports & CLI | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | _committed_ | `done`    |
-| `02`  | [`02-consolidate-and-unslop-skill-layout.md`](./02-consolidate-and-unslop-skill-layout.md) | Consolidate to 2-folder / 4-file layout, unslop all docs, and sync tests/evals/CI   | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`         | `planned` |
+| Phase | File                                                                                       | Goal                                                                                | Depends On | Verification                                                    | Commit      | Status |
+| ----- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------- | ----------- | ------ |
+| `01`  | [`01-refactor-linter-script.md`](./01-refactor-linter-script.md)                           | Refactor `scripts/lint-copy.mjs` (~1,036 → ~450 lines) with identical exports & CLI | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `5a0f589`   | `done` |
+| `02`  | [`02-consolidate-and-unslop-skill-layout.md`](./02-consolidate-and-unslop-skill-layout.md) | Consolidate to 2-folder / 4-file layout, unslop all docs, and sync tests/evals/CI   | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | _committed_ | `done` |
 
 ## 4. Risks & Blockers
 
@@ -45,5 +45,5 @@ tags: [task]
 
 - [x] Task branch created and verified (`refactor/003-simplify-shut-up-shakespeare`)
 - [x] User approved phase breakdown before `execute` starts
-- [ ] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, tests, evals)
+- [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, tests, evals)
 - [ ] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `master`

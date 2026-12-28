@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "refactor/003-simplify-shut-up-shakespeare"
 base_commit: "c09c8ee"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-28"
 tags: [task, phase]
@@ -40,9 +40,9 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `02.1` — Create unslopped `references/rules.md` and `references/content-template.md`, rewrite `SKILL.md` (~45 lines), and delete `agents/openai.yaml`, `references/copy-rules-and-bans.md`, `references/ui-ux-layering.md`, and `templates/CONTENT.md`.
-- [ ] `02.2` — Unslop and sync `README.md` links and bullets.
-- [ ] `02.3` — Update `evals/shut-up-shakespeare/eval.json`, `tests/catalog-contract.test.ts` (recursive `--strict` self-lint on every skill file + `README.md`), and `.github/workflows/ci.yml`.
+- [x] `02.1` — Create unslopped `references/rules.md` and `references/content-template.md`, rewrite `SKILL.md` (~45 lines), and delete `agents/openai.yaml`, `references/copy-rules-and-bans.md`, `references/ui-ux-layering.md`, and `templates/CONTENT.md`.
+- [x] `02.2` — Unslop and sync `README.md` links and bullets.
+- [x] `02.3` — Update `evals/shut-up-shakespeare/eval.json`, `tests/catalog-contract.test.ts` (recursive `--strict` self-lint on every skill file + `README.md`), and `.github/workflows/ci.yml`.
 
 ## Verification
 
