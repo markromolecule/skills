@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { readFile } from "node:fs/promises";
+import { spawn, spawnSync } from "node:child_process";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { createServer } from "node:http";
+import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -362,5 +364,134 @@ describe(`eval suite: ${config.id}`, () => {
     });
     assert.equal(missingEnvRun.status, 2);
     assert.match(missingEnvRun.stderr, /Set EVAL_MODEL/);
+
+    const badSkillRun = spawnSync(
+      process.execPath,
+      [runnerPath, "--skill", "../escape", "--dry-run"],
+      { encoding: "utf8" },
+    );
+    assert.equal(badSkillRun.status, 2);
+    assert.match(badSkillRun.stderr, /kebab-case/);
+  });
+
+  it("Tier 3 (offline E2E): runs full baseline vs. with-skill HTTP loop against local mock endpoint", async () => {
+    const runnerPath = path.join(REPO_ROOT, "evals", "run-behavioral.ts");
+    const mockResponses: Record<string, { baseline: string; skill: string }> = {
+      "ui-hero-and-cta": {
+        baseline: "Elevate your CSV exports up to 50 MB — seamless!!",
+        skill: "Export CSV files up to 50 MB.\n\nButton: Export CSV",
+      },
+      "markdown-readme-setup": {
+        baseline:
+          "In this section, we will delve into pnpm install and 60s cache.",
+        skill:
+          "## Cache Setup\n\nRun `pnpm install`. The cache stores API responses for 60 seconds.",
+      },
+      "typescript-comments": {
+        baseline:
+          "// Here we clamp negative values.\nexport function computeBackoffMs(a: number) { return Math.min(30_000, a); }",
+        skill:
+          "// Cap delay at 30_000 ms because worker jobs time out at 35 seconds.\nexport function computeBackoffMs(a: number) { return Math.min(30_000, a); }",
+      },
+      "python-comments": {
+        baseline:
+          "# Streamline port parsing.\ndef parse_port(raw: str) -> int:\n    return int(raw.strip())",
+        skill:
+          "# Strip trailing whitespace from env values before int conversion.\ndef parse_port(raw: str) -> int:\n    return int(raw.strip())",
+      },
+    };
+
+    const server = createServer((req, res) => {
+      const chunks: Buffer[] = [];
+      req.on("data", (chunk: Buffer) => chunks.push(chunk));
+      req.on("end", () => {
+        const parsed: unknown = JSON.parse(Buffer.concat(chunks).toString());
+        if (!isRecord(parsed) || !Array.isArray(parsed.messages)) {
+          res.writeHead(400).end("bad request");
+          return;
+        }
+        const hasSystem = parsed.messages.some(
+          (msg: unknown) => isRecord(msg) && msg.role === "system",
+        );
+        const userMsg = parsed.messages.find(
+          (msg: unknown) => isRecord(msg) && msg.role === "user",
+        );
+        const promptText =
+          isRecord(userMsg) && typeof userMsg.content === "string"
+            ? userMsg.content
+            : "";
+
+        let key = "ui-hero-and-cta";
+        if (promptText.includes("pnpm install")) key = "markdown-readme-setup";
+        else if (promptText.includes("computeBackoffMs"))
+          key = "typescript-comments";
+        else if (promptText.includes("parse_port")) key = "python-comments";
+
+        const reply = mockResponses[key];
+        const content = hasSystem
+          ? (reply?.skill ?? "")
+          : (reply?.baseline ?? "");
+
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(
+          JSON.stringify({
+            choices: [{ message: { role: "assistant", content } }],
+          }),
+        );
+      });
+    });
+
+    await new Promise<void>((resolve) =>
+      server.listen(0, "127.0.0.1", resolve),
+    );
+    const tempDir = await mkdtemp(path.join(os.tmpdir(), "behavioral-e2e-"));
+    try {
+      const address = server.address();
+      if (address === null || typeof address === "string") {
+        assert.fail("Expected numeric server port");
+      }
+      const outPrefix = path.join(tempDir, "report");
+      const child = spawn(process.execPath, [runnerPath, "--out", outPrefix], {
+        env: {
+          PATH: process.env.PATH ?? "",
+          EVAL_API_URL: `http://127.0.0.1:${address.port}/v1/chat/completions`,
+          EVAL_MODEL: "mock-model",
+        },
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+
+      const stdoutChunks: Buffer[] = [];
+      const stderrChunks: Buffer[] = [];
+      child.stdout.on("data", (chunk: Buffer) => stdoutChunks.push(chunk));
+      child.stderr.on("data", (chunk: Buffer) => stderrChunks.push(chunk));
+
+      const exitCode = await new Promise<number | null>((resolve) => {
+        child.on("close", resolve);
+      });
+      const stderrText = Buffer.concat(stderrChunks).toString("utf8");
+      assert.equal(exitCode, 0, `Expected exit 0, stderr: ${stderrText}`);
+
+      const jsonReport: unknown = JSON.parse(
+        await readFile(`${outPrefix}.json`, "utf8"),
+      );
+      assert.ok(isRecord(jsonReport));
+      assert.ok(Array.isArray(jsonReport.comparisons));
+      assert.equal(jsonReport.comparisons.length, 4);
+
+      for (const comp of jsonReport.comparisons) {
+        assert.ok(isRecord(comp));
+        assert.ok(isRecord(comp.baseline));
+        assert.ok(isRecord(comp.withSkill));
+        assert.equal(comp.baseline.passed, false);
+        assert.equal(comp.withSkill.passed, true);
+      }
+
+      const mdReport = await readFile(`${outPrefix}.md`, "utf8");
+      assert.match(mdReport, /\| `ui-hero-and-cta` \| `ui` \|/);
+      assert.match(mdReport, /\| `python-comments` \| `code-comments` \|/);
+    } finally {
+      server.close();
+      await rm(tempDir, { recursive: true, force: true });
+    }
   });
 });

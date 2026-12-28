@@ -83,6 +83,8 @@ export interface BehavioralRunSummary {
 const EVALS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(EVALS_DIR, "..");
 const DEFAULT_API_URL = "https://api.openai.com/v1/chat/completions";
+const KEBAB_CASE_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const REQUEST_TIMEOUT_MS = 60_000;
 
 const HELP_TEXT = [
   "run-behavioral.ts - Opt-in Tier-3 with-skill vs. without-skill LLM eval runner",
@@ -454,6 +456,7 @@ async function callChatCompletion(
     method: "POST",
     headers,
     body: JSON.stringify({ model, temperature: 0, messages }),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
   if (!response.ok) {
@@ -519,6 +522,11 @@ async function runCli(argv: readonly string[]): Promise<number> {
   if (values.help) {
     console.log(HELP_TEXT);
     return 0;
+  }
+
+  if (!KEBAB_CASE_REGEX.test(values.skill)) {
+    console.error("Error: --skill must be a valid kebab-case skill name.");
+    return 2;
   }
 
   const promptsPath = path.join(EVALS_DIR, values.skill, "prompts.json");
