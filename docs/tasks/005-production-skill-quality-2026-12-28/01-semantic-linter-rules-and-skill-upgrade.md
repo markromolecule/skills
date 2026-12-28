@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "feat/005-production-skill-quality"
 base_commit: "ada1f7f"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-28"
 tags: [task, phase]
@@ -36,9 +36,9 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `01.1` — Add `COMMENT_NARRATION_PATTERNS` (active only when `codeCommentStyle !== null`), weak filler error patterns, and `in order to` warning pattern (`no-wordy-filler`) to `scripts/lint-copy.mjs`.
-- [ ] `01.2` — Add unit tests in `tests/lint-copy.test.ts` verifying comment-only narration triggers in code comments without firing on normal Markdown prose, weak filler errors, and `in order to` warning vs `--strict`.
-- [ ] `01.3` — Upgrade `SKILL.md` (≤ 80 lines) and `references/rules.md` (≤ 120 lines), ensuring every file in `skills/productivity/shut-up-shakespeare/` passes `--strict` self-lint `0/0`.
+- [x] `01.1` — Add `COMMENT_NARRATION_PATTERNS` (active only when `codeCommentStyle !== null`), weak filler error patterns, and `in order to` warning pattern (`no-wordy-filler`) to `scripts/lint-copy.mjs`.
+- [x] `01.2` — Add unit tests in `tests/lint-copy.test.ts` verifying comment-only narration triggers in code comments without firing on normal Markdown prose, weak filler errors, and `in order to` warning vs `--strict`.
+- [x] `01.3` — Upgrade `SKILL.md` (≤ 80 lines) and `references/rules.md` (≤ 120 lines), ensuring every file in `skills/productivity/shut-up-shakespeare/` passes `--strict` self-lint `0/0`.
 
 ## Verification
 

@@ -45,6 +45,8 @@ Cut these phrases on sight:
 - **Cute errors:** `Oops!`, `Whoops!`, `We're so excited to`.
 - **Doc throat-clearing:** `In this section, we will`, `It is worth noting`, `It's important to note`, `It should be noted`, `Let's dive into`, `Let's explore`.
 - **Wrap-ups and padding:** `In conclusion`, `To summarize`, `serves as a`, `acts as a`, `comprehensive guide`, `plays a crucial role`.
+- **Weak filler:** `allows you to easily`, `designed to help you`, `ensures that your`, `in order to` (use `to`).
+- **Comment narration:** `Here we ...`, `This function handles ...`, `This method returns ...`.
 
 ## 4. Facts and Clarity
 
@@ -52,6 +54,7 @@ Cut these phrases on sight:
 2. **Give concrete facts:** Write `Exports CSV files up to 50 MB`, never `Powerful data export capabilities`.
 3. **One noun per concept:** Keep names consistent across screens, docs, and code (do not mix `Workspace`, `Space`, and `Hub`).
 4. **No blame in errors:** State what failed and the next step (`Password must be at least 8 characters.`).
+5. **Pass the deletion test:** If cutting a sentence loses no fact, limit, or _why_, delete it.
 
 ## 5. Surface Rules
 
