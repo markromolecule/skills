@@ -10,8 +10,9 @@ updated: 2026-12-28
 
 ## Active Feature Contexts
 
-| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
-| ------- | ------ | ------------- | --------- | ----------- | ----------- |
+| Feature                     | Status  | Context Brief                                                                                          | Task Plan                                                              | Task Branch                              | Owner Agent |
+| --------------------------- | ------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------- | ----------- |
+| `categorized-skills-layout` | `ready` | [`categorized-skills-layout-2026-12-28/CONTEXT.md`](./categorized-skills-layout-2026-12-28/CONTEXT.md) | [`TASK.md`](../tasks/004-categorized-skills-layout-2026-12-28/TASK.md) | `refactor/004-categorized-skills-layout` | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 
@@ -21,6 +22,7 @@ updated: 2026-12-28
 | `ADR-0002` | Deterministic workflow-native CI/CD & `node:test` skill evals  | `accepted` | [`ADR-0002-deterministic-workflow-native-ci-and-evals.md`](../adr/ADR-0002-deterministic-workflow-native-ci-and-evals.md)                     | `public-skills-foundation`       |
 | `ADR-0003` | Multi-surface anti-slop core & zero-dep code comment extractor | `accepted` | [`ADR-0003-multi-surface-unslop-and-comment-linting.md`](../adr/ADR-0003-multi-surface-unslop-and-comment-linting.md)                         | `generalize-shut-up-shakespeare` |
 | `ADR-0004` | Minimal 2-folder skill layout & strict self-linting            | `accepted` | [`ADR-0004-minimal-two-folder-skill-layout-and-strict-self-lint.md`](../adr/ADR-0004-minimal-two-folder-skill-layout-and-strict-self-lint.md) | `simplify-shut-up-shakespeare`   |
+| `ADR-0005` | Strict 2-level `skills/<category>/<skill-name>/` catalog       | `accepted` | [`ADR-0005-categorized-two-level-skills-catalog.md`](../adr/ADR-0005-categorized-two-level-skills-catalog.md)                                 | `categorized-skills-layout`      |
 
 ## Key Codebase Pointers
 
