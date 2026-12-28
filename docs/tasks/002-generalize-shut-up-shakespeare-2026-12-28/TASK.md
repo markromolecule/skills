@@ -2,7 +2,7 @@
 title: "Generalize shut-up-shakespeare Beyond UI Copy"
 type: task
 task_id: "002"
-status: in-progress # draft | approved | in-progress | done
+status: done # draft | approved | in-progress | done
 created: "2026-12-28"
 context_brief: "../../context/generalize-shut-up-shakespeare-2026-12-28/CONTEXT.md"
 target_branch: "master"
@@ -32,11 +32,11 @@ tags: [task]
 
 ## 3. Phases
 
-| Phase | File                                                                                               | Goal                                                                      | Depends On | Verification                                                    | Commit      | Status    |
-| ----- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------- | ----------- | --------- |
-| `01`  | [`01-linter-doc-slop-and-comment-extraction.md`](./01-linter-doc-slop-and-comment-extraction.md)   | Add doc-slop rules, `--max-words`, and zero-dep code comment extraction   | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `90a62b6`   | `done`    |
-| `02`  | [`02-generalized-skill-docs-and-metadata.md`](./02-generalized-skill-docs-and-metadata.md)         | Refactor `SKILL.md`, rules reference, `openai.yaml`, and `README.md`      | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | _committed_ | `done`    |
-| `03`  | [`03-multi-surface-evals-and-contract-checks.md`](./03-multi-surface-evals-and-contract-checks.md) | Add Markdown doc & code-comment eval fixtures and linter self-lint checks | `02`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`         | `planned` |
+| Phase | File                                                                                               | Goal                                                                      | Depends On | Verification                                                    | Commit      | Status |
+| ----- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------- | ----------- | ------ |
+| `01`  | [`01-linter-doc-slop-and-comment-extraction.md`](./01-linter-doc-slop-and-comment-extraction.md)   | Add doc-slop rules, `--max-words`, and zero-dep code comment extraction   | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `90a62b6`   | `done` |
+| `02`  | [`02-generalized-skill-docs-and-metadata.md`](./02-generalized-skill-docs-and-metadata.md)         | Refactor `SKILL.md`, rules reference, `openai.yaml`, and `README.md`      | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `293d4f3`   | `done` |
+| `03`  | [`03-multi-surface-evals-and-contract-checks.md`](./03-multi-surface-evals-and-contract-checks.md) | Add Markdown doc & code-comment eval fixtures and linter self-lint checks | `02`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | _committed_ | `done` |
 
 ## 4. Risks & Blockers
 
@@ -46,5 +46,5 @@ tags: [task]
 
 - [x] Task branch created and verified (`feat/002-generalize-shut-up-shakespeare`)
 - [x] User approved phase breakdown before `execute` starts
-- [ ] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, tests, evals)
+- [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, tests, evals)
 - [ ] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `master`

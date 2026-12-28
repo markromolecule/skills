@@ -334,7 +334,7 @@ describe("public skill catalog contract", () => {
     }
   });
 
-  it("passes shut-up-shakespeare's own copy linter on README.md and SKILL.md", () => {
+  it("passes shut-up-shakespeare's own copy linter on README.md, SKILL.md, layering docs, and linter comments", () => {
     const linterPath = path.join(
       SKILLS_DIR,
       "shut-up-shakespeare",
@@ -345,6 +345,7 @@ describe("public skill catalog contract", () => {
       "README.md",
       "skills/shut-up-shakespeare/SKILL.md",
       "skills/shut-up-shakespeare/references/ui-ux-layering.md",
+      "skills/shut-up-shakespeare/scripts/lint-copy.mjs",
     ]) {
       const output = execFileSync(
         process.execPath,

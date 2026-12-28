@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "03"
 task_branch: "feat/002-generalize-shut-up-shakespeare"
 base_commit: "8060497"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-28"
 tags: [task, phase]
@@ -34,9 +34,9 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `03.1` — Create bad/good fixture pairs under `evals/shut-up-shakespeare/fixtures/` for Markdown docs (`.md`), TypeScript comments (`.ts`), and Python comments (`.py`).
-- [ ] `03.2` — Register the new scenarios and multi-surface contract checks in `evals/shut-up-shakespeare/eval.json`.
-- [ ] `03.3` — Add `skills/shut-up-shakespeare/scripts/lint-copy.mjs` to the self-lint check in `tests/catalog-contract.test.ts`.
+- [x] `03.1` — Create bad/good fixture pairs under `evals/shut-up-shakespeare/fixtures/` for Markdown docs (`.md`), TypeScript comments (`.ts`), and Python comments (`.py`).
+- [x] `03.2` — Register the new scenarios and multi-surface contract checks in `evals/shut-up-shakespeare/eval.json`.
+- [x] `03.3` — Add `skills/shut-up-shakespeare/scripts/lint-copy.mjs` to the self-lint check in `tests/catalog-contract.test.ts`.
 
 ## Verification
 
