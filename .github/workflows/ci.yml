@@ -1,0 +1,190 @@
+name: "CI"
+
+on:
+  push:
+    branches:
+      - "master"
+  pull_request:
+    branches:
+      - "master"
+  workflow_dispatch:
+
+concurrency:
+  group: "ci-${{ github.ref }}"
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: "Format Check"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js and pnpm"
+        uses: ./.github/actions/setup
+
+      - name: "Check Prettier formatting"
+        run: pnpm format:check
+
+  typecheck:
+    name: "Typecheck (Node ${{ matrix.node-version }})"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js and pnpm"
+        uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: "Typecheck tests and evals"
+        run: pnpm typecheck
+
+  unit-tests:
+    name: "Unit & Catalog Tests (Node ${{ matrix.node-version }})"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js and pnpm"
+        uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: "Run catalog, linter, and workflow tests"
+        run: pnpm test
+
+  skill-evals:
+    name: "Skill Evals"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js and pnpm"
+        uses: ./.github/actions/setup
+
+      - name: "Run deterministic skill evaluation suites"
+        run: pnpm eval
+
+  npx-install-check:
+    name: "Verify npx skills Discovery & Install"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js"
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: "Verify npx skills@latest discovers only public skills and installs cleanly"
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC_DIR="$(mktemp -d)"
+          CONSUMER_DIR="$(mktemp -d)"
+          trap 'rm -rf "$SRC_DIR" "$CONSUMER_DIR"' EXIT
+
+          git archive HEAD | tar -x -C "$SRC_DIR"
+
+          LIST_OUTPUT="$(NO_COLOR=1 npx --yes skills@latest add "$SRC_DIR" --list --no-telemetry | node -e 'const fs = require("node:fs"); const { stripVTControlCharacters } = require("node:util"); process.stdout.write(stripVTControlCharacters(fs.readFileSync(0, "utf8")));')"
+          echo "$LIST_OUTPUT"
+
+          EXPECTED_COUNT="$(find skills -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
+          echo "$LIST_OUTPUT" | grep -Eq "Found ${EXPECTED_COUNT} skills?([[:space:]]|$)"
+
+          for dir in skills/*/; do
+            SKILL_NAME="$(basename "$dir")"
+            echo "$LIST_OUTPUT" | grep -q "${SKILL_NAME}"
+          done
+
+          for private_skill in grill-with-docs execute ship; do
+            if echo "$LIST_OUTPUT" | grep -q "${private_skill}"; then
+              echo "Unexpected private harness skill leaked into discovery: ${private_skill}"
+              exit 1
+            fi
+          done
+
+          (
+            cd "$CONSUMER_DIR"
+            npx --yes skills@latest add "$SRC_DIR" \
+              -p \
+              --skill shut-up-shakespeare \
+              -a claude-code \
+              --copy \
+              --no-lockfile \
+              --no-telemetry \
+              --no-gitignore \
+              -y
+
+            test -f ".claude/skills/shut-up-shakespeare/SKILL.md"
+            test -f ".claude/skills/shut-up-shakespeare/templates/CONTENT.md"
+            test -f ".claude/skills/shut-up-shakespeare/scripts/lint-copy.mjs"
+
+            node .claude/skills/shut-up-shakespeare/scripts/lint-copy.mjs --text "Save changes"
+            if node .claude/skills/shut-up-shakespeare/scripts/lint-copy.mjs --text "Elevate seamless synergy — now!!"; then
+              echo "Expected installed copy linter to fail on banned AI copy"
+              exit 1
+            fi
+          )
+
+  ci-gate:
+    name: "CI Gate"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: always()
+    needs:
+      - format
+      - typecheck
+      - unit-tests
+      - skill-evals
+      - npx-install-check
+    steps:
+      - name: "Verify all CI jobs succeeded"
+        env:
+          FORMAT_RESULT: ${{ needs.format.result }}
+          TYPECHECK_RESULT: ${{ needs.typecheck.result }}
+          UNIT_TESTS_RESULT: ${{ needs.unit-tests.result }}
+          SKILL_EVALS_RESULT: ${{ needs.skill-evals.result }}
+          NPX_INSTALL_RESULT: ${{ needs.npx-install-check.result }}
+        run: |
+          if [[ "$FORMAT_RESULT" != "success" || "$TYPECHECK_RESULT" != "success" || "$UNIT_TESTS_RESULT" != "success" || "$SKILL_EVALS_RESULT" != "success" || "$NPX_INSTALL_RESULT" != "success" ]]; then
+            echo "One or more CI jobs failed:"
+            echo "  format:            $FORMAT_RESULT"
+            echo "  typecheck:         $TYPECHECK_RESULT"
+            echo "  unit-tests:        $UNIT_TESTS_RESULT"
+            echo "  skill-evals:       $SKILL_EVALS_RESULT"
+            echo "  npx-install-check: $NPX_INSTALL_RESULT"
+            exit 1
+          fi

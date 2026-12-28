@@ -1,0 +1,454 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { describe, it } from "node:test";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+import type { CopyLintFinding, CopyLintResult } from "../types/catalog.d.ts";
+
+const REPO_ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
+const LINT_SCRIPT_PATH = path.join(
+  REPO_ROOT,
+  "skills",
+  "shut-up-shakespeare",
+  "scripts",
+  "lint-copy.mjs",
+);
+
+interface LintCopyModule {
+  readonly lintCopy: (
+    input: string,
+    options?: {
+      readonly isMarkdown?: boolean;
+      readonly strict?: boolean;
+      readonly maxSentenceWords?: number;
+      readonly allowedTerms?: readonly string[];
+      readonly projectBans?: readonly string[];
+    },
+  ) => unknown;
+  readonly parseContentMdRules: (markdown: string) => unknown;
+  readonly stripIgnoredSpans: (
+    input: string,
+    options?: { readonly isMarkdown?: boolean },
+  ) => unknown;
+}
+
+interface ContentMdRules {
+  readonly allowedTerms: readonly string[];
+  readonly projectBans: readonly string[];
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isLintCopyModule(value: unknown): value is LintCopyModule {
+  return (
+    isRecord(value) &&
+    typeof value.lintCopy === "function" &&
+    typeof value.parseContentMdRules === "function" &&
+    typeof value.stripIgnoredSpans === "function"
+  );
+}
+
+function assertString(value: unknown, label: string): string {
+  if (typeof value !== "string") {
+    assert.fail(`${label} must be a string`);
+  }
+  return value;
+}
+
+function assertNumber(value: unknown, label: string): number {
+  if (typeof value !== "number") {
+    assert.fail(`${label} must be a number`);
+  }
+  return value;
+}
+
+function assertBoolean(value: unknown, label: string): boolean {
+  if (typeof value !== "boolean") {
+    assert.fail(`${label} must be a boolean`);
+  }
+  return value;
+}
+
+function assertStringArray(value: unknown, label: string): readonly string[] {
+  if (!Array.isArray(value)) {
+    assert.fail(`${label} must be an array`);
+  }
+  return value.map((item, idx) => assertString(item, `${label}[${idx}]`));
+}
+
+function parseCopyLintFinding(value: unknown): CopyLintFinding {
+  if (!isRecord(value)) {
+    assert.fail("Finding must be an object");
+  }
+  const severity = value.severity;
+  if (severity !== "error" && severity !== "warning") {
+    assert.fail("Finding severity must be 'error' or 'warning'");
+  }
+  const suggestion =
+    value.suggestion !== undefined
+      ? assertString(value.suggestion, "finding.suggestion")
+      : undefined;
+
+  return {
+    rule: assertString(value.rule, "finding.rule"),
+    severity,
+    line: assertNumber(value.line, "finding.line"),
+    column: assertNumber(value.column, "finding.column"),
+    match: assertString(value.match, "finding.match"),
+    message: assertString(value.message, "finding.message"),
+    ...(suggestion !== undefined ? { suggestion } : {}),
+  };
+}
+
+function parseCopyLintResult(value: unknown): CopyLintResult {
+  if (!isRecord(value)) {
+    assert.fail("Lint result must be an object");
+  }
+  if (!Array.isArray(value.findings)) {
+    assert.fail("Lint result findings must be an array");
+  }
+  return {
+    passed: assertBoolean(value.passed, "result.passed"),
+    errorCount: assertNumber(value.errorCount, "result.errorCount"),
+    warningCount: assertNumber(value.warningCount, "result.warningCount"),
+    findings: value.findings.map(parseCopyLintFinding),
+  };
+}
+
+function parseContentRules(value: unknown): ContentMdRules {
+  if (!isRecord(value)) {
+    assert.fail("parseContentMdRules must return an object");
+  }
+  return {
+    allowedTerms: assertStringArray(value.allowedTerms, "allowedTerms"),
+    projectBans: assertStringArray(value.projectBans, "projectBans"),
+  };
+}
+
+async function loadLintModule(): Promise<LintCopyModule> {
+  const imported: unknown = await import(pathToFileURL(LINT_SCRIPT_PATH).href);
+  if (!isLintCopyModule(imported)) {
+    assert.fail("lint-copy.mjs did not export expected functions");
+  }
+  return imported;
+}
+
+describe("shut-up-shakespeare lint-copy.mjs", () => {
+  it("uses zero third-party imports (only node:* built-ins)", async () => {
+    const source = await readFile(LINT_SCRIPT_PATH, "utf8");
+    const importMatches = [
+      ...source.matchAll(/^\s*import\s+[\s\S]*?\s+from\s+["']([^"']+)["'];?/gm),
+    ];
+    assert.ok(
+      importMatches.length > 0,
+      "Expected at least one node:* import in lint-copy.mjs",
+    );
+    for (const match of importMatches) {
+      const specifier = match[1] ?? "";
+      assert.ok(
+        specifier.startsWith("node:"),
+        `Disallowed non-builtin import "${specifier}" in consumer script lint-copy.mjs`,
+      );
+    }
+  });
+
+  it("flags em-dashes, spaced en-dashes, and double hyphens while allowing numeric ranges and normal hyphens", async () => {
+    const mod = await loadLintModule();
+
+    const dirty = parseCopyLintResult(
+      mod.lintCopy("Fast setup — zero config – ready -- now."),
+    );
+    assert.equal(dirty.passed, false);
+    assert.equal(dirty.errorCount, 3);
+    assert.deepEqual(
+      dirty.findings.map((finding) => finding.rule),
+      ["no-em-dash", "no-em-dash", "no-em-dash"],
+    );
+
+    const clean = parseCopyLintResult(
+      mod.lintCopy("Choose 1–5 plain-English tags for two-factor login."),
+    );
+    assert.equal(clean.passed, true);
+    assert.equal(clean.errorCount, 0);
+  });
+
+  it("flags inflated AI vocabulary with plain suggestions without substring false positives", async () => {
+    const mod = await loadLintModule();
+
+    const dirty = parseCopyLintResult(
+      mod.lintCopy("Elevate your workflow and delve into seamless synergy."),
+    );
+    assert.equal(dirty.passed, false);
+    assert.equal(dirty.errorCount, 4);
+    assert.deepEqual(
+      dirty.findings.map((finding) => ({
+        word: finding.match.toLowerCase(),
+        suggestion: finding.suggestion,
+      })),
+      [
+        { word: "elevate", suggestion: "improve" },
+        { word: "delve", suggestion: "check" },
+        { word: "seamless", suggestion: "smooth" },
+        { word: "synergy", suggestion: "teamwork" },
+      ],
+    );
+
+    const cleanSubstrings = parseCopyLintResult(
+      mod.lintCopy("Pull the lever to open the elevator door and use the map."),
+    );
+    assert.equal(cleanSubstrings.passed, true);
+    assert.equal(cleanSubstrings.errorCount, 0);
+  });
+
+  it("flags banned AI cadence patterns and repeated exclamation marks", async () => {
+    const mod = await loadLintModule();
+
+    const dirty = parseCopyLintResult(
+      mod.lintCopy(
+        "Oops! In today's fast-paced world, this is not just a form, it's a workspace. Say goodbye to delays!!",
+      ),
+    );
+    assert.equal(dirty.passed, false);
+    const rules = new Set(dirty.findings.map((finding) => finding.rule));
+    assert.ok(rules.has("no-ai-cadence"));
+    assert.ok(rules.has("no-hype-exclamation"));
+    assert.ok(dirty.errorCount >= 5);
+  });
+
+  it("treats long sentences as warnings by default and errors under strict mode", async () => {
+    const mod = await loadLintModule();
+    const wordySentence =
+      "This button saves every change you made to your account settings across all open tabs and sends an email confirmation right away to your team admin.";
+
+    const normal = parseCopyLintResult(mod.lintCopy(wordySentence));
+    assert.equal(normal.passed, true);
+    assert.equal(normal.errorCount, 0);
+    assert.equal(normal.warningCount, 1);
+    assert.equal(normal.findings[0]?.rule, "long-sentence");
+
+    const strict = parseCopyLintResult(
+      mod.lintCopy(wordySentence, { strict: true }),
+    );
+    assert.equal(strict.passed, false);
+    assert.equal(strict.errorCount, 1);
+    assert.equal(strict.warningCount, 0);
+  });
+
+  it("ignores markdown frontmatter, fenced code, inline code, and URLs while preserving line numbers", async () => {
+    const mod = await loadLintModule();
+    const markdown = [
+      "---",
+      "title: Elevate — seamless frontmatter",
+      "---",
+      "",
+      "Use `elevate` or `—` only when citing code: https://example.com/elevate--seamless",
+      "",
+      "```ts",
+      "const note = 'Elevate your seamless synergy — oops!!';",
+      "```",
+      "",
+      "Real copy on line 11 should not elevate claims.",
+    ].join("\n");
+
+    const result = parseCopyLintResult(
+      mod.lintCopy(markdown, { isMarkdown: true }),
+    );
+    assert.equal(result.passed, false);
+    assert.equal(result.errorCount, 1);
+    assert.equal(result.findings[0]?.line, 11);
+    assert.equal(result.findings[0]?.match, "elevate");
+  });
+
+  it("ignores list-indented fenced code blocks and relative markdown link destinations while linting visible link text", async () => {
+    const mod = await loadLintModule();
+    const markdown = [
+      "1. Run the command:",
+      "   ```bash",
+      '   echo "Elevate your seamless synergy — oops!!"',
+      "   ```",
+      "2. Read [setup guide](./docs/seamless-harness.md) before starting.",
+      "3. Click [Elevate workspace](./docs/setup.md) next.",
+    ].join("\n");
+
+    const result = parseCopyLintResult(
+      mod.lintCopy(markdown, { isMarkdown: true }),
+    );
+    assert.equal(result.passed, false);
+    assert.equal(result.errorCount, 1);
+    assert.equal(result.findings[0]?.line, 6);
+    assert.equal(result.findings[0]?.match, "Elevate");
+  });
+
+  it("handles empty/whitespace input and regex metacharacters in project bans safely", async () => {
+    const mod = await loadLintModule();
+
+    const empty = parseCopyLintResult(mod.lintCopy("   \n\t\n  "));
+    assert.equal(empty.passed, true);
+    assert.equal(empty.errorCount, 0);
+    assert.equal(empty.warningCount, 0);
+    assert.deepEqual(empty.findings, []);
+
+    const regexMetaBan = parseCopyLintResult(
+      mod.lintCopy("Get 10x+ speed with our (beta) release.", {
+        projectBans: ["10x+", "(beta)"],
+      }),
+    );
+    assert.equal(regexMetaBan.passed, false);
+    assert.equal(regexMetaBan.errorCount, 2);
+    assert.deepEqual(
+      regexMetaBan.findings.map((finding) => finding.match),
+      ["10x+", "(beta)"],
+    );
+  });
+
+  it("honors Allowed Domain Terms and Project-Specific Bans parsed from CONTENT.md", async () => {
+    const mod = await loadLintModule();
+    const contentMd = [
+      "## 4. Ban List & Allowed Exceptions",
+      "",
+      "### Project-Specific Bans",
+      "",
+      "- `hub`",
+      "- `workspace magic`",
+      "",
+      "### Allowed Domain Terms",
+      "",
+      "- `Harness`",
+      "- `<example-literal-noun>`",
+    ].join("\n");
+
+    const parsed = parseContentRules(mod.parseContentMdRules(contentMd));
+    assert.deepEqual(parsed.allowedTerms, ["harness"]);
+    assert.deepEqual(parsed.projectBans, ["hub", "workspace magic"]);
+
+    const okWithAllowlist = parseCopyLintResult(
+      mod.lintCopy("Connect your Harness account.", {
+        allowedTerms: parsed.allowedTerms,
+        projectBans: parsed.projectBans,
+      }),
+    );
+    assert.equal(okWithAllowlist.passed, true);
+
+    const failsProjectBan = parseCopyLintResult(
+      mod.lintCopy("Open your billing hub now.", {
+        allowedTerms: parsed.allowedTerms,
+        projectBans: parsed.projectBans,
+      }),
+    );
+    assert.equal(failsProjectBan.passed, false);
+    assert.equal(failsProjectBan.findings[0]?.rule, "project-ban-list");
+  });
+
+  it("runs end-to-end as a standalone CLI with exit codes 0, 1, and 2", async () => {
+    const helpRun = spawnSync(process.execPath, [LINT_SCRIPT_PATH, "--help"], {
+      encoding: "utf8",
+    });
+    assert.equal(helpRun.status, 0);
+    assert.match(helpRun.stdout, /Usage:/);
+
+    const passRun = spawnSync(
+      process.execPath,
+      [LINT_SCRIPT_PATH, "--text", "Save changes", "--json"],
+      { encoding: "utf8" },
+    );
+    assert.equal(passRun.status, 0);
+    const passJson = parseCopyLintResult(JSON.parse(passRun.stdout));
+    assert.equal(passJson.passed, true);
+
+    const failRun = spawnSync(
+      process.execPath,
+      [
+        LINT_SCRIPT_PATH,
+        "--text",
+        "Unlock seamless results — today!!",
+        "--json",
+      ],
+      { encoding: "utf8" },
+    );
+    assert.equal(failRun.status, 1);
+    const failJson = parseCopyLintResult(JSON.parse(failRun.stdout));
+    assert.equal(failJson.passed, false);
+    assert.equal(failJson.errorCount, 4);
+
+    const missingInputRun = spawnSync(process.execPath, [LINT_SCRIPT_PATH], {
+      encoding: "utf8",
+    });
+    assert.equal(missingInputRun.status, 2);
+    assert.match(missingInputRun.stderr, /Provide exactly one/);
+
+    const unknownFlagRun = spawnSync(
+      process.execPath,
+      [LINT_SCRIPT_PATH, "--unknown-flag"],
+      { encoding: "utf8" },
+    );
+    assert.equal(unknownFlagRun.status, 2);
+
+    const bothInputsRun = spawnSync(
+      process.execPath,
+      [LINT_SCRIPT_PATH, "--text", "Save", "--file", "README.md"],
+      { encoding: "utf8" },
+    );
+    assert.equal(bothInputsRun.status, 2);
+    assert.match(bothInputsRun.stderr, /Provide exactly one/);
+
+    const missingFileRun = spawnSync(
+      process.execPath,
+      [LINT_SCRIPT_PATH, "--file", "does-not-exist-9999.md"],
+      { encoding: "utf8" },
+    );
+    assert.equal(missingFileRun.status, 2);
+    assert.match(missingFileRun.stderr, /Error reading --file/);
+
+    const missingContentMdRun = spawnSync(
+      process.execPath,
+      [
+        LINT_SCRIPT_PATH,
+        "--text",
+        "Save changes",
+        "--content-md",
+        "missing-content-9999.md",
+      ],
+      { encoding: "utf8" },
+    );
+    assert.equal(missingContentMdRun.status, 2);
+    assert.match(missingContentMdRun.stderr, /Error reading --content-md/);
+
+    const tempDir = await mkdtemp(path.join(os.tmpdir(), "lint-copy-test-"));
+    try {
+      const contentPath = path.join(tempDir, "CONTENT.md");
+      const targetPath = path.join(tempDir, "screen.md");
+      await writeFile(
+        contentPath,
+        "### Allowed Domain Terms\n- `Harness`\n",
+        "utf8",
+      );
+      await writeFile(targetPath, "# Settings\n\nConnect Harness.\n", "utf8");
+
+      const fileRun = spawnSync(
+        process.execPath,
+        [
+          LINT_SCRIPT_PATH,
+          "--file",
+          targetPath,
+          "--content-md",
+          contentPath,
+          "--json",
+        ],
+        { encoding: "utf8" },
+      );
+      assert.equal(fileRun.status, 0);
+      const fileJson = parseCopyLintResult(JSON.parse(fileRun.stdout));
+      assert.equal(fileJson.passed, true);
+    } finally {
+      await rm(tempDir, { recursive: true, force: true });
+    }
+  });
+});

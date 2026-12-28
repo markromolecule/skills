@@ -1,0 +1,2 @@
+Delete "Acme"? This removes all 14 projects and cannot be undone.
+Delete project.

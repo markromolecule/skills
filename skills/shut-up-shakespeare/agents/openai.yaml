@@ -1,0 +1,4 @@
+interface:
+  name: shut-up-shakespeare
+  description: Plain, fact-based UI copywriting layer that avoids em-dashes, inflated vocabulary, and AI fluff while managing repo-root CONTENT.md.
+  default_prompt: Audit and rewrite UI copy using shut-up-shakespeare rules and repo-root CONTENT.md.
