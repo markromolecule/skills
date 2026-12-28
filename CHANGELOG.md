@@ -17,4 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Generalized `shut-up-shakespeare` (`SKILL.md` and `references/copy-rules-and-bans.md`) into a concise universal anti-slop core covering UI copy, Markdown documentation, and code comments with conditional `CONTENT.md` scaffolding (UI copy only).
+- Generalized `shut-up-shakespeare` (`SKILL.md` and `references/rules.md`) into a concise universal anti-slop core covering UI copy, Markdown documentation, and code comments with conditional `CONTENT.md` scaffolding (UI copy only).
+- Decluttered `skills/shut-up-shakespeare/` to a 2-folder, 4-file layout (`SKILL.md`, `references/rules.md`, `references/content-template.md`, `scripts/lint-copy.mjs`), unslopped all skill docs, refactored `lint-copy.mjs`, and enforced `--strict` self-linting across every file in the skill.
+
+### Removed
+
+- Removed redundant `skills/shut-up-shakespeare/agents/openai.yaml`, `references/copy-rules-and-bans.md`, `references/ui-ux-layering.md`, and `templates/CONTENT.md` (consolidated into `references/rules.md` and `references/content-template.md`).

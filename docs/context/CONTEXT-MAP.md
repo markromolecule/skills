@@ -10,9 +10,8 @@ updated: 2026-12-28
 
 ## Active Feature Contexts
 
-| Feature                        | Status  | Context Brief                                                                                                | Task Plan                                                                 | Task Branch                                 | Owner Agent |
-| ------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------- | ----------- |
-| `simplify-shut-up-shakespeare` | `ready` | [`simplify-shut-up-shakespeare-2026-12-28/CONTEXT.md`](./simplify-shut-up-shakespeare-2026-12-28/CONTEXT.md) | [`TASK.md`](../tasks/003-simplify-shut-up-shakespeare-2026-12-28/TASK.md) | `refactor/003-simplify-shut-up-shakespeare` | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 
