@@ -1,4 +1,4 @@
 interface:
   name: shut-up-shakespeare
-  description: Plain, fact-based UI copywriting layer that avoids em-dashes, inflated vocabulary, and AI fluff while managing repo-root CONTENT.md.
-  default_prompt: Audit and rewrite UI copy using shut-up-shakespeare rules and repo-root CONTENT.md.
+  description: Plain, fact-based anti-slop writing layer for UI copy, Markdown docs, and code comments that bans em-dashes, inflated AI vocabulary, and filler prose.
+  default_prompt: Audit and rewrite UI copy, Markdown docs, or code comments using shut-up-shakespeare rules and scripts/lint-copy.mjs.

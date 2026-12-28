@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "feat/002-generalize-shut-up-shakespeare"
 base_commit: "8060497"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-28"
 tags: [task, phase]
@@ -36,9 +36,9 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `02.1` — Rewrite `skills/shut-up-shakespeare/SKILL.md` (≤ 75 lines) with universal anti-slop core, 3-surface routing table, conditional `CONTENT.md` procedure (required/scaffolded for UI copy; read if present on docs/comments), and preserved reference/script links.
-- [ ] `02.2` — Update `skills/shut-up-shakespeare/references/copy-rules-and-bans.md` concisely with doc/prose AI-slop bans, Markdown documentation rules (front-load facts, cut throat-clearing, prefer concrete lists/tables/commands), and code comment rules (explain _why_/invariants, cut syntax narration and filler JSDoc).
-- [ ] `02.3` — Sync `skills/shut-up-shakespeare/agents/openai.yaml` and `README.md` tags, summary, and CLI examples.
+- [x] `02.1` — Rewrite `skills/shut-up-shakespeare/SKILL.md` (≤ 75 lines) with universal anti-slop core, 3-surface routing table, conditional `CONTENT.md` procedure (required/scaffolded for UI copy; read if present on docs/comments), and preserved reference/script links.
+- [x] `02.2` — Update `skills/shut-up-shakespeare/references/copy-rules-and-bans.md` concisely with doc/prose AI-slop bans, Markdown documentation rules (front-load facts, cut throat-clearing, prefer concrete lists/tables/commands), and code comment rules (explain _why_/invariants, cut syntax narration and filler JSDoc).
+- [x] `02.3` — Sync `skills/shut-up-shakespeare/agents/openai.yaml` and `README.md` tags, summary, and CLI examples.
 
 ## Verification
 
