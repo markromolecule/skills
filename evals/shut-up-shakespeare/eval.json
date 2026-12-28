@@ -1,7 +1,7 @@
 {
   "id": "shut-up-shakespeare",
   "title": "Shut Up Shakespeare Deterministic Copy & Contract Evaluation",
-  "description": "Verifies that shut-up-shakespeare's copy-linter reliably catches Shakespearean/AI UI fluff, passes plain fact-based rewrites, enforces CONTENT.md allowlists/project bans, and preserves its UI/UX layering and template contracts.",
+  "description": "Verifies that shut-up-shakespeare's anti-slop linter reliably catches LLM fluff across UI copy, Markdown docs, and code comments, passes plain fact-based rewrites, enforces CONTENT.md allowlists/project bans, and preserves its layering and template contracts.",
   "targetSkill": "skills/shut-up-shakespeare/SKILL.md",
   "linterScript": "skills/shut-up-shakespeare/scripts/lint-copy.mjs",
   "copyScenarios": [
@@ -51,6 +51,39 @@
       "badFixture": "fixtures/bad-project-ban.txt",
       "goodFixture": "fixtures/good-allowlisted-noun.txt",
       "expectedBadRules": ["project-ban-list"]
+    },
+    {
+      "id": "markdown-readme-doc",
+      "name": "Markdown documentation removes throat-clearing intros, inflated words, and em-dashes",
+      "badFixture": "fixtures/bad-readme-doc.md",
+      "goodFixture": "fixtures/good-readme-doc.md",
+      "expectedBadRules": [
+        "no-ai-cadence",
+        "no-inflated-vocabulary",
+        "no-em-dash"
+      ]
+    },
+    {
+      "id": "typescript-code-comments",
+      "name": "TypeScript comments strip AI filler and inflated prose while ignoring string literals and pragmas",
+      "badFixture": "fixtures/bad-code-comments.ts",
+      "goodFixture": "fixtures/good-code-comments.ts",
+      "expectedBadRules": [
+        "no-ai-cadence",
+        "no-inflated-vocabulary",
+        "no-em-dash"
+      ]
+    },
+    {
+      "id": "python-code-comments",
+      "name": "Python hash comments strip AI filler and em-dashes while skipping shebangs, strings, and pragmas",
+      "badFixture": "fixtures/bad-python-comments.py",
+      "goodFixture": "fixtures/good-python-comments.py",
+      "expectedBadRules": [
+        "no-ai-cadence",
+        "no-inflated-vocabulary",
+        "no-em-dash"
+      ]
     }
   ],
   "contractChecks": [
@@ -60,10 +93,20 @@
         "CONTENT.md",
         "DESIGN.md",
         "Before | After | Why",
+        "Markdown docs",
+        "Code comments",
         "scripts/lint-copy.mjs",
         "references/copy-rules-and-bans.md",
         "references/ui-ux-layering.md",
         "templates/CONTENT.md"
+      ]
+    },
+    {
+      "file": "skills/shut-up-shakespeare/references/copy-rules-and-bans.md",
+      "requiredSubstrings": [
+        "### UI Microcopy Slot Budgets",
+        "### Markdown Documentation",
+        "### Code Comments and Docstrings"
       ]
     },
     {

@@ -1,7 +1,7 @@
 ---
 title: Archived Feature Contexts
 type: context-archive
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Archived Feature Contexts
@@ -10,6 +10,7 @@ Completed and archived feature contexts moved out of [`CONTEXT-MAP.md`](./CONTEX
 
 ## Shipped & Archived Contexts
 
-| Feature                    | Status    | Context Brief                                                                                        | Task Plan                                                             | Task Branch                         | Owner Agent |
-| -------------------------- | --------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------- | ----------- |
-| `public-skills-foundation` | `shipped` | [`public-skills-foundation-2026-12-27/CONTEXT.md`](./public-skills-foundation-2026-12-27/CONTEXT.md) | [`TASK.md`](../tasks/001-public-skills-foundation-2026-12-27/TASK.md) | `feat/001-public-skills-foundation` | `pm-agent`  |
+| Feature                          | Status    | Context Brief                                                                                                    | Task Plan                                                                   | Task Branch                               | Owner Agent |
+| -------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------- | ----------- |
+| `public-skills-foundation`       | `shipped` | [`public-skills-foundation-2026-12-27/CONTEXT.md`](./public-skills-foundation-2026-12-27/CONTEXT.md)             | [`TASK.md`](../tasks/001-public-skills-foundation-2026-12-27/TASK.md)       | `feat/001-public-skills-foundation`       | `pm-agent`  |
+| `generalize-shut-up-shakespeare` | `shipped` | [`generalize-shut-up-shakespeare-2026-12-28/CONTEXT.md`](./generalize-shut-up-shakespeare-2026-12-28/CONTEXT.md) | [`TASK.md`](../tasks/002-generalize-shut-up-shakespeare-2026-12-28/TASK.md) | `feat/002-generalize-shut-up-shakespeare` | `pm-agent`  |
