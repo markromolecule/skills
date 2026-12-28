@@ -204,47 +204,101 @@ async function listSkillFiles(dir: string): Promise<string[]> {
   return files.sort();
 }
 
-describe("public skill catalog contract", () => {
-  it("enforces flat skills/<name>/SKILL.md layout with valid frontmatter and openai.yaml", async () => {
-    const entries = await readdir(SKILLS_DIR, { withFileTypes: true });
-    const skillDirs = entries.filter((entry) => entry.isDirectory());
-    assert.ok(
-      skillDirs.length > 0,
-      "skills/ must contain at least one skill directory",
+interface CategorizedSkillEntry {
+  readonly category: string;
+  readonly name: string;
+  readonly dir: string;
+  readonly skillMdPath: string;
+}
+
+async function listCategorizedSkills(
+  skillsRoot: string,
+): Promise<readonly CategorizedSkillEntry[]> {
+  const topEntries = await readdir(skillsRoot, { withFileTypes: true });
+  const categoryDirs = topEntries.filter((entry) => entry.isDirectory());
+  assert.ok(
+    categoryDirs.length > 0,
+    "skills/ must contain at least one category directory",
+  );
+
+  const results: CategorizedSkillEntry[] = [];
+  for (const categoryDir of categoryDirs) {
+    assert.match(
+      categoryDir.name,
+      KEBAB_CASE_REGEX,
+      `Category folder "${categoryDir.name}" must be kebab-case`,
     );
 
-    for (const dir of skillDirs) {
+    const categoryPath = path.join(skillsRoot, categoryDir.name);
+    assert.equal(
+      await pathExists(path.join(categoryPath, "SKILL.md")),
+      false,
+      `Expected 2-level layout skills/<category>/<name>/SKILL.md (found flat SKILL.md in skills/${categoryDir.name}/)`,
+    );
+
+    const childEntries = await readdir(categoryPath, { withFileTypes: true });
+    const skillDirs = childEntries.filter((entry) => entry.isDirectory());
+    assert.ok(
+      skillDirs.length > 0,
+      `Category folder "skills/${categoryDir.name}/" must contain at least one skill (no empty placeholder dirs)`,
+    );
+
+    for (const skillDir of skillDirs) {
       assert.match(
-        dir.name,
+        skillDir.name,
         KEBAB_CASE_REGEX,
-        `Skill folder "${dir.name}" must be kebab-case`,
+        `Skill folder "${skillDir.name}" in "${categoryDir.name}" must be kebab-case`,
       );
+      const dir = path.join(categoryPath, skillDir.name);
+      results.push({
+        category: categoryDir.name,
+        name: skillDir.name,
+        dir,
+        skillMdPath: path.join(dir, "SKILL.md"),
+      });
+    }
+  }
 
-      const skillPath = path.join(SKILLS_DIR, dir.name, "SKILL.md");
+  return results.sort(
+    (a, b) =>
+      a.category.localeCompare(b.category) || a.name.localeCompare(b.name),
+  );
+}
+
+describe("public skill catalog contract", () => {
+  it("enforces strict 2-level skills/<category>/<name>/SKILL.md layout with unique names and valid frontmatter", async () => {
+    const skills = await listCategorizedSkills(SKILLS_DIR);
+    assert.ok(skills.length > 0, "skills/ must contain at least one skill");
+
+    const seenNames = new Map<string, string>();
+    for (const skill of skills) {
+      const priorCategory = seenNames.get(skill.name);
       assert.equal(
-        await pathExists(skillPath),
+        priorCategory,
+        undefined,
+        `Duplicate skill name "${skill.name}" in "${skill.category}" and "${priorCategory}"`,
+      );
+      seenNames.set(skill.name, skill.category);
+
+      assert.equal(
+        await pathExists(skill.skillMdPath),
         true,
-        `Expected flat layout: ${path.relative(REPO_ROOT, skillPath)} must exist (no nested category folders)`,
+        `Expected ${path.relative(REPO_ROOT, skill.skillMdPath)} to exist`,
       );
 
-      const skillRaw = await readFile(skillPath, "utf8");
-      const frontmatter = parseFrontmatter(skillRaw, skillPath);
+      const skillRaw = await readFile(skill.skillMdPath, "utf8");
+      const frontmatter = parseFrontmatter(skillRaw, skill.skillMdPath);
       assert.equal(
         frontmatter.name,
-        dir.name,
-        `SKILL.md name "${frontmatter.name}" must match folder "${dir.name}"`,
+        skill.name,
+        `SKILL.md name "${frontmatter.name}" must match folder "${skill.name}"`,
       );
       assert.ok(
         frontmatter.tags && frontmatter.tags.length > 0,
-        `SKILL.md in ${dir.name} must define tags for catalog categorization`,
+        `SKILL.md in ${skill.category}/${skill.name} must define tags`,
       );
 
-      const openAiPath = path.join(
-        SKILLS_DIR,
-        dir.name,
-        "agents",
-        "openai.yaml",
-      );
+      const openAiPath = path.join(skill.dir, "agents", "openai.yaml");
       if (await pathExists(openAiPath)) {
         const meta = parseOpenAiMetadata(
           await readFile(openAiPath, "utf8"),
@@ -252,20 +306,16 @@ describe("public skill catalog contract", () => {
         );
         assert.equal(
           meta.interface.name,
-          dir.name,
-          `agents/openai.yaml name must match folder "${dir.name}"`,
+          skill.name,
+          `agents/openai.yaml name must match folder "${skill.name}"`,
         );
       }
     }
   });
 
-  it("keeps README.md catalog synced with every skill under skills/", async () => {
+  it("keeps README.md catalog synced with every skill under skills/<category>/<name>/", async () => {
     const readme = await readFile(path.join(REPO_ROOT, "README.md"), "utf8");
-    const entries = await readdir(SKILLS_DIR, { withFileTypes: true });
-    const skillNames = entries
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name)
-      .sort();
+    const skills = await listCategorizedSkills(SKILLS_DIR);
 
     assert.match(
       readme,
@@ -273,16 +323,16 @@ describe("public skill catalog contract", () => {
       "README.md must document the root npx skills@latest add install command",
     );
 
-    for (const skillName of skillNames) {
+    for (const skill of skills) {
       assert.ok(
-        readme.includes(`./skills/${skillName}/SKILL.md`),
-        `README.md must link to ./skills/${skillName}/SKILL.md`,
+        readme.includes(`./skills/${skill.category}/${skill.name}/SKILL.md`),
+        `README.md must link to ./skills/${skill.category}/${skill.name}/SKILL.md`,
       );
       assert.ok(
         readme.includes(
-          `npx skills@latest add markromolecule/skills --skill ${skillName}`,
+          `npx skills@latest add markromolecule/skills --skill ${skill.name}`,
         ),
-        `README.md must include single-skill install command for ${skillName}`,
+        `README.md must include single-skill install command for ${skill.name}`,
       );
     }
   });
@@ -351,8 +401,12 @@ describe("public skill catalog contract", () => {
     }
   });
 
-  it("passes shut-up-shakespeare's own copy linter strictly on README.md and every file in skills/shut-up-shakespeare/", async () => {
-    const skillDir = path.join(SKILLS_DIR, "shut-up-shakespeare");
+  it("passes shut-up-shakespeare's own copy linter strictly on README.md and every file in skills/productivity/shut-up-shakespeare/", async () => {
+    const skillDir = path.join(
+      SKILLS_DIR,
+      "productivity",
+      "shut-up-shakespeare",
+    );
     const linterPath = path.join(skillDir, "scripts", "lint-copy.mjs");
     const targets = [
       path.join(REPO_ROOT, "README.md"),

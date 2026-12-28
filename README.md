@@ -1,6 +1,6 @@
 # markromolecule/skills
 
-Public Agent Skills catalog installable via [`npx skills`](https://skills.sh).
+Public Agent Skills catalog organized under `skills/<category>/<skill>/` and installable via [`npx skills`](https://skills.sh).
 
 ## Install
 
@@ -18,23 +18,23 @@ npx skills@latest add markromolecule/skills --skill shut-up-shakespeare
 
 ## Available Skills
 
-| Skill                                                          | Tags                                                                              | Summary                                                                                                      | Install                                                                   |
-| -------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| [`shut-up-shakespeare`](./skills/shut-up-shakespeare/SKILL.md) | `engineering`, `writing`, `documentation`, `ui-ux`, `plain-language`, `anti-slop` | Plain, fact-based writing skill for UI copy, Markdown docs, and code comments with a zero-dependency linter. | `npx skills@latest add markromolecule/skills --skill shut-up-shakespeare` |
+| Category       | Skill                                                                       | Tags                                                                              | Summary                                                                                                      | Install                                                                   |
+| -------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `productivity` | [`shut-up-shakespeare`](./skills/productivity/shut-up-shakespeare/SKILL.md) | `engineering`, `writing`, `documentation`, `ui-ux`, `plain-language`, `anti-slop` | Plain, fact-based writing skill for UI copy, Markdown docs, and code comments with a zero-dependency linter. | `npx skills@latest add markromolecule/skills --skill shut-up-shakespeare` |
 
 ## Highlight: `shut-up-shakespeare`
 
 Use `shut-up-shakespeare` standalone or on top of visual UI/UX skills (`ui-ux`, `apple-design`, `frontend-design`):
 
-- Strips AI filler across UI copy, Markdown docs, and code comments using [`references/rules.md`](./skills/shut-up-shakespeare/references/rules.md).
+- Strips AI filler across UI copy, Markdown docs, and code comments using [`references/rules.md`](./skills/productivity/shut-up-shakespeare/references/rules.md).
 - Bans em-dashes, spaced en-dashes, inflated vocabulary, hype phrasing, and doc throat-clearing.
-- Creates a repo-root `CONTENT.md` from [`references/content-template.md`](./skills/shut-up-shakespeare/references/content-template.md) for UI copy, while skipping scaffolding on docs and comments.
-- Includes a zero-dependency Node linter at [`scripts/lint-copy.mjs`](./skills/shut-up-shakespeare/scripts/lint-copy.mjs):
+- Creates a repo-root `CONTENT.md` from [`references/content-template.md`](./skills/productivity/shut-up-shakespeare/references/content-template.md) for UI copy, while skipping scaffolding on docs and comments.
+- Includes a zero-dependency Node linter at [`scripts/lint-copy.mjs`](./skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs):
 
 ```bash
-node skills/shut-up-shakespeare/scripts/lint-copy.mjs --text "Save changes"
-node skills/shut-up-shakespeare/scripts/lint-copy.mjs --file README.md
-node skills/shut-up-shakespeare/scripts/lint-copy.mjs --file src/cache.ts
+node skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs --text "Save changes"
+node skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs --file README.md
+node skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs --file src/cache.ts
 ```
 
 ## Development and Verification

@@ -21,13 +21,14 @@ updated: 2026-12-28
 | `ADR-0002` | Deterministic workflow-native CI/CD & `node:test` skill evals  | `accepted` | [`ADR-0002-deterministic-workflow-native-ci-and-evals.md`](../adr/ADR-0002-deterministic-workflow-native-ci-and-evals.md)                     | `public-skills-foundation`       |
 | `ADR-0003` | Multi-surface anti-slop core & zero-dep code comment extractor | `accepted` | [`ADR-0003-multi-surface-unslop-and-comment-linting.md`](../adr/ADR-0003-multi-surface-unslop-and-comment-linting.md)                         | `generalize-shut-up-shakespeare` |
 | `ADR-0004` | Minimal 2-folder skill layout & strict self-linting            | `accepted` | [`ADR-0004-minimal-two-folder-skill-layout-and-strict-self-lint.md`](../adr/ADR-0004-minimal-two-folder-skill-layout-and-strict-self-lint.md) | `simplify-shut-up-shakespeare`   |
+| `ADR-0005` | Strict 2-level `skills/<category>/<skill-name>/` catalog       | `accepted` | [`ADR-0005-categorized-two-level-skills-catalog.md`](../adr/ADR-0005-categorized-two-level-skills-catalog.md)                                 | `categorized-skills-layout`      |
 
 ## Key Codebase Pointers
 
-| Boundary / Module          | Path                          | Why It Matters                                                                                      |
-| -------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| Public skills catalog      | `skills/<name>/`              | Flattened `npx skills@latest add`-installable skills (categories via tags & `README.md`)            |
-| First skill                | `skills/shut-up-shakespeare/` | Plain-language UI copywriting layer skill (migrated from `skills/engineering/shut-up-shakespeare/`) |
-| Evaluation suites          | `evals/`                      | Skill quality and regression evaluation suites (`evals/results/` gitignored)                        |
-| CI/CD workflows            | `.github/workflows/`          | Validation, test, eval, and release workflows targeting `master`                                    |
-| Personal harness submodule | `.context-factory/`           | Dev workflow harness submodule (must stay isolated from public skill installs)                      |
+| Boundary / Module          | Path                                       | Why It Matters                                                                       |
+| -------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Public skills catalog      | `skills/<category>/<name>/`                | Categorized 2-level `npx skills@latest add`-installable catalog (`ADR-0005`)         |
+| First skill                | `skills/productivity/shut-up-shakespeare/` | Plain-language anti-slop writing skill for UI copy, Markdown docs, and code comments |
+| Evaluation suites          | `evals/`                                   | Skill quality and regression evaluation suites (`evals/results/` gitignored)         |
+| CI/CD workflows            | `.github/workflows/`                       | Validation, test, eval, and release workflows targeting `master`                     |
+| Personal harness submodule | `.context-factory/`                        | Dev workflow harness submodule (must stay isolated from public skill installs)       |
