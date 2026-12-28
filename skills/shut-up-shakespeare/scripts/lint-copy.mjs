@@ -252,7 +252,7 @@ const REGEX_PRECEDING_CHARS = new Set([
 ]);
 
 const DIRECTIVE_LINE_REGEX =
-  /^[ \t]*(?:@(?:ts-expect-error|ts-ignore|ts-nocheck|ts-check)\b|eslint-(?:disable|enable)(?:-next-line|-line)?\b|eslint\s+|globals?\s+|prettier-ignore\b|biome-ignore\b|oxlint-disable\b|(?:istanbul|c8|v8)\s+ignore\b|noqa\b|type:\s*ignore\b|pylint:|mypy:|pyright:|fmt:\s*(?:off|on)\b|pragma:\s*no\s*cover\b|nolint\b|go:[a-z]+|clippy::|SPDX-License-Identifier:|Copyright\b).*$/gim;
+  /^[ \t]*(?:@(?:ts-expect-error|ts-ignore|ts-nocheck|ts-check)\b|eslint-(?:disable|enable)(?:-next-line|-line)?\b|eslint-env\b|prettier-ignore\b|biome-ignore\b|oxlint-disable\b|(?:istanbul|c8|v8)\s+ignore\b|noqa\b|type:\s*ignore\b|pylint:|mypy:|pyright:|fmt:\s*(?:off|on)\b|pragma:\s*no\s*cover\b|nolint\b|go:[a-z]+|clippy::|SPDX-License-Identifier:|Copyright\b).*$/gim;
 
 const JSDOC_INLINE_LINK_REGEX =
   /\{@(?:link|linkcode|linkplain|tutorial)\s+[^}\n]+\}/gi;
@@ -593,6 +593,17 @@ function extractHashComments(text) {
         if (cur === quote || cur === "\n") {
           break;
         }
+      }
+      continue;
+    }
+
+    if (
+      (ch === "h" || ch === "H") &&
+      /^https?:\/\//i.test(text.slice(i, i + 8))
+    ) {
+      while (i < text.length && !/[\s"'`<>()]/.test(text[i])) {
+        pushMask(text[i]);
+        i += 1;
       }
       continue;
     }

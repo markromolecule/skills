@@ -336,6 +336,46 @@ describe("shut-up-shakespeare lint-copy.mjs", () => {
     );
   });
 
+  it("handles adversarial comment edge cases: normal prose starting with Global/ESLint, nested templates, division operators, and unquoted YAML URL fragments", async () => {
+    const mod = await loadLintModule();
+
+    const trickyTs = [
+      "// Global cache — leverage TTL to avoid stale reads.",
+      "// ESLint checks must not streamline errors.",
+      "const nested = `a ${`b // elevate`} // seamless`; // robust",
+      "const ratio = (10 + 20) / 2; // delve",
+    ].join("\n");
+
+    const tsResult = parseCopyLintResult(
+      mod.lintCopy(trickyTs, { codeCommentStyle: "c-style" }),
+    );
+    assert.equal(tsResult.passed, false);
+    assert.deepEqual(
+      tsResult.findings.map((finding) => ({
+        line: finding.line,
+        rule: finding.rule,
+        match: finding.match.toLowerCase(),
+      })),
+      [
+        { line: 1, rule: "no-em-dash", match: "—" },
+        { line: 1, rule: "no-inflated-vocabulary", match: "leverage" },
+        { line: 2, rule: "no-inflated-vocabulary", match: "streamline" },
+        { line: 3, rule: "no-inflated-vocabulary", match: "robust" },
+        { line: 4, rule: "no-inflated-vocabulary", match: "delve" },
+      ],
+    );
+
+    const trickyYaml = [
+      "docs_url: https://example.com/guide#elevate-seamless",
+      "# Keep timeout under 5 seconds.",
+    ].join("\n");
+    const yamlResult = parseCopyLintResult(
+      mod.lintCopy(trickyYaml, { codeCommentStyle: "hash" }),
+    );
+    assert.equal(yamlResult.passed, true);
+    assert.equal(yamlResult.errorCount, 0);
+  });
+
   it("treats long sentences as warnings by default and errors under strict mode", async () => {
     const mod = await loadLintModule();
     const wordySentence =
