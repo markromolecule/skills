@@ -10,9 +10,8 @@ updated: 2026-12-28
 
 ## Active Feature Contexts
 
-| Feature                     | Status  | Context Brief                                                                                          | Task Plan                                                              | Task Branch                              | Owner Agent |
-| --------------------------- | ------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------- | ----------- |
-| `categorized-skills-layout` | `ready` | [`categorized-skills-layout-2026-12-28/CONTEXT.md`](./categorized-skills-layout-2026-12-28/CONTEXT.md) | [`TASK.md`](../tasks/004-categorized-skills-layout-2026-12-28/TASK.md) | `refactor/004-categorized-skills-layout` | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 

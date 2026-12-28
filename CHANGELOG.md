@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Reorganized the public skills catalog to a strict 2-level `skills/<category>/<skill-name>/SKILL.md` layout (moved `shut-up-shakespeare` to `skills/productivity/shut-up-shakespeare/`), preserving `npx skills@latest add` discovery and flattened consumer installs (`ADR-0005`).
 - Generalized `shut-up-shakespeare` (`SKILL.md` and `references/rules.md`) into a concise universal anti-slop core covering UI copy, Markdown documentation, and code comments with conditional `CONTENT.md` scaffolding (UI copy only).
 - Decluttered `skills/shut-up-shakespeare/` to a 2-folder, 4-file layout (`SKILL.md`, `references/rules.md`, `references/content-template.md`, `scripts/lint-copy.mjs`), unslopped all skill docs, refactored `lint-copy.mjs`, and enforced `--strict` self-linting across every file in the skill.
 
