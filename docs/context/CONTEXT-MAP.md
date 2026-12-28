@@ -10,16 +10,18 @@ updated: 2026-12-28
 
 ## Active Feature Contexts
 
-| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
-| ------- | ------ | ------------- | --------- | ----------- | ----------- |
+| Feature                        | Status  | Context Brief                                                                                                | Task Plan                                                                 | Task Branch                                 | Owner Agent |
+| ------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------- | ----------- |
+| `simplify-shut-up-shakespeare` | `ready` | [`simplify-shut-up-shakespeare-2026-12-28/CONTEXT.md`](./simplify-shut-up-shakespeare-2026-12-28/CONTEXT.md) | [`TASK.md`](../tasks/003-simplify-shut-up-shakespeare-2026-12-28/TASK.md) | `refactor/003-simplify-shut-up-shakespeare` | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 
-| ID         | Decision                                                       | Status     | ADR                                                                                                                           | Related Feature                  |
-| ---------- | -------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| `ADR-0001` | Public skill distribution & flattened `skills/<name>/` catalog | `accepted` | [`ADR-0001-public-skill-distribution-and-catalog-layout.md`](../adr/ADR-0001-public-skill-distribution-and-catalog-layout.md) | `public-skills-foundation`       |
-| `ADR-0002` | Deterministic workflow-native CI/CD & `node:test` skill evals  | `accepted` | [`ADR-0002-deterministic-workflow-native-ci-and-evals.md`](../adr/ADR-0002-deterministic-workflow-native-ci-and-evals.md)     | `public-skills-foundation`       |
-| `ADR-0003` | Multi-surface anti-slop core & zero-dep code comment extractor | `accepted` | [`ADR-0003-multi-surface-unslop-and-comment-linting.md`](../adr/ADR-0003-multi-surface-unslop-and-comment-linting.md)         | `generalize-shut-up-shakespeare` |
+| ID         | Decision                                                       | Status     | ADR                                                                                                                                           | Related Feature                  |
+| ---------- | -------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `ADR-0001` | Public skill distribution & flattened `skills/<name>/` catalog | `accepted` | [`ADR-0001-public-skill-distribution-and-catalog-layout.md`](../adr/ADR-0001-public-skill-distribution-and-catalog-layout.md)                 | `public-skills-foundation`       |
+| `ADR-0002` | Deterministic workflow-native CI/CD & `node:test` skill evals  | `accepted` | [`ADR-0002-deterministic-workflow-native-ci-and-evals.md`](../adr/ADR-0002-deterministic-workflow-native-ci-and-evals.md)                     | `public-skills-foundation`       |
+| `ADR-0003` | Multi-surface anti-slop core & zero-dep code comment extractor | `accepted` | [`ADR-0003-multi-surface-unslop-and-comment-linting.md`](../adr/ADR-0003-multi-surface-unslop-and-comment-linting.md)                         | `generalize-shut-up-shakespeare` |
+| `ADR-0004` | Minimal 2-folder skill layout & strict self-linting            | `accepted` | [`ADR-0004-minimal-two-folder-skill-layout-and-strict-self-lint.md`](../adr/ADR-0004-minimal-two-folder-skill-layout-and-strict-self-lint.md) | `simplify-shut-up-shakespeare`   |
 
 ## Key Codebase Pointers
 
