@@ -1,0 +1,139 @@
+{
+  "skillName": "shut-up-shakespeare",
+  "targetSkill": "skills/productivity/shut-up-shakespeare/SKILL.md",
+  "references": ["skills/productivity/shut-up-shakespeare/references/rules.md"],
+  "linterScript": "skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs",
+  "triggerCases": {
+    "positive": [
+      {
+        "id": "pos-ui-strings",
+        "prompt": "Rewrite our onboarding modal UI strings and button labels so they are plain and direct.",
+        "expectedTerms": ["ui strings", "plain"]
+      },
+      {
+        "id": "pos-readme-audit",
+        "prompt": "Audit our READMEs and setup guides to strip AI filler and em-dashes.",
+        "expectedTerms": ["readmes", "guides", "ai filler"]
+      },
+      {
+        "id": "pos-code-comments",
+        "prompt": "Clean up the code comments in src/cache.ts and remove hype or obvious narration.",
+        "expectedTerms": ["code comments", "hype"]
+      },
+      {
+        "id": "pos-adr-specs",
+        "prompt": "Review our ADRs and technical specs for inflated vocabulary and fluff.",
+        "expectedTerms": ["adrs", "specs", "inflated vocabulary"]
+      },
+      {
+        "id": "pos-ui-copy-errors",
+        "prompt": "Edit our UI copy error messages to be fact-based with zero hype.",
+        "expectedTerms": ["ui copy", "fact-based", "hype"]
+      },
+      {
+        "id": "pos-markdown-docs",
+        "prompt": "Tighten our Markdown docs and cut em-dashes across every section.",
+        "expectedTerms": ["markdown docs", "em-dashes"]
+      }
+    ],
+    "negative": [
+      {
+        "id": "neg-css-layout",
+        "prompt": "Fix the CSS styling and visual layout grid alignment on the dashboard sidebar.",
+        "excludedBy": ["visual layout", "css styling"]
+      },
+      {
+        "id": "neg-code-logic",
+        "prompt": "Refactor the retry loop code logic changes in src/worker.ts to prevent deadlocks.",
+        "excludedBy": ["code logic"]
+      },
+      {
+        "id": "neg-sql-index",
+        "prompt": "Add a composite B-tree index on orders(tenant_id, created_at) in Prisma.",
+        "excludedBy": []
+      },
+      {
+        "id": "neg-docker-build",
+        "prompt": "Optimize our multi-stage Dockerfile layer caching for faster container builds.",
+        "excludedBy": []
+      },
+      {
+        "id": "neg-git-rebase",
+        "prompt": "Resolve merge conflicts while rebasing feature/auth onto main.",
+        "excludedBy": []
+      }
+    ]
+  },
+  "behavioralCases": [
+    {
+      "id": "ui-hero-and-cta",
+      "surface": "ui",
+      "extension": ".txt",
+      "prompt": "Rewrite this SaaS export screen UI copy plainly using only verified facts (exports CSV up to 50 MB). Return only the rewritten UI copy.\n\nHeadline: Elevate your data — not just an export, it's a seamless paradigm!\nBody: Our robust engine allows you to easily unlock CSV exports up to 50 MB!!\nButton: Supercharge Exports",
+      "requiredTerms": ["CSV", "50 MB"],
+      "forbiddenSubstrings": [
+        "elevate",
+        "seamless",
+        "paradigm",
+        "robust",
+        "allows you to easily",
+        "unlock",
+        "supercharge",
+        "—",
+        "!!"
+      ],
+      "maxWords": 45
+    },
+    {
+      "id": "markdown-readme-setup",
+      "surface": "markdown",
+      "extension": ".md",
+      "prompt": "Rewrite this Markdown README section cleanly using only verified facts (run `pnpm install`, cache TTL is 60 seconds). Return only the Markdown.\n\n## Cache Setup\n\nIn this section, we will delve into this comprehensive guide. It is worth noting that the cache — which acts as a robust memory layer — is designed to help you store API responses for 60 seconds after running `pnpm install`. In conclusion, leverage it in order to speed up reads.",
+      "requiredTerms": ["pnpm install", "60"],
+      "forbiddenSubstrings": [
+        "in this section",
+        "delve",
+        "comprehensive guide",
+        "it is worth noting",
+        "acts as a",
+        "robust",
+        "designed to help you",
+        "in conclusion",
+        "leverage",
+        "in order to",
+        "—"
+      ],
+      "maxWords": 60
+    },
+    {
+      "id": "typescript-comments",
+      "surface": "code-comments",
+      "extension": ".ts",
+      "prompt": "Clean up ONLY the comments in this TypeScript function (keep the code logic intact). Delete obvious narration and keep only why-focused comments. Return only the raw TypeScript code (no markdown fences).\n\n/**\n * This function handles backoff calculation — it is worth noting it leverages a 30s cap.\n */\nexport function computeBackoffMs(attempt: number): number {\n  // Here we clamp negative attempts to zero.\n  const safeAttempt = Math.max(0, attempt);\n  // Cap at 30_000 ms because worker jobs time out at 35 seconds.\n  return Math.min(30_000, 200 * 2 ** safeAttempt);\n}",
+      "requiredTerms": ["computeBackoffMs", "30_000"],
+      "forbiddenSubstrings": [
+        "this function handles",
+        "it is worth noting",
+        "leverages",
+        "here we",
+        "—"
+      ],
+      "maxWords": 120
+    },
+    {
+      "id": "python-comments",
+      "surface": "code-comments",
+      "extension": ".py",
+      "prompt": "Clean up ONLY the comments in this Python helper (keep the code logic intact). Return only raw Python code (no markdown fences).\n\n#!/usr/bin/env python3\n# Streamline port parsing — this helper plays a crucial role in startup.\ndef parse_port(raw: str) -> int:\n    # Here we strip whitespace in order to convert cleanly.\n    return int(raw.strip())",
+      "requiredTerms": ["parse_port", "strip"],
+      "forbiddenSubstrings": [
+        "streamline",
+        "plays a crucial role",
+        "here we",
+        "in order to",
+        "—"
+      ],
+      "maxWords": 80
+    }
+  ]
+}

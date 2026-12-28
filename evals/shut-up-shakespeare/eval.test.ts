@@ -6,6 +6,13 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import type { CopyLintFinding, CopyLintResult } from "../../types/catalog.d.ts";
+import {
+  evaluateTriggerAlignment,
+  extractFrontmatterDescription,
+  formatBehavioralReport,
+  gradeBehavioralOutput,
+  parsePromptsConfig,
+} from "../run-behavioral.ts";
 
 const EVAL_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(EVAL_DIR, "..", "..");
@@ -247,5 +254,113 @@ describe(`eval suite: ${config.id}`, () => {
         );
       }
     }
+  });
+
+  it("Tier 2: satisfies positive and negative trigger routing contracts in prompts.json", async () => {
+    const promptsConfig = parsePromptsConfig(
+      JSON.parse(await readFile(path.join(EVAL_DIR, "prompts.json"), "utf8")),
+    );
+    const skillRaw = await readFile(
+      path.join(REPO_ROOT, promptsConfig.targetSkill),
+      "utf8",
+    );
+    const description = extractFrontmatterDescription(skillRaw);
+    const report = evaluateTriggerAlignment(
+      description,
+      promptsConfig.triggerCases,
+    );
+
+    assert.equal(report.hasUseWhenClause, true);
+    assert.equal(report.hasDoNotUseClause, true);
+    assert.deepEqual(report.positiveFailures, []);
+    assert.deepEqual(report.negativeFailures, []);
+    assert.equal(report.passed, true);
+  });
+
+  it("Tier 3 (offline): grades sloppy baseline vs. clean with-skill outputs and formats report", async () => {
+    const promptsConfig = parsePromptsConfig(
+      JSON.parse(await readFile(path.join(EVAL_DIR, "prompts.json"), "utf8")),
+    );
+    const uiCase = promptsConfig.behavioralCases[0];
+    if (uiCase === undefined) {
+      assert.fail("Expected at least one behavioral case");
+    }
+
+    const sloppyBaseline =
+      "Elevate your workflow — seamless CSV exports up to 50 MB!!";
+    const cleanWithSkill =
+      "Export CSV files up to 50 MB.\n\nButton: Export CSV";
+
+    const baselineGrade = await gradeBehavioralOutput(
+      sloppyBaseline,
+      uiCase,
+      LINTER_ABS_PATH,
+    );
+    assert.equal(baselineGrade.passed, false);
+    assert.ok(baselineGrade.lintErrorCount > 0);
+    assert.ok(baselineGrade.foundForbiddenSubstrings.length > 0);
+
+    const skillGrade = await gradeBehavioralOutput(
+      cleanWithSkill,
+      uiCase,
+      LINTER_ABS_PATH,
+    );
+    assert.equal(skillGrade.passed, true);
+    assert.equal(skillGrade.lintErrorCount, 0);
+    assert.equal(skillGrade.lintWarningCount, 0);
+    assert.deepEqual(skillGrade.missingRequiredTerms, []);
+    assert.deepEqual(skillGrade.foundForbiddenSubstrings, []);
+
+    const markdown = formatBehavioralReport({
+      skillName: promptsConfig.skillName,
+      model: "dry-run-model",
+      endpoint: "http://localhost:11434/v1/chat/completions",
+      timestamp: "2026-12-28T00-00-00Z",
+      triggerAlignment: {
+        passed: true,
+        hasUseWhenClause: true,
+        hasDoNotUseClause: true,
+        positiveFailures: [],
+        negativeFailures: [],
+      },
+      comparisons: [
+        {
+          id: uiCase.id,
+          surface: uiCase.surface,
+          baseline: baselineGrade,
+          withSkill: skillGrade,
+          baselineOutput: sloppyBaseline,
+          withSkillOutput: cleanWithSkill,
+        },
+      ],
+    });
+    assert.match(markdown, /# Behavioral Eval Report: `shut-up-shakespeare`/);
+    assert.match(markdown, /\| `ui-hero-and-cta` \| `ui` \|/);
+  });
+
+  it("Tier 3 (offline CLI): supports --help, --dry-run, and exits 2 when live env vars are missing", () => {
+    const runnerPath = path.join(REPO_ROOT, "evals", "run-behavioral.ts");
+
+    const helpRun = spawnSync(process.execPath, [runnerPath, "--help"], {
+      encoding: "utf8",
+    });
+    assert.equal(helpRun.status, 0);
+    assert.match(helpRun.stdout, /EVAL_API_URL/);
+
+    const dryRun = spawnSync(process.execPath, [runnerPath, "--dry-run"], {
+      encoding: "utf8",
+    });
+    assert.equal(dryRun.status, 0);
+    assert.match(
+      dryRun.stdout,
+      /DRY-RUN \[shut-up-shakespeare\] triggers=PASS/,
+    );
+
+    const missingEnvRun = spawnSync(process.execPath, [runnerPath], {
+      encoding: "utf8",
+      env: { PATH: process.env.PATH ?? "" },
+    });
+    assert.equal(missingEnvRun.status, 2);
+    assert.match(missingEnvRun.stderr, /Set EVAL_MODEL/);
   });
 });

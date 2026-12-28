@@ -13,7 +13,8 @@
     "format:check": "prettier --check \".github/**/*.{yml,yaml}\" \"docs/**/*.md\" \"evals/**/*.{json,md,ts}\" \"!evals/results/**\" \"skills/**/*.{md,mjs,yaml}\" \"tests/**/*.ts\" \"types/**/*.d.ts\" \"CHANGELOG.md\" \"README.md\" \"package.json\" \"tsconfig.json\" \".prettierrc\"",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"tests/*.test.ts\"",
-    "eval": "node --test \"evals/**/*.test.ts\""
+    "eval": "node --test \"evals/**/*.test.ts\"",
+    "eval:llm": "node evals/run-behavioral.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "03"
 task_branch: "feat/005-production-skill-quality"
 base_commit: "ada1f7f"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-28"
 tags: [task, phase]
@@ -36,10 +36,10 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `03.1` — Create `evals/shut-up-shakespeare/prompts.json` with positive/negative trigger cases and 4 behavioral prompts + rubrics.
-- [ ] `03.2` — Implement zero-dep `evals/run-behavioral.ts` (strict TypeScript, `erasableSyntaxOnly: true`, zero `any`, native `fetch`, `--dry-run`, `--help`, exit `2` on missing config, reports written to `evals/results/`).
-- [ ] `03.3` — Extend `evals/shut-up-shakespeare/eval.json` and `evals/shut-up-shakespeare/eval.test.ts` with Tier-2 trigger/prompt contract checks and offline unit tests for Tier-3 grading + `--dry-run` CLI.
-- [ ] `03.4` — Add `"eval:llm"` to `package.json` and document it concisely in `README.md`.
+- [x] `03.1` — Create `evals/shut-up-shakespeare/prompts.json` with positive/negative trigger cases and 4 behavioral prompts + rubrics.
+- [x] `03.2` — Implement zero-dep `evals/run-behavioral.ts` (strict TypeScript, `erasableSyntaxOnly: true`, zero `any`, native `fetch`, `--dry-run`, `--help`, exit `2` on missing config, reports written to `evals/results/`).
+- [x] `03.3` — Extend `evals/shut-up-shakespeare/eval.json` and `evals/shut-up-shakespeare/eval.test.ts` with Tier-2 trigger/prompt contract checks and offline unit tests for Tier-3 grading + `--dry-run` CLI.
+- [x] `03.4` — Add `"eval:llm"` to `package.json` and document it concisely in `README.md`.
 
 ## Verification
 

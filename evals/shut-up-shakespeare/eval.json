@@ -90,8 +90,13 @@
     {
       "file": "skills/productivity/shut-up-shakespeare/SKILL.md",
       "requiredSubstrings": [
+        "Use when",
+        "Do not use",
         "CONTENT.md",
         "DESIGN.md",
+        "## Examples",
+        "Pass 1",
+        "Pass 2",
         "Before | After | Why",
         "Markdown docs",
         "Code comments",
