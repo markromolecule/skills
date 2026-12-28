@@ -10,9 +10,8 @@ updated: 2026-12-28
 
 ## Active Feature Contexts
 
-| Feature                    | Status  | Context Brief                                                                                        | Task Plan                                                             | Task Branch                         | Owner Agent |
-| -------------------------- | ------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------- | ----------- |
-| `production-skill-quality` | `ready` | [`production-skill-quality-2026-12-28/CONTEXT.md`](./production-skill-quality-2026-12-28/CONTEXT.md) | [`TASK.md`](../tasks/005-production-skill-quality-2026-12-28/TASK.md) | `feat/005-production-skill-quality` | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 

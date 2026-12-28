@@ -32,11 +32,11 @@ tags: [task]
 
 ## 3. Phases
 
-| Phase | File                                                                                                     | Goal                                                                                             | Depends On | Verification                                                                               | Commit      | Status |
-| ----- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------ | ----------- | ------ |
-| `01`  | [`01-semantic-linter-rules-and-skill-upgrade.md`](./01-semantic-linter-rules-and-skill-upgrade.md)       | Add semantic slop linter rules, upgrade `SKILL.md` (triggers, examples, Pass 2), sync `rules.md` | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval`                            | `ff9b608`   | `done` |
-| `02`  | [`02-anti-bloat-caps-and-generic-multi-skill-ci.md`](./02-anti-bloat-caps-and-generic-multi-skill-ci.md) | Enforce `SKILL.md`/`references/` line caps & generic multi-skill discovery in tests and `ci.yml` | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` + local `npx` check        | `a6ddbfb`   | `done` |
-| `03`  | [`03-tier2-triggers-and-tier3-behavioral-evals.md`](./03-tier2-triggers-and-tier3-behavioral-evals.md)   | Add Tier-2 `prompts.json` trigger/rubric tests, zero-dep Tier-3 `evals/run-behavioral.ts`, docs  | `02`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval && pnpm eval:llm --dry-run` | _committed_ | `done` |
+| Phase | File                                                                                                     | Goal                                                                                             | Depends On | Verification                                                                               | Commit    | Status |
+| ----- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------ | --------- | ------ |
+| `01`  | [`01-semantic-linter-rules-and-skill-upgrade.md`](./01-semantic-linter-rules-and-skill-upgrade.md)       | Add semantic slop linter rules, upgrade `SKILL.md` (triggers, examples, Pass 2), sync `rules.md` | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval`                            | `ff9b608` | `done` |
+| `02`  | [`02-anti-bloat-caps-and-generic-multi-skill-ci.md`](./02-anti-bloat-caps-and-generic-multi-skill-ci.md) | Enforce `SKILL.md`/`references/` line caps & generic multi-skill discovery in tests and `ci.yml` | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` + local `npx` check        | `a6ddbfb` | `done` |
+| `03`  | [`03-tier2-triggers-and-tier3-behavioral-evals.md`](./03-tier2-triggers-and-tier3-behavioral-evals.md)   | Add Tier-2 `prompts.json` trigger/rubric tests, zero-dep Tier-3 `evals/run-behavioral.ts`, docs  | `02`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval && pnpm eval:llm --dry-run` | `f2a8c3d` | `done` |
 
 ## 4. Risks & Blockers
 
@@ -47,4 +47,4 @@ tags: [task]
 - [x] Task branch created and verified (`feat/005-production-skill-quality`)
 - [x] User approved phase breakdown before `execute` starts
 - [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, tests, evals)
-- [ ] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `master`
+- [x] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `master`
