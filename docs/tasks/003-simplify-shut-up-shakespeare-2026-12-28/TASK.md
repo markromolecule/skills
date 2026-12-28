@@ -32,10 +32,10 @@ tags: [task]
 
 ## 3. Phases
 
-| Phase | File                                                                                       | Goal                                                                                | Depends On | Verification                                                    | Commit | Status    |
-| ----- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------- | ------ | --------- |
-| `01`  | [`01-refactor-linter-script.md`](./01-refactor-linter-script.md)                           | Refactor `scripts/lint-copy.mjs` (~1,036 → ~450 lines) with identical exports & CLI | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`    | `planned` |
-| `02`  | [`02-consolidate-and-unslop-skill-layout.md`](./02-consolidate-and-unslop-skill-layout.md) | Consolidate to 2-folder / 4-file layout, unslop all docs, and sync tests/evals/CI   | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`    | `planned` |
+| Phase | File                                                                                       | Goal                                                                                | Depends On | Verification                                                    | Commit      | Status    |
+| ----- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------- | ----------- | --------- |
+| `01`  | [`01-refactor-linter-script.md`](./01-refactor-linter-script.md)                           | Refactor `scripts/lint-copy.mjs` (~1,036 → ~450 lines) with identical exports & CLI | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | _committed_ | `done`    |
+| `02`  | [`02-consolidate-and-unslop-skill-layout.md`](./02-consolidate-and-unslop-skill-layout.md) | Consolidate to 2-folder / 4-file layout, unslop all docs, and sync tests/evals/CI   | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`         | `planned` |
 
 ## 4. Risks & Blockers
 

@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "refactor/003-simplify-shut-up-shakespeare"
 base_commit: "c09c8ee"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-28"
 tags: [task, phase]
@@ -32,9 +32,9 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `01.1` — Replace the manually expanded 90-line `INFLATED_VOCABULARY` literal with a compact declarative word-family table built into the exact same frozen key→suggestion map.
-- [ ] `01.2` — Extract shared helpers for scanning quoted strings (`skipQuoted`) and collecting regex rule findings (`collectMatches`), deduplicating C-style/hash comment scanning and `lintCopy` rule loops.
-- [ ] `01.3` — Keep comments inside `lint-copy.mjs` brief and why-focused; verify `node skills/shut-up-shakespeare/scripts/lint-copy.mjs --file skills/shut-up-shakespeare/scripts/lint-copy.mjs --strict` exits `0` (`0` errors, `0` warnings).
+- [x] `01.1` — Replace the manually expanded 90-line `INFLATED_VOCABULARY` literal with a compact declarative word-family table built into the exact same frozen key→suggestion map.
+- [x] `01.2` — Extract shared helpers for scanning quoted strings (`skipQuoted`) and collecting regex rule findings (`collectMatches`), deduplicating C-style/hash comment scanning and `lintCopy` rule loops.
+- [x] `01.3` — Keep comments inside `lint-copy.mjs` brief and why-focused; verify `node skills/shut-up-shakespeare/scripts/lint-copy.mjs --file skills/shut-up-shakespeare/scripts/lint-copy.mjs --strict` exits `0` (`0` errors, `0` warnings).
 
 ## Verification
 
