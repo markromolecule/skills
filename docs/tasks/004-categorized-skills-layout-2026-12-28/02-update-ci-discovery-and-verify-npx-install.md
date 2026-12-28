@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "refactor/004-categorized-skills-layout"
 base_commit: "cee939d"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-28"
 tags: [task, phase]
@@ -33,9 +33,9 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `02.1` — Update `.github/workflows/ci.yml` `npx-install-check` to count and verify `skills/*/*/SKILL.md` entries while asserting flattened consumer install to `.claude/skills/shut-up-shakespeare/`.
-- [ ] `02.2` — Sync `Key Codebase Pointers` in `docs/context/CONTEXT-MAP.md`.
-- [ ] `02.3` — Run the exact CI `npx-install-check` shell steps locally against `git archive HEAD` to verify live discovery and install end-to-end.
+- [x] `02.1` — Update `.github/workflows/ci.yml` `npx-install-check` to count and verify `skills/*/*/SKILL.md` entries while asserting flattened consumer install to `.claude/skills/shut-up-shakespeare/`.
+- [x] `02.2` — Sync `Key Codebase Pointers` in `docs/context/CONTEXT-MAP.md`.
+- [x] `02.3` — Run the exact CI `npx-install-check` shell steps locally against `git archive HEAD` to verify live discovery and install end-to-end.
 
 ## Verification
 

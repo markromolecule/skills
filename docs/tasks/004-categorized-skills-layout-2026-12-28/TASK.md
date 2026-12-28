@@ -2,7 +2,7 @@
 title: "Categorized Two-Level Skills Catalog Layout"
 type: task
 task_id: "004"
-status: in-progress # draft | approved | in-progress | done
+status: done # draft | approved | in-progress | done
 created: "2026-12-28"
 context_brief: "../../context/categorized-skills-layout-2026-12-28/CONTEXT.md"
 target_branch: "master"
@@ -32,10 +32,10 @@ tags: [task]
 
 ## 3. Phases
 
-| Phase | File                                                                                                     | Goal                                                                                 | Depends On | Verification                                                    | Commit      | Status    |
-| ----- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------- | --------------------------------------------------------------- | ----------- | --------- |
-| `01`  | [`01-move-skill-and-update-catalog-contracts.md`](./01-move-skill-and-update-catalog-contracts.md)       | Move skill to `skills/productivity/shut-up-shakespeare/` and sync tests/evals/README | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | _committed_ | `done`    |
-| `02`  | [`02-update-ci-discovery-and-verify-npx-install.md`](./02-update-ci-discovery-and-verify-npx-install.md) | Update CI `npx-install-check` for `skills/*/*/SKILL.md` and verify live install      | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `—`         | `planned` |
+| Phase | File                                                                                                     | Goal                                                                                 | Depends On | Verification                                                    | Commit      | Status |
+| ----- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------- | --------------------------------------------------------------- | ----------- | ------ |
+| `01`  | [`01-move-skill-and-update-catalog-contracts.md`](./01-move-skill-and-update-catalog-contracts.md)       | Move skill to `skills/productivity/shut-up-shakespeare/` and sync tests/evals/README | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | `72e7cad`   | `done` |
+| `02`  | [`02-update-ci-discovery-and-verify-npx-install.md`](./02-update-ci-discovery-and-verify-npx-install.md) | Update CI `npx-install-check` for `skills/*/*/SKILL.md` and verify live install      | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval` | _committed_ | `done` |
 
 ## 4. Risks & Blockers
 
@@ -45,5 +45,5 @@ tags: [task]
 
 - [x] Task branch created and verified (`refactor/004-categorized-skills-layout`)
 - [x] User approved phase breakdown before `execute` starts
-- [ ] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, tests, evals)
+- [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, tests, evals)
 - [ ] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `master`

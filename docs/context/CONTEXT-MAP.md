@@ -26,10 +26,10 @@ updated: 2026-12-28
 
 ## Key Codebase Pointers
 
-| Boundary / Module          | Path                          | Why It Matters                                                                                      |
-| -------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| Public skills catalog      | `skills/<name>/`              | Flattened `npx skills@latest add`-installable skills (categories via tags & `README.md`)            |
-| First skill                | `skills/shut-up-shakespeare/` | Plain-language UI copywriting layer skill (migrated from `skills/engineering/shut-up-shakespeare/`) |
-| Evaluation suites          | `evals/`                      | Skill quality and regression evaluation suites (`evals/results/` gitignored)                        |
-| CI/CD workflows            | `.github/workflows/`          | Validation, test, eval, and release workflows targeting `master`                                    |
-| Personal harness submodule | `.context-factory/`           | Dev workflow harness submodule (must stay isolated from public skill installs)                      |
+| Boundary / Module          | Path                                       | Why It Matters                                                                       |
+| -------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Public skills catalog      | `skills/<category>/<name>/`                | Categorized 2-level `npx skills@latest add`-installable catalog (`ADR-0005`)         |
+| First skill                | `skills/productivity/shut-up-shakespeare/` | Plain-language anti-slop writing skill for UI copy, Markdown docs, and code comments |
+| Evaluation suites          | `evals/`                                   | Skill quality and regression evaluation suites (`evals/results/` gitignored)         |
+| CI/CD workflows            | `.github/workflows/`                       | Validation, test, eval, and release workflows targeting `master`                     |
+| Personal harness submodule | `.context-factory/`                        | Dev workflow harness submodule (must stay isolated from public skill installs)       |
