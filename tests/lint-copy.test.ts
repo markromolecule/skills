@@ -377,6 +377,63 @@ describe("shut-up-shakespeare lint-copy.mjs", () => {
     assert.equal(yamlResult.errorCount, 0);
   });
 
+  it("flags weak filler errors, comment-only narration errors, and soft wordy-filler warnings", async () => {
+    const mod = await loadLintModule();
+
+    const weakFiller = parseCopyLintResult(
+      mod.lintCopy(
+        "This tool allows you to easily deploy. It is designed to help you ship and ensures that your team saves time.",
+      ),
+    );
+    assert.equal(weakFiller.passed, false);
+    assert.equal(weakFiller.errorCount, 3);
+    assert.ok(
+      weakFiller.findings.every((finding) => finding.rule === "no-ai-cadence"),
+    );
+
+    const narrationCode = [
+      "// Here we parse the incoming JSON payload.",
+      "/** This function handles retry timing. */",
+      "// Retry after 200ms because the lock releases asynchronously.",
+    ].join("\n");
+    const commentResult = parseCopyLintResult(
+      mod.lintCopy(narrationCode, { codeCommentStyle: "c-style" }),
+    );
+    assert.equal(commentResult.passed, false);
+    assert.deepEqual(
+      commentResult.findings.map((finding) => ({
+        line: finding.line,
+        rule: finding.rule,
+      })),
+      [
+        { line: 1, rule: "no-comment-narration" },
+        { line: 2, rule: "no-comment-narration" },
+      ],
+    );
+
+    const proseWithHereWe = parseCopyLintResult(
+      mod.lintCopy("Here we list the default ports.", { isMarkdown: true }),
+    );
+    assert.equal(proseWithHereWe.passed, true);
+    assert.equal(proseWithHereWe.errorCount, 0);
+
+    const wordyNormal = parseCopyLintResult(
+      mod.lintCopy("Pass --strict in order to fail on warnings."),
+    );
+    assert.equal(wordyNormal.passed, true);
+    assert.equal(wordyNormal.warningCount, 1);
+    assert.equal(wordyNormal.findings[0]?.rule, "no-wordy-filler");
+    assert.equal(wordyNormal.findings[0]?.suggestion, "to");
+
+    const wordyStrict = parseCopyLintResult(
+      mod.lintCopy("Pass --strict in order to fail on warnings.", {
+        strict: true,
+      }),
+    );
+    assert.equal(wordyStrict.passed, false);
+    assert.equal(wordyStrict.errorCount, 1);
+  });
+
   it("treats long sentences as warnings by default and errors under strict mode", async () => {
     const mod = await loadLintModule();
     const wordySentence =

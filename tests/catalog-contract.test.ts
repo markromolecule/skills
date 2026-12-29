@@ -18,6 +18,11 @@ const REPO_ROOT = path.resolve(
 );
 const SKILLS_DIR = path.join(REPO_ROOT, "skills");
 const KEBAB_CASE_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const MAX_SKILL_NAME_CHARS = 64;
+const MIN_SKILL_DESCRIPTION_CHARS = 40;
+const MAX_SKILL_DESCRIPTION_CHARS = 1024;
+const MAX_SKILL_MD_LINES = 80;
+const MAX_REFERENCE_MD_LINES = 120;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -294,9 +299,38 @@ describe("public skill catalog contract", () => {
         `SKILL.md name "${frontmatter.name}" must match folder "${skill.name}"`,
       );
       assert.ok(
+        frontmatter.name.length <= MAX_SKILL_NAME_CHARS,
+        `SKILL.md name "${frontmatter.name}" must be <= ${MAX_SKILL_NAME_CHARS} chars`,
+      );
+      const descLen = frontmatter.description.trim().length;
+      assert.ok(
+        descLen >= MIN_SKILL_DESCRIPTION_CHARS &&
+          descLen <= MAX_SKILL_DESCRIPTION_CHARS,
+        `SKILL.md description in ${skill.category}/${skill.name} must be ${MIN_SKILL_DESCRIPTION_CHARS}-${MAX_SKILL_DESCRIPTION_CHARS} chars (got ${descLen})`,
+      );
+      assert.ok(
         frontmatter.tags && frontmatter.tags.length > 0,
         `SKILL.md in ${skill.category}/${skill.name} must define tags`,
       );
+
+      const skillLineCount = skillRaw.trimEnd().split(/\r?\n/).length;
+      assert.ok(
+        skillLineCount <= MAX_SKILL_MD_LINES,
+        `${path.relative(REPO_ROOT, skill.skillMdPath)} has ${skillLineCount} lines (budget <= ${MAX_SKILL_MD_LINES})`,
+      );
+
+      const refsDir = path.join(skill.dir, "references");
+      if (await pathExists(refsDir)) {
+        const refFiles = await listMarkdownFiles(refsDir);
+        for (const refFile of refFiles) {
+          const refRaw = await readFile(refFile, "utf8");
+          const refLineCount = refRaw.trimEnd().split(/\r?\n/).length;
+          assert.ok(
+            refLineCount <= MAX_REFERENCE_MD_LINES,
+            `${path.relative(REPO_ROOT, refFile)} has ${refLineCount} lines (budget <= ${MAX_REFERENCE_MD_LINES})`,
+          );
+        }
+      }
 
       const openAiPath = path.join(skill.dir, "agents", "openai.yaml");
       if (await pathExists(openAiPath)) {
@@ -401,27 +435,35 @@ describe("public skill catalog contract", () => {
     }
   });
 
-  it("passes shut-up-shakespeare's own copy linter strictly on README.md and every file in skills/productivity/shut-up-shakespeare/", async () => {
-    const skillDir = path.join(
-      SKILLS_DIR,
-      "productivity",
-      "shut-up-shakespeare",
-    );
-    const linterPath = path.join(skillDir, "scripts", "lint-copy.mjs");
-    const targets = [
-      path.join(REPO_ROOT, "README.md"),
-      ...(await listSkillFiles(skillDir)),
-    ];
+  it("passes shut-up-shakespeare's copy linter strictly on README.md and every catalog skill file", async () => {
+    const skills = await listCategorizedSkills(SKILLS_DIR);
+    let linterPath: string | null = null;
+    const skillFiles: string[] = [];
+
+    for (const skill of skills) {
+      const candidateLinter = path.join(skill.dir, "scripts", "lint-copy.mjs");
+      if (await pathExists(candidateLinter)) {
+        linterPath = candidateLinter;
+      }
+      skillFiles.push(...(await listSkillFiles(skill.dir)));
+    }
+
+    if (linterPath === null) {
+      assert.fail("Expected a catalog skill bundling scripts/lint-copy.mjs");
+    }
+    const resolvedLinterPath: string = linterPath;
+
+    const targets = [path.join(REPO_ROOT, "README.md"), ...skillFiles];
     assert.ok(
       targets.length >= 5,
-      "Expected README.md plus all shut-up-shakespeare files",
+      "Expected README.md plus all catalog skill files",
     );
 
     for (const target of targets) {
       const rel = path.relative(REPO_ROOT, target);
-      const output = execFileSync(
+      const output: string = execFileSync(
         process.execPath,
-        [linterPath, "--file", rel, "--strict", "--json"],
+        [resolvedLinterPath, "--file", rel, "--strict", "--json"],
         { cwd: REPO_ROOT, encoding: "utf8" },
       );
       const parsed: unknown = JSON.parse(output);

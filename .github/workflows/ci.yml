@@ -141,7 +141,7 @@ jobs:
             cd "$CONSUMER_DIR"
             npx --yes skills@latest add "$SRC_DIR" \
               -p \
-              --skill shut-up-shakespeare \
+              --skill '*' \
               -a claude-code \
               --copy \
               --no-lockfile \
@@ -149,16 +149,28 @@ jobs:
               --no-gitignore \
               -y
 
-            test -f ".claude/skills/shut-up-shakespeare/SKILL.md"
-            test -f ".claude/skills/shut-up-shakespeare/references/rules.md"
-            test -f ".claude/skills/shut-up-shakespeare/references/content-template.md"
-            test -f ".claude/skills/shut-up-shakespeare/scripts/lint-copy.mjs"
+            for skill_md in "$SRC_DIR"/skills/*/*/SKILL.md; do
+              SKILL_DIR="$(dirname "$skill_md")"
+              SKILL_NAME="$(basename "$SKILL_DIR")"
+              INSTALLED_DIR=".claude/skills/${SKILL_NAME}"
 
-            node .claude/skills/shut-up-shakespeare/scripts/lint-copy.mjs --text "Save changes"
-            if node .claude/skills/shut-up-shakespeare/scripts/lint-copy.mjs --text "Elevate seamless synergy — now!!"; then
-              echo "Expected installed copy linter to fail on banned AI copy"
-              exit 1
-            fi
+              test -f "${INSTALLED_DIR}/SKILL.md"
+
+              if [[ -d "${SKILL_DIR}/references" ]]; then
+                for ref in "${SKILL_DIR}"/references/*; do
+                  test -f "${INSTALLED_DIR}/references/$(basename "$ref")"
+                done
+              fi
+
+              if [[ -f "${SKILL_DIR}/scripts/lint-copy.mjs" ]]; then
+                test -f "${INSTALLED_DIR}/scripts/lint-copy.mjs"
+                node "${INSTALLED_DIR}/scripts/lint-copy.mjs" --text "Save changes"
+                if node "${INSTALLED_DIR}/scripts/lint-copy.mjs" --text "Elevate seamless synergy — now!!"; then
+                  echo "Expected installed copy linter to fail on banned AI copy"
+                  exit 1
+                fi
+              fi
+            done
           )
 
   ci-gate:

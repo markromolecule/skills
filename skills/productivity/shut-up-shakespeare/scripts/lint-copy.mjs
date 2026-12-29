@@ -129,6 +129,33 @@ const AI_CADENCE_PATTERNS = [
     /\bplays?\s+a\s+(?:crucial|pivotal|vital|key)\s+role\b/gi,
     "Cut vague importance filler; state what it does.",
   ],
+  [
+    /\ballows?\s+you\s+to\s+easily\b/gi,
+    'Cut filler "allows you to easily"; use a direct verb.',
+  ],
+  [
+    /\bdesigned\s+to\s+help\s+you\b/gi,
+    'Cut filler "designed to help you"; state what it does.',
+  ],
+  [
+    /\bensures?\s+that\s+your\b/gi,
+    'Cut filler "ensures that your"; state the direct outcome.',
+  ],
+];
+
+const COMMENT_NARRATION_PATTERNS = [
+  [
+    /^[ \t]*here\s+we\s+[a-z]+\b/gim,
+    'Cut conversational comment narration ("Here we ..."); explain why instead.',
+  ],
+  [
+    /^[ \t]*this\s+(?:function|method|class|helper)\s+(?:is\s+responsible\s+for|handles|performs|returns|takes)\b/gim,
+    "Cut redundant comment boilerplate; note invariants or edge cases instead.",
+  ],
+];
+
+const WORDY_FILLER_WARNINGS = [
+  [/\bin\s+order\s+to\b/gi, 'Replace wordy "in order to" with "to".', "to"],
 ];
 
 const DASH_PATTERNS = [
@@ -606,6 +633,33 @@ export function lintCopy(input, options = {}) {
       message: "Avoid repeated exclamation marks.",
     }),
   );
+
+  if (codeCommentStyle !== null) {
+    for (const [pattern, message] of COMMENT_NARRATION_PATTERNS) {
+      collectMatches(cleaned, pattern, (match, pos) =>
+        push({
+          rule: "no-comment-narration",
+          severity: "error",
+          ...pos,
+          match: match[0].trim(),
+          message,
+        }),
+      );
+    }
+  }
+
+  for (const [pattern, message, suggestion] of WORDY_FILLER_WARNINGS) {
+    collectMatches(cleaned, pattern, (match, pos) =>
+      push({
+        rule: "no-wordy-filler",
+        severity: "warning",
+        ...pos,
+        match: match[0],
+        message,
+        ...(suggestion ? { suggestion } : {}),
+      }),
+    );
+  }
 
   const lines = cleaned.split("\n");
   for (let i = 0; i < lines.length; i += 1) {

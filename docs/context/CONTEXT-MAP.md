@@ -22,6 +22,7 @@ updated: 2026-12-28
 | `ADR-0003` | Multi-surface anti-slop core & zero-dep code comment extractor | `accepted` | [`ADR-0003-multi-surface-unslop-and-comment-linting.md`](../adr/ADR-0003-multi-surface-unslop-and-comment-linting.md)                         | `generalize-shut-up-shakespeare` |
 | `ADR-0004` | Minimal 2-folder skill layout & strict self-linting            | `accepted` | [`ADR-0004-minimal-two-folder-skill-layout-and-strict-self-lint.md`](../adr/ADR-0004-minimal-two-folder-skill-layout-and-strict-self-lint.md) | `simplify-shut-up-shakespeare`   |
 | `ADR-0005` | Strict 2-level `skills/<category>/<skill-name>/` catalog       | `accepted` | [`ADR-0005-categorized-two-level-skills-catalog.md`](../adr/ADR-0005-categorized-two-level-skills-catalog.md)                                 | `categorized-skills-layout`      |
+| `ADR-0006` | Three-tier skill evals & mechanical anti-bloat budgets         | `accepted` | [`ADR-0006-three-tier-skill-evals-and-anti-bloat-budgets.md`](../adr/ADR-0006-three-tier-skill-evals-and-anti-bloat-budgets.md)               | `production-skill-quality`       |
 
 ## Key Codebase Pointers
 

@@ -49,6 +49,13 @@ pnpm test
 pnpm eval
 ```
 
+Run optional local with-skill vs. without-skill LLM evals against any OpenAI-compatible endpoint (reports save to `evals/results/`):
+
+```bash
+pnpm eval:llm --dry-run
+EVAL_API_KEY=... EVAL_MODEL=gpt-4o-mini pnpm eval:llm
+```
+
 ## License
 
 [MIT](./LICENSE)
