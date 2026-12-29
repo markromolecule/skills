@@ -6,7 +6,7 @@ phase: "02"
 task_branch: "feat/006-unslop-hardening-and-map"
 base_commit: "2333b27"
 status: done # planned | in-progress | done
-commit: "" # optional short SHA recorded at closeout
+commit: "a6465aa" # optional short SHA recorded at closeout
 created: "2026-12-29"
 tags: [task, phase]
 ---

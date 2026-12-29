@@ -1,7 +1,7 @@
 ---
 feature: unslop-hardening-and-map
 date: 2026-12-29
-status: ready
+status: shipped
 grill_status: completed
 owner: pm-agent
 reviewers: [architect-agent]
