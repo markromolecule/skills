@@ -10,8 +10,9 @@ updated: 2026-12-28
 
 ## Active Feature Contexts
 
-| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
-| ------- | ------ | ------------- | --------- | ----------- | ----------- |
+| Feature                    | Status  | Context Brief                                                                                        | Task Plan                                                             | Task Branch                         | Owner Agent |
+| -------------------------- | ------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------- | ----------- |
+| `unslop-hardening-and-map` | `ready` | [`unslop-hardening-and-map-2026-12-29/CONTEXT.md`](./unslop-hardening-and-map-2026-12-29/CONTEXT.md) | [`TASK.md`](../tasks/006-unslop-hardening-and-map-2026-12-29/TASK.md) | `feat/006-unslop-hardening-and-map` | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 
