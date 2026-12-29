@@ -92,22 +92,35 @@
       "requiredSubstrings": [
         "Use when",
         "Do not use",
+        "button text",
+        "error messages",
+        "sounds AI-written",
         "CONTENT.md",
         "DESIGN.md",
+        "UNSLOP-MAP.md",
         "## Examples",
         "Pass 1",
         "Pass 2",
+        "Vague attribution",
+        "Forced groups of three",
+        "Generic endings",
         "Before | After | Why",
         "Markdown docs",
         "Code comments",
         "scripts/lint-copy.mjs",
         "references/rules.md",
-        "references/content-template.md"
+        "references/content-template.md",
+        "references/unslop-map-template.md"
       ]
     },
     {
       "file": "skills/productivity/shut-up-shakespeare/references/rules.md",
       "requiredSubstrings": [
+        "Not only X, but also Y",
+        "world-class",
+        "Cut vague attribution",
+        "Cut forced groups of three",
+        "Cut generic endings",
         "### UI Copy Budgets",
         "### UI/UX Skill Layering",
         "### Markdown Docs",
@@ -124,6 +137,16 @@
         "### Project-Specific Bans",
         "### Allowed Domain Terms",
         "## 4. Approved UI Examples"
+      ]
+    },
+    {
+      "file": "skills/productivity/shut-up-shakespeare/references/unslop-map-template.md",
+      "requiredSubstrings": [
+        "## 1. Audited Surfaces",
+        "## 2. Verified Fact Pointers",
+        "## 3. Exempt Paths",
+        "./CONTENT.md",
+        "./DESIGN.md"
       ]
     }
   ]

@@ -1,7 +1,7 @@
 ---
 title: Archived Feature Contexts
 type: context-archive
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Archived Feature Contexts
@@ -17,3 +17,4 @@ Completed and archived feature contexts moved out of [`CONTEXT-MAP.md`](./CONTEX
 | `simplify-shut-up-shakespeare`   | `shipped` | [`simplify-shut-up-shakespeare-2026-12-28/CONTEXT.md`](./simplify-shut-up-shakespeare-2026-12-28/CONTEXT.md)     | [`TASK.md`](../tasks/003-simplify-shut-up-shakespeare-2026-12-28/TASK.md)   | `refactor/003-simplify-shut-up-shakespeare` | `pm-agent`  |
 | `categorized-skills-layout`      | `shipped` | [`categorized-skills-layout-2026-12-28/CONTEXT.md`](./categorized-skills-layout-2026-12-28/CONTEXT.md)           | [`TASK.md`](../tasks/004-categorized-skills-layout-2026-12-28/TASK.md)      | `refactor/004-categorized-skills-layout`    | `pm-agent`  |
 | `production-skill-quality`       | `shipped` | [`production-skill-quality-2026-12-28/CONTEXT.md`](./production-skill-quality-2026-12-28/CONTEXT.md)             | [`TASK.md`](../tasks/005-production-skill-quality-2026-12-28/TASK.md)       | `feat/005-production-skill-quality`         | `pm-agent`  |
+| `unslop-hardening-and-map`       | `shipped` | [`unslop-hardening-and-map-2026-12-29/CONTEXT.md`](./unslop-hardening-and-map-2026-12-29/CONTEXT.md)             | [`TASK.md`](../tasks/006-unslop-hardening-and-map-2026-12-29/TASK.md)       | `feat/006-unslop-hardening-and-map`         | `pm-agent`  |

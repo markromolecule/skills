@@ -34,6 +34,21 @@
         "id": "pos-markdown-docs",
         "prompt": "Tighten our Markdown docs and cut em-dashes across every section.",
         "expectedTerms": ["markdown docs", "em-dashes"]
+      },
+      {
+        "id": "pos-button-text",
+        "prompt": "Tighten our checkout button text so every action is plain and direct.",
+        "expectedTerms": ["button text", "plain"]
+      },
+      {
+        "id": "pos-error-messages",
+        "prompt": "Review our signup error messages to strip AI filler and keep them fact-based.",
+        "expectedTerms": ["error messages", "ai filler", "fact-based"]
+      },
+      {
+        "id": "pos-sounds-ai-written",
+        "prompt": "Edit this onboarding page because the text sounds AI-written and full of hype.",
+        "expectedTerms": ["sounds ai-written", "hype"]
       }
     ],
     "negative": [

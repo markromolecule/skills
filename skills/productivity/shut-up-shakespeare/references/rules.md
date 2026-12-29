@@ -16,23 +16,26 @@ Rules enforced by `shut-up-shakespeare` and checked by [`../scripts/lint-copy.mj
 
 Replace inflated or AI-cliché words with everyday equivalents.
 
-| Avoid           | Use Instead      | Avoid           | Use Instead        |
-| --------------- | ---------------- | --------------- | ------------------ |
-| `ameliorate`    | improve, fix     | `leverage`      | use                |
-| `ascertain`     | check, find out  | `orchestrate`   | run, coordinate    |
-| `bespoke`       | custom           | `paradigm`      | model, approach    |
-| `cognizant`     | aware            | `realm`         | area, field        |
-| `commence`      | start, begin     | `revolutionize` | change, improve    |
-| `curate`        | pick, choose     | `robust`        | reliable, strong   |
-| `cutting-edge`  | new, modern      | `seamless`      | smooth, direct     |
-| `delve`         | look into, check | `spearhead`     | lead               |
-| `effortless`    | simple, fast     | `streamline`    | simplify, speed up |
-| `elevate`       | improve, raise   | `supercharge`   | speed up           |
-| `empower`       | help, let        | `synergy`       | teamwork           |
-| `endeavor`      | try              | `tapestry`      | mix, set           |
-| `facilitate`    | help, run        | `unlock`        | open, get, enable  |
-| `game-changing` | useful, major    | `utilize`       | use                |
-| `harness`       | use              | `holistic`      | full, complete     |
+| Avoid                              | Use Instead      | Avoid              | Use Instead        |
+| ---------------------------------- | ---------------- | ------------------ | ------------------ |
+| `ameliorate`                       | improve, fix     | `industry-leading` | proven             |
+| `ascertain`                        | check, find out  | `leverage`         | use                |
+| `bespoke`                          | custom           | `next-generation`  | new                |
+| `best-in-class`                    | strong           | `orchestrate`      | run, coordinate    |
+| `cognizant`                        | aware            | `paradigm`         | model, approach    |
+| `commence`                         | start, begin     | `powerful`         | capable            |
+| `curate`                           | pick, choose     | `realm`            | area, field        |
+| `cutting-edge`, `state-of-the-art` | new, modern      | `revolutionize`    | change, improve    |
+| `delve`                            | look into, check | `robust`           | reliable, strong   |
+| `effortless`                       | simple, fast     | `seamless`         | smooth, direct     |
+| `elevate`                          | improve, raise   | `spearhead`        | lead               |
+| `empower`                          | help, let        | `streamline`       | simplify, speed up |
+| `endeavor`                         | try              | `supercharge`      | speed up           |
+| `facilitate`                       | help, run        | `synergy`          | teamwork           |
+| `game-changing`                    | useful, major    | `tapestry`         | mix, set           |
+| `groundbreaking`                   | new              | `unlock`           | open, get, enable  |
+| `harness`                          | use              | `utilize`          | use                |
+| `holistic`                         | full, complete   | `world-class`      | strong             |
 
 If a banned word is a literal product name (such as `Harness`), list it under `Allowed Domain Terms` in `CONTENT.md`.
 
@@ -40,7 +43,7 @@ If a banned word is a literal product name (such as `Harness`), list it under `A
 
 Cut these phrases on sight:
 
-- **Antithesis hype:** `Not just X, it's Y`, `It's not about X, it's about Y`, `More than just X`.
+- **Antithesis hype:** `Not just X, it's Y`, `Not only X, but also Y`, `It's not about X, it's about Y`, `More than just X`.
 - **Sales openers:** `In today's fast-paced world`, `take your ... to the next level`, `Say goodbye to`.
 - **Cute errors:** `Oops!`, `Whoops!`, `We're so excited to`.
 - **Doc throat-clearing:** `In this section, we will`, `It is worth noting`, `It's important to note`, `It should be noted`, `Let's dive into`, `Let's explore`.
@@ -55,6 +58,9 @@ Cut these phrases on sight:
 3. **One noun per concept:** Keep names consistent across screens, docs, and code (do not mix `Workspace`, `Space`, and `Hub`).
 4. **No blame in errors:** State what failed and the next step (`Password must be at least 8 characters.`).
 5. **Pass the deletion test:** If cutting a sentence loses no fact, limit, or _why_, delete it.
+6. **Cut vague attribution:** Remove `experts say`, `industry standards`, or `studies show`. Name the real source or delete the claim.
+7. **Cut forced groups of three:** Replace padded triads (`fast, reliable, and scalable`) with concrete, verified traits.
+8. **Cut generic endings:** Drop filler sign-offs (`Ready to get started?`, `Happy coding!`). End on the final fact or command.
 
 ## 5. Surface Rules
 

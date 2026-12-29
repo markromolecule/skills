@@ -235,6 +235,114 @@ describe("shut-up-shakespeare lint-copy.mjs", () => {
     assert.ok(dirty.errorCount >= 5);
   });
 
+  it("flags not-only cadence and marketing hype words (powerful, world-class, and siblings)", async () => {
+    const mod = await loadLintModule();
+
+    const notOnly = parseCopyLintResult(
+      mod.lintCopy("Not only fast but also simple"),
+    );
+    assert.equal(notOnly.passed, false);
+    assert.equal(notOnly.errorCount, 1);
+    assert.equal(notOnly.findings[0]?.rule, "no-ai-cadence");
+
+    const notOnlyWithComma = parseCopyLintResult(
+      mod.lintCopy("Not only fast, but also simple."),
+    );
+    assert.equal(notOnlyWithComma.passed, false);
+    assert.equal(notOnlyWithComma.errorCount, 1);
+    assert.equal(notOnlyWithComma.findings[0]?.rule, "no-ai-cadence");
+
+    const marketingHype = parseCopyLintResult(
+      mod.lintCopy("A powerful, world-class solution"),
+    );
+    assert.equal(marketingHype.passed, false);
+    assert.equal(marketingHype.errorCount, 2);
+    assert.deepEqual(
+      marketingHype.findings.map((finding) => ({
+        rule: finding.rule,
+        word: finding.match.toLowerCase(),
+        suggestion: finding.suggestion,
+      })),
+      [
+        {
+          rule: "no-inflated-vocabulary",
+          word: "powerful",
+          suggestion: "capable",
+        },
+        {
+          rule: "no-inflated-vocabulary",
+          word: "world-class",
+          suggestion: "strong",
+        },
+      ],
+    );
+
+    const siblingHype = parseCopyLintResult(
+      mod.lintCopy(
+        "Our best-in-class, industry-leading, state-of-the-art, next-generation, groundbreaking tool.",
+      ),
+    );
+    assert.equal(siblingHype.passed, false);
+    assert.equal(siblingHype.errorCount, 5);
+    assert.deepEqual(
+      siblingHype.findings.map((finding) => ({
+        rule: finding.rule,
+        word: finding.match.toLowerCase(),
+        suggestion: finding.suggestion,
+      })),
+      [
+        {
+          rule: "no-inflated-vocabulary",
+          word: "best-in-class",
+          suggestion: "strong",
+        },
+        {
+          rule: "no-inflated-vocabulary",
+          word: "industry-leading",
+          suggestion: "proven",
+        },
+        {
+          rule: "no-inflated-vocabulary",
+          word: "state-of-the-art",
+          suggestion: "modern",
+        },
+        {
+          rule: "no-inflated-vocabulary",
+          word: "next-generation",
+          suggestion: "new",
+        },
+        {
+          rule: "no-inflated-vocabulary",
+          word: "groundbreaking",
+          suggestion: "new",
+        },
+      ],
+    );
+
+    const allowlisted = parseCopyLintResult(
+      mod.lintCopy("A powerful, world-class solution", {
+        allowedTerms: ["powerful"],
+      }),
+    );
+    assert.equal(allowlisted.passed, false);
+    assert.equal(allowlisted.errorCount, 1);
+    assert.equal(allowlisted.findings[0]?.match.toLowerCase(), "world-class");
+
+    for (const phrase of [
+      "Not only fast but also simple",
+      "A powerful, world-class solution",
+    ]) {
+      const cliRun = spawnSync(
+        process.execPath,
+        [LINT_SCRIPT_PATH, "--text", phrase, "--json"],
+        { encoding: "utf8" },
+      );
+      assert.equal(cliRun.status, 1, `Expected CLI exit 1 for "${phrase}"`);
+      const cliJson = parseCopyLintResult(JSON.parse(cliRun.stdout));
+      assert.equal(cliJson.passed, false);
+    }
+  });
+
   it("flags doc and prose AI throat-clearing patterns cleanly", async () => {
     const mod = await loadLintModule();
     const docSlop = [
