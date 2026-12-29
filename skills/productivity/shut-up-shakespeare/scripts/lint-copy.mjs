@@ -15,6 +15,7 @@ const VOCAB_FAMILIES = [
     "check|checks|checked|checking",
   ],
   ["bespoke", "custom"],
+  ["best-in-class", "strong"],
   ["cognizant", "aware"],
   ["commence|commences|commenced|commencing", "start|starts|started|starting"],
   ["curate|curates|curated|curating", "pick|picks|picked|picking"],
@@ -32,14 +33,18 @@ const VOCAB_FAMILIES = [
     "help|helps|helped|helping",
   ],
   ["game-changing|game-changer", "useful|improvement"],
+  ["groundbreaking", "new"],
   ["harness|harnesses|harnessed|harnessing", "use|uses|used|using"],
   ["holistic", "full"],
+  ["industry-leading", "proven"],
   ["leverage|leverages|leveraged|leveraging", "use|uses|used|using"],
+  ["next-generation", "new"],
   [
     "orchestrate|orchestrates|orchestrated|orchestrating",
     "coordinate|coordinates|coordinated|coordinating",
   ],
   ["paradigm|paradigms", "model|models"],
+  ["powerful", "capable"],
   ["realm|realms", "area|areas"],
   [
     "revolutionize|revolutionizes|revolutionized|revolutionizing",
@@ -48,6 +53,7 @@ const VOCAB_FAMILIES = [
   ["robust", "reliable"],
   ["seamless|seamlessly", "smooth|smoothly"],
   ["spearhead|spearheads|spearheaded|spearheading", "lead|leads|led|leading"],
+  ["state-of-the-art", "modern"],
   [
     "streamline|streamlines|streamlined|streamlining",
     "simplify|simplifies|simplified|simplifying",
@@ -60,6 +66,7 @@ const VOCAB_FAMILIES = [
   ["tapestry", "mix"],
   ["unlock|unlocks|unlocked|unlocking", "open|opens|opened|opening"],
   ["utilize|utilizes|utilized|utilizing", "use|uses|used|using"],
+  ["world-class", "strong"],
 ];
 
 export const INFLATED_VOCABULARY = Object.freeze(
@@ -74,8 +81,8 @@ export const INFLATED_VOCABULARY = Object.freeze(
 
 const AI_CADENCE_PATTERNS = [
   [
-    /\bnot\s+just\b[^.!?\n]{1,60}\b(?:it(?:'s|’s|\s+is)|but\s+also)\b/gi,
-    'Avoid "not just X, it\'s Y" hype; state the fact directly.',
+    /\bnot\s+(?:just|only)\b[^.!?\n]{1,60}\b(?:it(?:'s|’s|\s+is)|but\s+also)\b/gi,
+    'Avoid "not just/only X, but also/it\'s Y" hype; state the fact directly.',
   ],
   [
     /\bmore\s+than\s+just\b/gi,

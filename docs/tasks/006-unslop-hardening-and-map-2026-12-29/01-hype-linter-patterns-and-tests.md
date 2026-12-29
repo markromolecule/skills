@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "feat/006-unslop-hardening-and-map"
 base_commit: "2333b27"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-29"
 tags: [task, phase]
@@ -33,8 +33,8 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `01.1` — Update `AI_CADENCE_PATTERNS` in `scripts/lint-copy.mjs` to catch `not only ... but also` (including optional comma before `but also`) and add the 7 hype terms to `VOCAB_FAMILIES`.
-- [ ] `01.2` — Add dedicated failing tests in `tests/lint-copy.test.ts` asserting `"Not only fast but also simple"` fails with `no-ai-cadence`, `"A powerful, world-class solution"` fails with `no-inflated-vocabulary` on both `powerful` and `world-class`, and sibling hype words fail cleanly.
+- [x] `01.1` — Update `AI_CADENCE_PATTERNS` in `scripts/lint-copy.mjs` to catch `not only ... but also` (including optional comma before `but also`) and add the 7 hype terms to `VOCAB_FAMILIES`.
+- [x] `01.2` — Add dedicated failing tests in `tests/lint-copy.test.ts` asserting `"Not only fast but also simple"` fails with `no-ai-cadence`, `"A powerful, world-class solution"` fails with `no-inflated-vocabulary` on both `powerful` and `world-class`, and sibling hype words fail cleanly.
 
 ## Verification
 

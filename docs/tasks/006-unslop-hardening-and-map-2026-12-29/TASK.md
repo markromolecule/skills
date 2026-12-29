@@ -34,7 +34,7 @@ tags: [task]
 
 | Phase | File                                                                                       | Goal                                                                                       | Depends On | Verification                                                                               | Commit | Status    |
 | ----- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------ | ------ | --------- |
-| `01`  | [`01-hype-linter-patterns-and-tests.md`](./01-hype-linter-patterns-and-tests.md)           | Add `not only ... but also` & hype words (`powerful`, `world-class`, siblings) + tests     | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval`                            | `—`    | `planned` |
+| `01`  | [`01-hype-linter-patterns-and-tests.md`](./01-hype-linter-patterns-and-tests.md)           | Add `not only ... but also` & hype words (`powerful`, `world-class`, siblings) + tests     | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval`                            | `—`    | `done`    |
 | `02`  | [`02-triggers-self-review-and-unslop-map.md`](./02-triggers-self-review-and-unslop-map.md) | Polish triggers, add Pass-2 pstack checks, add `unslop-map-template.md`, sync evals & docs | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval && pnpm eval:llm --dry-run` | `—`    | `planned` |
 
 ## 4. Risks & Blockers
