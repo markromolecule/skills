@@ -2,7 +2,7 @@
 title: "Hype Linter Hardening, Trigger Polish, Self-Review & UNSLOP-MAP.md"
 type: task
 task_id: "006"
-status: in-progress # draft | approved | in-progress | done
+status: done # draft | approved | in-progress | done
 created: "2026-12-29"
 context_brief: "../../context/unslop-hardening-and-map-2026-12-29/CONTEXT.md"
 target_branch: "master"
@@ -32,10 +32,10 @@ tags: [task]
 
 ## 3. Phases
 
-| Phase | File                                                                                       | Goal                                                                                       | Depends On | Verification                                                                               | Commit | Status    |
-| ----- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------ | ------ | --------- |
-| `01`  | [`01-hype-linter-patterns-and-tests.md`](./01-hype-linter-patterns-and-tests.md)           | Add `not only ... but also` & hype words (`powerful`, `world-class`, siblings) + tests     | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval`                            | `—`    | `done`    |
-| `02`  | [`02-triggers-self-review-and-unslop-map.md`](./02-triggers-self-review-and-unslop-map.md) | Polish triggers, add Pass-2 pstack checks, add `unslop-map-template.md`, sync evals & docs | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval && pnpm eval:llm --dry-run` | `—`    | `planned` |
+| Phase | File                                                                                       | Goal                                                                                       | Depends On | Verification                                                                               | Commit    | Status |
+| ----- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------ | --------- | ------ |
+| `01`  | [`01-hype-linter-patterns-and-tests.md`](./01-hype-linter-patterns-and-tests.md)           | Add `not only ... but also` & hype words (`powerful`, `world-class`, siblings) + tests     | `—`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval`                            | `d38efff` | `done` |
+| `02`  | [`02-triggers-self-review-and-unslop-map.md`](./02-triggers-self-review-and-unslop-map.md) | Polish triggers, add Pass-2 pstack checks, add `unslop-map-template.md`, sync evals & docs | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval && pnpm eval:llm --dry-run` | `—`       | `done` |
 
 ## 4. Risks & Blockers
 
@@ -45,5 +45,5 @@ tags: [task]
 
 - [x] Task branch created and verified (`feat/006-unslop-hardening-and-map`)
 - [x] User approved phase breakdown before `execute` starts
-- [ ] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, tests, evals)
+- [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, tests, evals)
 - [ ] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `master`

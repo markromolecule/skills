@@ -29,6 +29,7 @@ Use `shut-up-shakespeare` standalone or on top of visual UI/UX skills (`ui-ux`, 
 - Strips AI filler across UI copy, Markdown docs, and code comments using [`references/rules.md`](./skills/productivity/shut-up-shakespeare/references/rules.md).
 - Bans em-dashes, spaced en-dashes, inflated vocabulary, hype phrasing, and doc throat-clearing.
 - Creates a repo-root `CONTENT.md` from [`references/content-template.md`](./skills/productivity/shut-up-shakespeare/references/content-template.md) for UI copy, while skipping scaffolding on docs and comments.
+- Optionally tracks multi-file audits in `UNSLOP-MAP.md` using [`references/unslop-map-template.md`](./skills/productivity/shut-up-shakespeare/references/unslop-map-template.md).
 - Includes a zero-dependency Node linter at [`scripts/lint-copy.mjs`](./skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs):
 
 ```bash

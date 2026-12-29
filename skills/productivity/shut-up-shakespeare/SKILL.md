@@ -1,6 +1,6 @@
 ---
 name: shut-up-shakespeare
-description: Strip AI filler from UI copy, Markdown docs, and code comments. Enforces plain, fact-based writing with zero em-dashes, inflated vocabulary, or hype. Use when writing, editing, or reviewing UI strings, READMEs, guides, specs, ADRs, or code comments. Do not use for visual layout, CSS styling, or code logic changes.
+description: Strip AI filler from UI copy, Markdown docs, and code comments. Enforces plain, fact-based writing with zero em-dashes, inflated vocabulary, or hype. Use when writing, editing, or reviewing button text, error messages, UI strings, READMEs, guides, specs, ADRs, or code comments, or when text sounds AI-written. Do not use for visual layout, CSS styling, or code logic changes.
 tags: [engineering, writing, documentation, ui-ux, plain-language, anti-slop]
 ---
 
@@ -18,13 +18,15 @@ Write plain, direct text backed by real facts. Cut AI filler from UI copy, Markd
 
 Do not change visual layout, CSS tokens, spacing, or `DESIGN.md` rules.
 
+For multi-file audits, optionally track surfaces in `UNSLOP-MAP.md` using [`references/unslop-map-template.md`](./references/unslop-map-template.md). Skip it on single-file edits.
+
 ## Core Rules
 
 Read [`references/rules.md`](./references/rules.md) for the full ban list, surface limits, and UI/UX layering rules:
 
 1. **Plain words:** Write at a 6th to 8th grade level. Prefer short verbs (`use`, `start`, `fix`, `save`, `run`).
 2. **Clean punctuation:** Ban em-dashes (`—`), spaced en-dashes (`–`), double hyphens (`--`), and repeated `!` (`!!`).
-3. **Zero AI filler:** Cut inflated words (`delve`, `elevate`, `seamless`, `leverage`, `robust`, `utilize`), weak padding (`allows you to easily`, `designed to help you`), and throat-clearing (`In this section`, `It is worth noting`).
+3. **Zero AI filler:** Cut inflated words (`delve`, `elevate`, `powerful`, `world-class`, `seamless`, `leverage`, `robust`, `utilize`), weak padding (`allows you to easily`, `designed to help you`), and throat-clearing (`In this section`, `It is worth noting`).
 4. **Verified facts:** Base every claim on real code, docs, or `CONTENT.md`. Cut hype and guesses.
 5. **Short, direct lines:** Use active voice and keep sentences under 25 words.
 
@@ -46,7 +48,10 @@ Read [`references/rules.md`](./references/rules.md) for the full ban list, surfa
    node <path-to-skill>/scripts/lint-copy.mjs --text "Your text here" --strict
    ```
    Fix every reported error without weakening rules.
-4. **Pass 2 (Deletion and fact check):**
-   - Delete any sentence, intro, or comment that adds no real fact, limit, or _why_.
-   - Confirm every number, flag, and behavior traces to code, docs, or `CONTENT.md`.
-   - Summarize key edits in a `Surface | Before | After | Why` table.
+4. **Pass 2 (Self-review beyond the linter):**
+   - **Deletion test:** Cut any sentence, intro, or comment that adds no real fact, limit, or _why_.
+   - **Fact grounding:** Trace every number, flag, and behavior to code, docs, or `CONTENT.md`.
+   - **Vague attribution:** Cut `experts say`, `industry standards`, or `studies show`; name the source or delete.
+   - **Forced groups of three:** Cut padded triads (`fast, reliable, and scalable`); keep only verified traits.
+   - **Generic endings:** Cut filler sign-offs (`Ready to get started?`, `Happy coding!`); end on the final fact or command.
+   - **Summary:** Report key edits in a `Surface | Before | After | Why` table.

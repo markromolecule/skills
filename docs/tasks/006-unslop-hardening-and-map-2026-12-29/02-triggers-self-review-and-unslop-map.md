@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "feat/006-unslop-hardening-and-map"
 base_commit: "2333b27"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-29"
 tags: [task, phase]
@@ -36,9 +36,9 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `02.1` — Create `skills/productivity/shut-up-shakespeare/references/unslop-map-template.md` (≤ 60 lines, `--strict` clean `0/0`).
-- [ ] `02.2` — Update `SKILL.md` (≤ 80 lines) with concrete triggers, Pass-2 non-regex checks (vague attribution, forced groups of three, generic endings), and optional `UNSLOP-MAP.md` guidance.
-- [ ] `02.3` — Update `references/rules.md` (≤ 120 lines), `evals/shut-up-shakespeare/{eval.json,prompts.json}`, and `README.md`.
+- [x] `02.1` — Create `skills/productivity/shut-up-shakespeare/references/unslop-map-template.md` (≤ 60 lines, `--strict` clean `0/0`).
+- [x] `02.2` — Update `SKILL.md` (≤ 80 lines) with concrete triggers, Pass-2 non-regex checks (vague attribution, forced groups of three, generic endings), and optional `UNSLOP-MAP.md` guidance.
+- [x] `02.3` — Update `references/rules.md` (≤ 120 lines), `evals/shut-up-shakespeare/{eval.json,prompts.json}`, and `README.md`.
 
 ## Verification
 
