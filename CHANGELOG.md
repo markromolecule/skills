@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-30
+
 ### Added
 
 - `not only ... but also` antithesis cadence detection and 7 marketing hype terms (`powerful`, `world-class`, `best-in-class`, `industry-leading`, `state-of-the-art`, `next-generation`, `groundbreaking`) with unit/CLI tests in `skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs`.
@@ -31,3 +33,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - Removed redundant `skills/shut-up-shakespeare/agents/openai.yaml`, `references/copy-rules-and-bans.md`, `references/ui-ux-layering.md`, and `templates/CONTENT.md` (consolidated into `references/rules.md` and `references/content-template.md`).
+
+[Unreleased]: https://github.com/markromolecule/skills/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/markromolecule/skills/releases/tag/v1.0.0

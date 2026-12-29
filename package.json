@@ -1,6 +1,6 @@
 {
   "name": "markromolecule-skills",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Public Agent Skills catalog installable via npx skills@latest add markromolecule/skills.",
   "private": true,
   "type": "module",
