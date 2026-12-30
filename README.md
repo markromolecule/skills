@@ -1,42 +1,42 @@
 # markromolecule/skills
 
-Public Agent Skills catalog organized under `skills/<category>/<skill>/` and installable via [`npx skills`](https://skills.sh).
+Public Agent Skills catalog organized under `skills/<category>/<skill-name>/` and installable via [`npx skills`](https://skills.sh).
 
 ## Install
 
-Install all skills:
+Install every skill in the catalog:
 
 ```bash
 npx skills@latest add markromolecule/skills
 ```
 
-Install one skill:
+List available skills or install one skill:
 
 ```bash
-npx skills@latest add markromolecule/skills --skill shut-up-shakespeare
+npx skills@latest add markromolecule/skills --list
+npx skills@latest add markromolecule/skills --skill <skill-name>
+```
+
+Update installed skills:
+
+```bash
+npx skills@latest update
 ```
 
 ## Available Skills
+
+Open any skill's `SKILL.md` for usage, rules, and bundled scripts.
 
 | Category       | Skill                                                                       | Tags                                                                              | Summary                                                                                                      | Install                                                                   |
 | -------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
 | `productivity` | [`shut-up-shakespeare`](./skills/productivity/shut-up-shakespeare/SKILL.md) | `engineering`, `writing`, `documentation`, `ui-ux`, `plain-language`, `anti-slop` | Plain, fact-based writing skill for UI copy, Markdown docs, and code comments with a zero-dependency linter. | `npx skills@latest add markromolecule/skills --skill shut-up-shakespeare` |
 
-## Highlight: `shut-up-shakespeare`
+## Adding a Skill
 
-Use `shut-up-shakespeare` standalone or on top of visual UI/UX skills (`ui-ux`, `apple-design`, `frontend-design`):
-
-- Strips AI filler across UI copy, Markdown docs, and code comments using [`references/rules.md`](./skills/productivity/shut-up-shakespeare/references/rules.md).
-- Bans em-dashes, spaced en-dashes, inflated vocabulary, hype phrasing, and doc throat-clearing.
-- Creates a repo-root `CONTENT.md` from [`references/content-template.md`](./skills/productivity/shut-up-shakespeare/references/content-template.md) for UI copy, while skipping scaffolding on docs and comments.
-- Optionally tracks multi-file audits in `UNSLOP-MAP.md` using [`references/unslop-map-template.md`](./skills/productivity/shut-up-shakespeare/references/unslop-map-template.md).
-- Includes a zero-dependency Node linter at [`scripts/lint-copy.mjs`](./skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs):
-
-```bash
-node skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs --text "Save changes"
-node skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs --file README.md
-node skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs --file src/cache.ts
-```
+1. Create `skills/<category>/<skill-name>/SKILL.md` using kebab-case names (`references/` and `scripts/` are optional).
+2. Add YAML frontmatter (`name`, `description` 40 to 1024 chars, `tags`). Keep `SKILL.md` `<= 80` lines and `references/*.md` `<= 120` lines.
+3. Register the skill in the **Available Skills** table with its `./skills/<category>/<skill-name>/SKILL.md` link and `--skill <skill-name>` install command.
+4. Add deterministic evals under `evals/<skill-name>/` and run the verification suite below.
 
 ## Development and Verification
 
@@ -50,7 +50,7 @@ pnpm test
 pnpm eval
 ```
 
-Run optional local with-skill vs. without-skill LLM evals against any OpenAI-compatible endpoint (reports save to `evals/results/`):
+Run optional local LLM behavioral evals against any OpenAI-compatible endpoint (reports save to `evals/results/`):
 
 ```bash
 pnpm eval:llm --dry-run
