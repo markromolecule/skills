@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Generalized root `README.md` for a multi-skill catalog: removed the single-skill highlight section, added `--list` and `update` install commands, and documented the `Adding a Skill` contract.
+
 ## [1.0.0] - 2026-12-30
 
 ### Added
