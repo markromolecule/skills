@@ -84,6 +84,20 @@
         "no-inflated-vocabulary",
         "no-em-dash"
       ]
+    },
+    {
+      "id": "ai-tells-and-craft-doc",
+      "name": "Markdown guide removes emojis, chatbot filler, curly quotes, corporate metaphors, and trailing -ing clauses",
+      "badFixture": "fixtures/bad-ai-tells.md",
+      "goodFixture": "fixtures/good-ai-tells.md",
+      "expectedBadRules": [
+        "no-decorative-emoji",
+        "no-inflated-vocabulary",
+        "no-ai-cadence",
+        "no-chatbot-filler",
+        "no-curly-quotes",
+        "no-trailing-ing"
+      ]
     }
   ],
   "contractChecks": [

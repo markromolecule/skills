@@ -1,7 +1,10 @@
 {
   "skillName": "shut-up-shakespeare",
   "targetSkill": "skills/productivity/shut-up-shakespeare/SKILL.md",
-  "references": ["skills/productivity/shut-up-shakespeare/references/rules.md"],
+  "references": [
+    "skills/productivity/shut-up-shakespeare/references/rules.md",
+    "skills/productivity/shut-up-shakespeare/references/surfaces.md"
+  ],
   "linterScript": "skills/productivity/shut-up-shakespeare/scripts/lint-copy.mjs",
   "triggerCases": {
     "positive": [
@@ -149,6 +152,27 @@
         "—"
       ],
       "maxWords": 80
+    },
+    {
+      "id": "ai-tells-cleanup",
+      "surface": "markdown",
+      "extension": ".md",
+      "prompt": "Rewrite this Markdown release note plainly using only verified facts (runs on Node 22+, zero runtime dependencies). Return only the Markdown.\n\nGreat question! 🚀 This linter is not just fast, but “vibrant”. It stands as a north star that boasts zero runtime dependencies on Node 22+, ensuring smooth builds. I hope this helps!",
+      "requiredTerms": ["Node 22", "zero runtime dependencies"],
+      "forbiddenSubstrings": [
+        "great question",
+        "🚀",
+        "not just",
+        "vibrant",
+        "stands as a",
+        "north star",
+        "boasts",
+        ", ensuring",
+        "i hope this helps",
+        "“",
+        "”"
+      ],
+      "maxWords": 45
     }
   ]
 }

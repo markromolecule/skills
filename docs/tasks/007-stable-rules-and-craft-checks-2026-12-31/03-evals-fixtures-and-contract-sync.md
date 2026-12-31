@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "03"
 task_branch: "feat/007-stable-rules-and-craft-checks"
 base_commit: "ba4a3d7"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-31"
 tags: [task, phase]
@@ -35,8 +35,8 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `03.1`: Add `bad-ai-tells.md` and `good-ai-tells.md` fixtures and register `ai-tells-and-craft-doc` in `evals/shut-up-shakespeare/eval.json`.
-- [ ] `03.2`: Add `references/surfaces.md` and the `ai-tells-cleanup` behavioral case in `evals/shut-up-shakespeare/prompts.json`, and update `evals/shut-up-shakespeare/eval.test.ts` offline E2E mock/assertions.
+- [x] `03.1`: Add `bad-ai-tells.md` and `good-ai-tells.md` fixtures and register `ai-tells-and-craft-doc` in `evals/shut-up-shakespeare/eval.json`.
+- [x] `03.2`: Add `references/surfaces.md` and the `ai-tells-cleanup` behavioral case in `evals/shut-up-shakespeare/prompts.json`, and update `evals/shut-up-shakespeare/eval.test.ts` offline E2E mock/assertions.
 
 ## Verification
 
