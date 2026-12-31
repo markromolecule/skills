@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "feat/007-stable-rules-and-craft-checks"
 base_commit: "ba4a3d7"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-31"
 tags: [task, phase]
@@ -35,9 +35,9 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `02.1`: Create `skills/productivity/shut-up-shakespeare/references/surfaces.md` (`<= 60` lines, `--strict` `0/0`).
-- [ ] `02.2`: Rewrite `skills/productivity/shut-up-shakespeare/references/rules.md` (`<= 120` lines, `--strict` `0/0`) with stable IDs `R01`–`R28` and full banned-word replacements.
-- [ ] `02.3`: Upgrade `skills/productivity/shut-up-shakespeare/SKILL.md` (`<= 80` lines, `--strict` `0/0`) and sync `evals/shut-up-shakespeare/eval.json` `contractChecks` for `SKILL.md`, `rules.md`, and `surfaces.md`.
+- [x] `02.1`: Create `skills/productivity/shut-up-shakespeare/references/surfaces.md` (`<= 60` lines, `--strict` `0/0`).
+- [x] `02.2`: Rewrite `skills/productivity/shut-up-shakespeare/references/rules.md` (`<= 120` lines, `--strict` `0/0`) with stable IDs `R01`–`R28` and full banned-word replacements.
+- [x] `02.3`: Upgrade `skills/productivity/shut-up-shakespeare/SKILL.md` (`<= 80` lines, `--strict` `0/0`) and sync `evals/shut-up-shakespeare/eval.json` `contractChecks` for `SKILL.md`, `rules.md`, and `surfaces.md`.
 
 ## Verification
 
