@@ -86,6 +86,7 @@ function parseCopyLintFinding(value: unknown): CopyLintFinding {
       ? assertString(value.suggestion, "finding.suggestion")
       : undefined;
   return {
+    ruleId: assertString(value.ruleId, "finding.ruleId"),
     rule: assertString(value.rule, "finding.rule"),
     severity,
     line: assertNumber(value.line, "finding.line"),

@@ -110,6 +110,7 @@ function parseCopyLintFinding(value: unknown): CopyLintFinding {
       : undefined;
 
   return {
+    ruleId: assertString(value.ruleId, "finding.ruleId"),
     rule: assertString(value.rule, "finding.rule"),
     severity,
     line: assertNumber(value.line, "finding.line"),
@@ -348,7 +349,7 @@ describe("shut-up-shakespeare lint-copy.mjs", () => {
     const docSlop = [
       "In this section, we will cover setup.",
       "It is worth noting that the cache acts as a buffer.",
-      "Let's dive into this comprehensive guide that plays a crucial role.",
+      "Let's dive into this comprehensive guide that plays a vital role.",
       "In conclusion, it should be noted that defaults work.",
     ].join("\n");
 
@@ -540,6 +541,139 @@ describe("shut-up-shakespeare lint-copy.mjs", () => {
     );
     assert.equal(wordyStrict.passed, false);
     assert.equal(wordyStrict.errorCount, 1);
+  });
+
+  it("emits stable rule IDs (R01-R12) and flags expanded AI vocabulary, copula/antithesis, emojis, chatbot phrases, curly quotes, and trailing -ing fluff", async () => {
+    const mod = await loadLintModule();
+
+    const vocabAndMetaphors = parseCopyLintResult(
+      mod.lintCopy(
+        "Additionally, this crucial, pivotal, vibrant landscape is a testament that will enhance, foster, showcase, and underscore our north star flywheel nexus.",
+      ),
+    );
+    assert.equal(vocabAndMetaphors.passed, false);
+    assert.equal(vocabAndMetaphors.errorCount, 13);
+    assert.ok(
+      vocabAndMetaphors.findings.every(
+        (finding) =>
+          finding.ruleId === "R04" && finding.rule === "no-inflated-vocabulary",
+      ),
+    );
+
+    const cadenceExpanded = parseCopyLintResult(
+      mod.lintCopy(
+        "It is not just fast, but reliable. The CLI stands as a guard and boasts zero deps.",
+      ),
+    );
+    assert.equal(cadenceExpanded.passed, false);
+    assert.equal(cadenceExpanded.errorCount, 3);
+    assert.ok(
+      cadenceExpanded.findings.every(
+        (finding) =>
+          finding.ruleId === "R05" && finding.rule === "no-ai-cadence",
+      ),
+    );
+
+    const emojis = parseCopyLintResult(
+      mod.lintCopy("Ship faster 🚀 with ✨ clean builds ⚠️ and zero fluff 🔥."),
+    );
+    assert.equal(emojis.passed, false);
+    assert.equal(emojis.errorCount, 4);
+    assert.ok(
+      emojis.findings.every(
+        (finding) =>
+          finding.ruleId === "R03" && finding.rule === "no-decorative-emoji",
+      ),
+    );
+
+    const legalSymbolsSafe = parseCopyLintResult(
+      mod.lintCopy("Copyright © 2026 Acme® Tool™ ✔ 10 × 20."),
+    );
+    assert.equal(legalSymbolsSafe.passed, true);
+    assert.equal(legalSymbolsSafe.errorCount, 0);
+
+    const chatbot = parseCopyLintResult(
+      mod.lintCopy(
+        "Great question! Run pnpm test. Feel free to reply, and I hope this helps!",
+      ),
+    );
+    assert.equal(chatbot.passed, false);
+    assert.equal(chatbot.errorCount, 3);
+    assert.ok(
+      chatbot.findings.every(
+        (finding) =>
+          finding.ruleId === "R06" && finding.rule === "no-chatbot-filler",
+      ),
+    );
+
+    const midSentenceCertainlySafe = parseCopyLintResult(
+      mod.lintCopy("This check is certainly faster than a full rebuild."),
+    );
+    assert.equal(midSentenceCertainlySafe.passed, true);
+
+    const curlyNormal = parseCopyLintResult(
+      mod.lintCopy("Use “plain” text and don’t add fluff."),
+    );
+    assert.equal(curlyNormal.passed, true);
+    assert.equal(curlyNormal.warningCount, 3);
+    assert.ok(
+      curlyNormal.findings.every(
+        (finding) =>
+          finding.ruleId === "R09" && finding.rule === "no-curly-quotes",
+      ),
+    );
+
+    const curlyStrict = parseCopyLintResult(
+      mod.lintCopy("Use “plain” text.", { strict: true }),
+    );
+    assert.equal(curlyStrict.passed, false);
+    assert.equal(curlyStrict.errorCount, 2);
+
+    const maskedCodeQuotesAndEmoji = parseCopyLintResult(
+      mod.lintCopy("Run `echo “🚀”` and check the exit code.", {
+        isMarkdown: true,
+        strict: true,
+      }),
+    );
+    assert.equal(maskedCodeQuotesAndEmoji.passed, true);
+    assert.equal(maskedCodeQuotesAndEmoji.errorCount, 0);
+
+    const trailingIngNormal = parseCopyLintResult(
+      mod.lintCopy(
+        "The cache stores 60s entries, ensuring fast reads and, highlighting low latency.",
+      ),
+    );
+    assert.equal(trailingIngNormal.passed, true);
+    assert.equal(trailingIngNormal.warningCount, 2);
+    assert.ok(
+      trailingIngNormal.findings.every(
+        (finding) =>
+          finding.ruleId === "R11" && finding.rule === "no-trailing-ing",
+      ),
+    );
+
+    const trailingIngStrict = parseCopyLintResult(
+      mod.lintCopy("The cache stores 60s entries, ensuring fast reads.", {
+        strict: true,
+      }),
+    );
+    assert.equal(trailingIngStrict.passed, false);
+    assert.equal(trailingIngStrict.errorCount, 1);
+
+    const normalGerundSafe = parseCopyLintResult(
+      mod.lintCopy("Enabling strict mode catches warnings right away.", {
+        strict: true,
+      }),
+    );
+    assert.equal(normalGerundSafe.passed, true);
+
+    const cliHuman = spawnSync(
+      process.execPath,
+      [LINT_SCRIPT_PATH, "--text", "Ship faster 🚀"],
+      { encoding: "utf8" },
+    );
+    assert.equal(cliHuman.status, 1);
+    assert.match(cliHuman.stdout, /\[R03\/no-decorative-emoji\]/);
   });
 
   it("treats long sentences as warnings by default and errors under strict mode", async () => {

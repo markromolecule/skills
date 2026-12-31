@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "feat/007-stable-rules-and-craft-checks"
 base_commit: "ba4a3d7"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: "" # optional short SHA recorded at closeout
 created: "2026-12-31"
 tags: [task, phase]
@@ -35,9 +35,9 @@ tags: [task, phase]
 
 ## Tasks
 
-- [ ] `01.1`: Update `CopyLintFinding` in `types/catalog.d.ts` and `parseCopyLintFinding` in `tests/lint-copy.test.ts` and `evals/shut-up-shakespeare/eval.test.ts` to enforce `ruleId`.
-- [ ] `01.2`: Add `RULE_IDS` (`R01`–`R12`), `[Rxx/rule]` CLI formatting, and the new error (`R03`, `R04`, `R05`, `R06`) and warning (`R09`, `R11`) checks in `scripts/lint-copy.mjs`.
-- [ ] `01.3`: Add dedicated unit and CLI tests in `tests/lint-copy.test.ts` covering every new rule, legal-symbol emoji exclusions (`©`, `®`, `™`, `✔`), normal `-ing` false-positive safety, curly quotes in masked code blocks, and `--strict` elevation.
+- [x] `01.1`: Update `CopyLintFinding` in `types/catalog.d.ts` and `parseCopyLintFinding` in `tests/lint-copy.test.ts` and `evals/shut-up-shakespeare/eval.test.ts` to enforce `ruleId`.
+- [x] `01.2`: Add `RULE_IDS` (`R01`–`R12`), `[Rxx/rule]` CLI formatting, and the new error (`R03`, `R04`, `R05`, `R06`) and warning (`R09`, `R11`) checks in `scripts/lint-copy.mjs`.
+- [x] `01.3`: Add dedicated unit and CLI tests in `tests/lint-copy.test.ts` covering every new rule, legal-symbol emoji exclusions (`©`, `®`, `™`, `✔`), normal `-ing` false-positive safety, curly quotes in masked code blocks, and `--strict` elevation.
 
 ## Verification
 
