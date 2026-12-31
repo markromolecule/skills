@@ -4,8 +4,25 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
+// Stable rule IDs shared with references/rules.md (never renumber; retired rules leave a gap).
+export const RULE_IDS = Object.freeze({
+  "no-em-dash": "R01",
+  "no-hype-exclamation": "R02",
+  "no-decorative-emoji": "R03",
+  "no-inflated-vocabulary": "R04",
+  "no-ai-cadence": "R05",
+  "no-chatbot-filler": "R06",
+  "no-comment-narration": "R07",
+  "project-ban-list": "R08",
+  "no-curly-quotes": "R09",
+  "no-wordy-filler": "R10",
+  "no-trailing-ing": "R11",
+  "long-sentence": "R12",
+});
+
 // Compact [bannedForms, plainSuggestions] table expanded into a flat lookup map.
 const VOCAB_FAMILIES = [
+  ["additionally", "also"],
   [
     "ameliorate|ameliorates|ameliorated|ameliorating",
     "improve|improves|improved|improving",
@@ -18,6 +35,7 @@ const VOCAB_FAMILIES = [
   ["best-in-class", "strong"],
   ["cognizant", "aware"],
   ["commence|commences|commenced|commencing", "start|starts|started|starting"],
+  ["crucial", "important"],
   ["curate|curates|curated|curating", "pick|picks|picked|picking"],
   ["cutting-edge", "modern"],
   ["delve|delves|delved|delving", "check|checks|checked|checking"],
@@ -29,21 +47,34 @@ const VOCAB_FAMILIES = [
   ["empower|empowers|empowered|empowering", "help|helps|helped|helping"],
   ["endeavor|endeavors|endeavored|endeavoring", "try|tries|tried|trying"],
   [
+    "enhance|enhances|enhanced|enhancing",
+    "improve|improves|improved|improving",
+  ],
+  [
     "facilitate|facilitates|facilitated|facilitating",
     "help|helps|helped|helping",
+  ],
+  ["flywheel|flywheels", "loop|loops"],
+  [
+    "foster|fosters|fostered|fostering",
+    "support|supports|supported|supporting",
   ],
   ["game-changing|game-changer", "useful|improvement"],
   ["groundbreaking", "new"],
   ["harness|harnesses|harnessed|harnessing", "use|uses|used|using"],
   ["holistic", "full"],
   ["industry-leading", "proven"],
+  ["landscape|landscapes", "market|markets"],
   ["leverage|leverages|leveraged|leveraging", "use|uses|used|using"],
   ["next-generation", "new"],
+  ["nexus", "link"],
+  ["north star", "goal"],
   [
     "orchestrate|orchestrates|orchestrated|orchestrating",
     "coordinate|coordinates|coordinated|coordinating",
   ],
   ["paradigm|paradigms", "model|models"],
+  ["pivotal", "important"],
   ["powerful", "capable"],
   ["realm|realms", "area|areas"],
   [
@@ -52,6 +83,7 @@ const VOCAB_FAMILIES = [
   ],
   ["robust", "reliable"],
   ["seamless|seamlessly", "smooth|smoothly"],
+  ["showcase|showcases|showcased|showcasing", "show|shows|showed|showing"],
   ["spearhead|spearheads|spearheaded|spearheading", "lead|leads|led|leading"],
   ["state-of-the-art", "modern"],
   [
@@ -64,8 +96,14 @@ const VOCAB_FAMILIES = [
   ],
   ["synergy|synergies", "teamwork|teamwork"],
   ["tapestry", "mix"],
+  ["testament|testaments", "proof|proof"],
+  [
+    "underscore|underscores|underscored|underscoring",
+    "show|shows|showed|showing",
+  ],
   ["unlock|unlocks|unlocked|unlocking", "open|opens|opened|opening"],
   ["utilize|utilizes|utilized|utilizing", "use|uses|used|using"],
+  ["vibrant", "active"],
   ["world-class", "strong"],
 ];
 
@@ -81,8 +119,8 @@ export const INFLATED_VOCABULARY = Object.freeze(
 
 const AI_CADENCE_PATTERNS = [
   [
-    /\bnot\s+(?:just|only)\b[^.!?\n]{1,60}\b(?:it(?:'s|’s|\s+is)|but\s+also)\b/gi,
-    'Avoid "not just/only X, but also/it\'s Y" hype; state the fact directly.',
+    /\b(?:not\s+just\b[^.!?\n]{1,60}\b(?:it(?:'s|’s|\s+is)|but)|not\s+only\b[^.!?\n]{1,60}\b(?:it(?:'s|’s|\s+is)|but\s+also))\b/gi,
+    'Avoid "not just/only X, but Y" hype; state the fact directly.',
   ],
   [
     /\bmore\s+than\s+just\b/gi,
@@ -125,8 +163,12 @@ const AI_CADENCE_PATTERNS = [
     "Cut wrap-up filler; end with the final fact or next step.",
   ],
   [
-    /\b(?:serves|acts)\s+as\s+a\b/gi,
-    'Replace "serves/acts as a" with "is a" or a direct verb.',
+    /\b(?:serves|acts|stands)\s+as\s+a\b/gi,
+    'Replace "serves/acts/stands as a" with "is a" or a direct verb.',
+  ],
+  [
+    /\bboasts?\b/gi,
+    'Replace hype verb "boast(s)" with "has" or state the fact directly.',
   ],
   [
     /\bcomprehensive\s+(?:guide|overview|solution|suite)\b/gi,
@@ -150,6 +192,21 @@ const AI_CADENCE_PATTERNS = [
   ],
 ];
 
+const CHATBOT_FILLER_PATTERNS = [
+  [
+    /\b(?:i\s+hope\s+this\s+helps|hope\s+this\s+helps)\b/gi,
+    "Cut chatbot sign-off; end on the final fact or command.",
+  ],
+  [
+    /\b(?:let\s+me\s+know\s+if\s+you|feel\s+free\s+to|don(?:'|’)?t\s+hesitate\s+to|happy\s+to\s+help)\b/gi,
+    "Cut chatbot phrasing; state concrete next steps or stop.",
+  ],
+  [
+    /^[ \t]*(?:great\s+question|certainly|absolutely|of\s+course|sure\s+thing)[!.,]?(?=\s|$)/gim,
+    "Cut sycophantic opener; answer directly.",
+  ],
+];
+
 const COMMENT_NARRATION_PATTERNS = [
   [
     /^[ \t]*here\s+we\s+[a-z]+\b/gim,
@@ -158,6 +215,18 @@ const COMMENT_NARRATION_PATTERNS = [
   [
     /^[ \t]*this\s+(?:function|method|class|helper)\s+(?:is\s+responsible\s+for|handles|performs|returns|takes)\b/gim,
     "Cut redundant comment boilerplate; note invariants or edge cases instead.",
+  ],
+];
+
+const DECORATIVE_EMOJI_REGEX =
+  /(?![©®™℠✓✔✗✘×])(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)(?:\u200D(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F?))*/gu;
+
+const CURLY_QUOTE_REGEX = /[“”‘’]/g;
+
+const TRAILING_ING_PATTERNS = [
+  [
+    /,\s+(?:highlighting|ensuring|demonstrating|enabling|reflecting|signaling)\b/gi,
+    "Cut trailing -ing filler clause; state the concrete fact directly.",
   ],
 ];
 
@@ -577,9 +646,10 @@ export function lintCopy(input, options = {}) {
   const cleaned = stripIgnoredSpans(input, { isMarkdown, codeCommentStyle });
   const findings = [];
   const push = (finding) => {
+    const ruleId = RULE_IDS[finding.rule] ?? "R00";
     const severity =
       strict && finding.severity === "warning" ? "error" : finding.severity;
-    findings.push({ ...finding, severity });
+    findings.push({ ruleId, ...finding, severity });
   };
 
   for (const [pattern, message] of DASH_PATTERNS) {
@@ -641,6 +711,28 @@ export function lintCopy(input, options = {}) {
     }),
   );
 
+  collectMatches(cleaned, DECORATIVE_EMOJI_REGEX, (match, pos) =>
+    push({
+      rule: "no-decorative-emoji",
+      severity: "error",
+      ...pos,
+      match: match[0],
+      message: "Remove decorative emoji; state the fact in plain text.",
+    }),
+  );
+
+  for (const [pattern, message] of CHATBOT_FILLER_PATTERNS) {
+    collectMatches(cleaned, pattern, (match, pos) =>
+      push({
+        rule: "no-chatbot-filler",
+        severity: "error",
+        ...pos,
+        match: match[0].trim(),
+        message,
+      }),
+    );
+  }
+
   if (codeCommentStyle !== null) {
     for (const [pattern, message] of COMMENT_NARRATION_PATTERNS) {
       collectMatches(cleaned, pattern, (match, pos) =>
@@ -655,6 +747,18 @@ export function lintCopy(input, options = {}) {
     }
   }
 
+  collectMatches(cleaned, CURLY_QUOTE_REGEX, (match, pos) => {
+    const suggestion = match[0] === "“" || match[0] === "”" ? '"' : "'";
+    push({
+      rule: "no-curly-quotes",
+      severity: "warning",
+      ...pos,
+      match: match[0],
+      message: "Use straight quotes (\" or ') instead of curly quotes.",
+      suggestion,
+    });
+  });
+
   for (const [pattern, message, suggestion] of WORDY_FILLER_WARNINGS) {
     collectMatches(cleaned, pattern, (match, pos) =>
       push({
@@ -664,6 +768,18 @@ export function lintCopy(input, options = {}) {
         match: match[0],
         message,
         ...(suggestion ? { suggestion } : {}),
+      }),
+    );
+  }
+
+  for (const [pattern, message] of TRAILING_ING_PATTERNS) {
+    collectMatches(cleaned, pattern, (match, pos) =>
+      push({
+        rule: "no-trailing-ing",
+        severity: "warning",
+        ...pos,
+        match: match[0],
+        message,
       }),
     );
   }
@@ -708,7 +824,7 @@ export function formatLintResult(result, sourceLabel = "input") {
     ...result.findings.map((f) => {
       const icon = f.severity === "error" ? "x" : "!";
       const tip = f.suggestion ? ` (try: "${f.suggestion}")` : "";
-      return `  ${icon} ${f.line}:${f.column} [${f.rule}] ${f.message}${tip}`;
+      return `  ${icon} ${f.line}:${f.column} [${f.ruleId}/${f.rule}] ${f.message}${tip}`;
     }),
   ].join("\n");
 }

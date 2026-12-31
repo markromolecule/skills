@@ -86,6 +86,7 @@ function parseCopyLintFinding(value: unknown): CopyLintFinding {
       ? assertString(value.suggestion, "finding.suggestion")
       : undefined;
   return {
+    ruleId: assertString(value.ruleId, "finding.ruleId"),
     rule: assertString(value.rule, "finding.rule"),
     severity,
     line: assertNumber(value.line, "finding.line"),
@@ -399,6 +400,12 @@ describe(`eval suite: ${config.id}`, () => {
         skill:
           "# Strip trailing whitespace from env values before int conversion.\ndef parse_port(raw: str) -> int:\n    return int(raw.strip())",
       },
+      "ai-tells-cleanup": {
+        baseline:
+          "Great question! 🚀 This north star boasts zero runtime dependencies on Node 22+, ensuring smooth builds. I hope this helps!",
+        skill:
+          "The linter runs on Node 22 or newer with zero runtime dependencies.",
+      },
     };
 
     const server = createServer((req, res) => {
@@ -426,6 +433,7 @@ describe(`eval suite: ${config.id}`, () => {
         else if (promptText.includes("computeBackoffMs"))
           key = "typescript-comments";
         else if (promptText.includes("parse_port")) key = "python-comments";
+        else if (promptText.includes("north star")) key = "ai-tells-cleanup";
 
         const reply = mockResponses[key];
         const content = hasSystem
@@ -476,7 +484,7 @@ describe(`eval suite: ${config.id}`, () => {
       );
       assert.ok(isRecord(jsonReport));
       assert.ok(Array.isArray(jsonReport.comparisons));
-      assert.equal(jsonReport.comparisons.length, 4);
+      assert.equal(jsonReport.comparisons.length, 5);
 
       for (const comp of jsonReport.comparisons) {
         assert.ok(isRecord(comp));
@@ -489,6 +497,7 @@ describe(`eval suite: ${config.id}`, () => {
       const mdReport = await readFile(`${outPrefix}.md`, "utf8");
       assert.match(mdReport, /\| `ui-hero-and-cta` \| `ui` \|/);
       assert.match(mdReport, /\| `python-comments` \| `code-comments` \|/);
+      assert.match(mdReport, /\| `ai-tells-cleanup` \| `markdown` \|/);
     } finally {
       server.close();
       await rm(tempDir, { recursive: true, force: true });

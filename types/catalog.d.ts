@@ -16,6 +16,7 @@ export interface OpenAiAgentMetadata {
 export type CopyLintSeverity = "error" | "warning";
 
 export interface CopyLintFinding {
+  readonly ruleId: string;
   readonly rule: string;
   readonly severity: CopyLintSeverity;
   readonly line: number;

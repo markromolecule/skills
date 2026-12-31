@@ -7,8 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Stable, never-renumbered rule IDs (`R01` to `R28`) across `skills/productivity/shut-up-shakespeare/references/rules.md` and `scripts/lint-copy.mjs` (`CopyLintFinding.ruleId` and `[Rxx/rule]` CLI output, `ADR-0007`).
+- Expanded mechanical linter checks in `scripts/lint-copy.mjs`: decorative emojis (`R03`, excluding `©`, `®`, `™`, `℠`, `✓`, `✔`, `✗`, `✘`, `×`), 10 AI vocabulary words plus 3 corporate metaphors (`R04`), `"not just X, but Y"` / `"stands as a"` / `"boasts"` (`R05`), chatbot sign-offs and sycophancy openers (`R06`), curly quote warnings (`R09`), and trailing `-ing` filler warnings (`R11`).
+- Dedicated per-surface guide at `skills/productivity/shut-up-shakespeare/references/surfaces.md` and Tier-1/Tier-3 AI-tell evaluation fixtures (`evals/shut-up-shakespeare/fixtures/{bad,good}-ai-tells.md`).
+
 ### Changed
 
+- Reorganized `shut-up-shakespeare` `SKILL.md` and `references/rules.md` around Pass-1 (`R01`–`R12`) and Pass-2 craft rules (`R13`–`R28`, including deletion/project-swap test, concrete mechanisms, fake ranges, bold discipline, sentence case, hedge cap, and literal phrasing) with `Surface | Rule | Before | After | Why` edit summaries.
 - Generalized root `README.md` for a multi-skill catalog: removed the single-skill highlight section, added `--list` and `update` install commands, and documented the `Adding a Skill` contract.
 
 ## [1.0.0] - 2026-12-30
