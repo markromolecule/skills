@@ -1,7 +1,7 @@
 ---
 feature: stable-rules-and-craft-checks
 date: 2026-12-31
-status: ready # draft | grilling | ready | shipped | archived
+status: shipped
 grill_status: completed # pending | completed | auto-clear | user-opted-out
 owner: pm-agent
 reviewers: [architect-agent]

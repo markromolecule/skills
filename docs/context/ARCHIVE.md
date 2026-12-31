@@ -1,7 +1,7 @@
 ---
 title: Archived Feature Contexts
 type: context-archive
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Archived Feature Contexts
@@ -18,3 +18,4 @@ Completed and archived feature contexts moved out of [`CONTEXT-MAP.md`](./CONTEX
 | `categorized-skills-layout`      | `shipped` | [`categorized-skills-layout-2026-12-28/CONTEXT.md`](./categorized-skills-layout-2026-12-28/CONTEXT.md)           | [`TASK.md`](../tasks/004-categorized-skills-layout-2026-12-28/TASK.md)      | `refactor/004-categorized-skills-layout`    | `pm-agent`  |
 | `production-skill-quality`       | `shipped` | [`production-skill-quality-2026-12-28/CONTEXT.md`](./production-skill-quality-2026-12-28/CONTEXT.md)             | [`TASK.md`](../tasks/005-production-skill-quality-2026-12-28/TASK.md)       | `feat/005-production-skill-quality`         | `pm-agent`  |
 | `unslop-hardening-and-map`       | `shipped` | [`unslop-hardening-and-map-2026-12-29/CONTEXT.md`](./unslop-hardening-and-map-2026-12-29/CONTEXT.md)             | [`TASK.md`](../tasks/006-unslop-hardening-and-map-2026-12-29/TASK.md)       | `feat/006-unslop-hardening-and-map`         | `pm-agent`  |
+| `stable-rules-and-craft-checks`  | `shipped` | [`CONTEXT.md`](./stable-rules-and-craft-checks-2026-12-31/CONTEXT.md)                                            | [`TASK.md`](../tasks/007-stable-rules-and-craft-checks-2026-12-31/TASK.md)  | `feat/007-stable-rules-and-craft-checks`    | `pm-agent`  |

@@ -6,7 +6,7 @@ phase: "03"
 task_branch: "feat/007-stable-rules-and-craft-checks"
 base_commit: "ba4a3d7"
 status: done # planned | in-progress | done
-commit: "" # optional short SHA recorded at closeout
+commit: "12d8094" # optional short SHA recorded at closeout
 created: "2026-12-31"
 tags: [task, phase]
 ---

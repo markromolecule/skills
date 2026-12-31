@@ -10,9 +10,8 @@ updated: 2026-12-31
 
 ## Active Feature Contexts
 
-| Feature                         | Status  | Context Brief                                                         | Task Plan                                                                  | Task Branch                              | Owner Agent |
-| ------------------------------- | ------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------- | ----------- |
-| `stable-rules-and-craft-checks` | `ready` | [`CONTEXT.md`](./stable-rules-and-craft-checks-2026-12-31/CONTEXT.md) | [`TASK.md`](../tasks/007-stable-rules-and-craft-checks-2026-12-31/TASK.md) | `feat/007-stable-rules-and-craft-checks` | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 

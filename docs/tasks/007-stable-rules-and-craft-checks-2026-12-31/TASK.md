@@ -39,7 +39,7 @@ tags: [task]
 | ----- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------ | --------- | ------ |
 | `01`  | [`01-stable-rule-ids-and-linter-checks.md`](./01-stable-rule-ids-and-linter-checks.md) | Add `ruleId` (`R01`–`R12`), expanded AI-tell errors/warnings, types, and unit/CLI tests         | `-`        | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval`                            | `15894c8` | `done` |
 | `02`  | [`02-rule-ids-surfaces-and-skill-docs.md`](./02-rule-ids-surfaces-and-skill-docs.md)   | Split `references/surfaces.md`, rewrite `references/rules.md` (`R01`–`R28`), upgrade `SKILL.md` | `01`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval`                            | `4ff00c7` | `done` |
-| `03`  | [`03-evals-fixtures-and-contract-sync.md`](./03-evals-fixtures-and-contract-sync.md)   | Add AI-tells Tier-1 fixtures, `surfaces.md` contracts, and Tier-3 behavioral eval case          | `02`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval && pnpm eval:llm --dry-run` | `-`       | `done` |
+| `03`  | [`03-evals-fixtures-and-contract-sync.md`](./03-evals-fixtures-and-contract-sync.md)   | Add AI-tells Tier-1 fixtures, `surfaces.md` contracts, and Tier-3 behavioral eval case          | `02`       | `pnpm format:check && pnpm typecheck && pnpm test && pnpm eval && pnpm eval:llm --dry-run` | `12d8094` | `done` |
 
 ## 4. Risks & Blockers
 
@@ -51,4 +51,4 @@ tags: [task]
 - [x] Task branch created and verified (`feat/007-stable-rules-and-craft-checks`)
 - [x] User approved phase breakdown before `execute` starts
 - [x] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, tests, evals)
-- [ ] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `master`
+- [x] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `master`
